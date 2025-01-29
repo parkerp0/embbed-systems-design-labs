@@ -1,0 +1,40 @@
+16:06:07 **** Build of configuration Debug for project VGAtest ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building file: ../src/platform.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/platform.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/sw/MP0_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/platform.d" -MT"src/platform.o" -o "src/platform.o" "../src/platform.c"
+../src/platform.c:36:10: fatal error: platform_config.h: No such file or directory
+   36 | #include "platform_config.h"
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+'Finished building: ../src/platform.c'
+' '
+'Building file: ../src/vga_test.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/vga_test.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/sw/MP0_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/vga_test.d" -MT"src/vga_test.o" -o "src/vga_test.o" "../src/vga_test.c"
+In file included from ../src/vga_test.c:20:
+../src/platform.h:36:10: fatal error: platform_config.h: No such file or directory
+'Finished building: ../src/vga_test.c'
+   36 | #include "platform_config.h"
+' '
+      |          ^~~~~~~~~~~~~~~~~~~
+'Building target: VGAtest.elf'
+compilation terminated.
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/sw/MP0_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "VGAtest.elf"  ./src/platform.o ./src/vga_test.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+arm-xilinx-eabi-gcc.exe: error: ./src/platform.o: No such file or directory
+arm-xilinx-eabi-gcc.exe: error: ./src/vga_test.o: No such file or directory
+'Finished building target: VGAtest.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size VGAtest.elf  |tee "VGAtest.elf.size"
+arm-none-eabi-size: 'VGAtest.elf': No such file
+'Finished building: VGAtest.elf.size'
+' '
+
+16:06:08 Build Finished (took 1s.192ms)
+

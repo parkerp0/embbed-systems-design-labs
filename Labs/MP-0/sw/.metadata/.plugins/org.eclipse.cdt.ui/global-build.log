@@ -1,0 +1,10 @@
+14:02:52 **** Incremental Build of project MP0_wrapper_1 ****
+buildplatform.bat 54710 MP0_wrapper_1 no_domain_build 
+XSDB Server Channel: tcfchan#15
+14:03:09 **** Incremental Build of configuration Debug for project MP0_2 ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+make[1]: Nothing to be done for 'main-build'.

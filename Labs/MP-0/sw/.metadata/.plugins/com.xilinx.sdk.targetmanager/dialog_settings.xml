@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248B9DA56&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248B9DA56-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248B9DA56-23727093-0&quot;}}]}" key="devices_info_Local"/>
+	<item value="false" key="MP0_2-partial_bit"/>
+	<item value="false" key="MP0_2-skip_rev_check"/>
+	<item value="" key="MP0_2-bmmFile"/>
+	<item value="U:\cpre488\Labs\MP-0\sw\MP0_wrapper_1\bitstream\MP0_wrapper.bit" key="MP0_2-bitFile"/>
+	<item value="MP0_2" key="programfpga.sdxproject"/>
+	<item value="Local" key="MP0_2-target"/>
+	<item value="Auto Detect" key="MP0_2-device"/>
+</section>
