@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
-	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248781045&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248781045-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248781045-23727093-0&quot;}}]}" key="devices_info_Local"/>
+	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248A49A84&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248A49A84-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248A49A84-23727093-0&quot;}}]}" key="devices_info_Local"/>
 	<item value="false" key="MP0_2-partial_bit"/>
 	<item value="false" key="MP0_2-skip_rev_check"/>
 	<item value="" key="MP0_2-bmmFile"/>

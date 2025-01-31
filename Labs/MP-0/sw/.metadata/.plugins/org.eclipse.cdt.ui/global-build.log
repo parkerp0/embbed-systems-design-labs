@@ -1,6 +1,6 @@
 Nothing to build in platform 'MP0_wrapper_1'
 
-20:29:13 **** Incremental Build of configuration Debug for project MP0_2 ****
+15:18:51 **** Incremental Build of configuration Debug for project MP0_2 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -12,18 +12,15 @@ arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/vga_test.o" -mcpu=
 In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma.h:293,
                  from ../src/vga_test.c:24:
 ../src/vga_test.c: In function 'main':
-U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma_hw.h:344:49: warning: passing argument 2 of 'Xil_Out32' makes integer from pointer without a cast [-Wint-conversion]
+../src/vga_test.c:75:105: warning: passing argument 2 of 'Xil_Out32' makes integer from pointer without a cast [-Wint-conversion]
+   75 |     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_START_ADDR_OFFSET, &test_image);  // Read Channel: VDMA MM2S Frame buffer Start Addr 1
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma_hw.h:344:50: note: in definition of macro 'XAxiVdma_WriteReg'
   344 |     XAxiVdma_Out32((BaseAddress) + (RegOffset), (Data))
-      |                                                 ^~~~~~
-      |                                                 |
-      |                                                 u16 (*)[640] {aka short unsigned int (*)[640]}
-../src/vga_test.c:75:5: note: in expansion of macro 'XAxiVdma_WriteReg'
-   75 |     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_START_ADDR_OFFSET, test_image);  // Read Channel: VDMA MM2S Frame buffer Start Addr 1
-      |     ^~~~~~~~~~~~~~~~~
+      |                                                  ^~~~
 In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xvtc_hw.h:142,
                  from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xvtc.h:290,
                  from ../src/vga_test.c:23:
-U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xil_io.h:200:48: note: expected 'u32' {aka 'long unsigned int'} but argument is of type 'u16 (*)[640]' {aka 'short unsigned int (*)[640]'}
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xil_io.h:200:48: note: expected 'u32' {aka 'long unsigned int'} but argument is of type 'u16 (*)[480][640]' {aka 'short unsigned int (*)[480][640]'}
   200 | static INLINE void Xil_Out32(UINTPTR Addr, u32 Value)
       |                                            ~~~~^~~~~
 'Finished building: ../src/vga_test.c'

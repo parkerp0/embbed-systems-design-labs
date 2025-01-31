@@ -1589,3 +1589,646 @@ con
 
 20:31:57 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
 20:34:03 INFO  : Disconnected from the channel tcfchan#28.
+11:07:42 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\MP-0\sw\temp_xsdb_launch_script.tcl
+11:07:44 INFO  : XSCT server has started successfully.
+11:07:45 INFO  : plnx-install-location is set to ''
+11:07:45 INFO  : Successfully done setting XSCT server connection channel  
+11:07:45 INFO  : Successfully done setting workspace for the tool. 
+11:07:47 INFO  : Platform repository initialization has completed.
+11:07:48 INFO  : Registering command handlers for Vitis TCF services
+11:07:50 INFO  : Successfully done query RDI_DATADIR 
+11:10:02 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+11:10:33 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+11:10:33 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+11:10:34 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+11:11:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:11:08 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}' command is executed.
+11:11:10 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+11:11:18 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:11:18 INFO  : Jtag cable 'Digilent Zed 210248A49A84' is selected.
+11:11:18 INFO  : 'jtag frequency' command is executed.
+11:11:18 INFO  : Context for 'APU' is selected.
+11:11:18 INFO  : System reset is completed.
+11:11:21 INFO  : 'after 3000' command is executed.
+11:11:21 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}' command is executed.
+11:11:23 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+11:11:23 INFO  : Context for 'APU' is selected.
+11:11:23 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+11:11:23 INFO  : 'configparams force-mem-access 1' command is executed.
+11:11:23 INFO  : Context for 'APU' is selected.
+11:11:24 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+11:11:24 INFO  : 'ps7_init' command is executed.
+11:11:24 INFO  : 'ps7_post_config' command is executed.
+11:11:24 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:11:24 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+11:11:24 INFO  : 'configparams force-mem-access 0' command is executed.
+11:11:24 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:11:24 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:11:24 INFO  : 'con' command is executed.
+11:11:24 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+11:11:24 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+11:23:14 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+11:23:26 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:23:26 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}' command is executed.
+11:23:28 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+11:23:38 INFO  : Disconnected from the channel tcfchan#2.
+11:23:39 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:23:40 INFO  : Jtag cable 'Digilent Zed 210248A49A84' is selected.
+11:23:40 INFO  : 'jtag frequency' command is executed.
+11:23:40 INFO  : Context for 'APU' is selected.
+11:23:40 INFO  : System reset is completed.
+11:23:43 INFO  : 'after 3000' command is executed.
+11:23:43 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}' command is executed.
+11:23:45 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+11:23:45 INFO  : Context for 'APU' is selected.
+11:23:45 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+11:23:45 INFO  : 'configparams force-mem-access 1' command is executed.
+11:23:45 INFO  : Context for 'APU' is selected.
+11:23:45 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+11:23:46 INFO  : 'ps7_init' command is executed.
+11:23:46 INFO  : 'ps7_post_config' command is executed.
+11:23:46 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:23:46 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+11:23:46 INFO  : 'configparams force-mem-access 0' command is executed.
+11:23:46 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:23:46 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:23:46 INFO  : 'con' command is executed.
+11:23:46 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+11:23:46 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+11:45:54 INFO  : Disconnected from the channel tcfchan#3.
+11:45:55 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:45:56 INFO  : Jtag cable 'Digilent Zed 210248A49A84' is selected.
+11:45:56 INFO  : 'jtag frequency' command is executed.
+11:45:56 INFO  : Context for 'APU' is selected.
+11:45:56 INFO  : System reset is completed.
+11:45:59 INFO  : 'after 3000' command is executed.
+11:45:59 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}' command is executed.
+11:46:01 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+11:46:01 INFO  : Context for 'APU' is selected.
+11:46:01 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+11:46:01 INFO  : 'configparams force-mem-access 1' command is executed.
+11:46:01 INFO  : Context for 'APU' is selected.
+11:46:01 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+11:46:02 INFO  : 'ps7_init' command is executed.
+11:46:02 INFO  : 'ps7_post_config' command is executed.
+11:46:02 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:46:02 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+11:46:02 INFO  : 'configparams force-mem-access 0' command is executed.
+11:46:02 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248A49A84" && level==0 && jtag_device_ctx=="jsn-Zed-210248A49A84-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:46:02 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+11:46:02 INFO  : 'con' command is executed.
+11:46:02 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+11:46:02 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+11:52:11 INFO  : Disconnected from the channel tcfchan#4.
+11:58:26 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\MP-0\sw\temp_xsdb_launch_script.tcl
+11:58:27 INFO  : XSCT server has started successfully.
+11:58:28 INFO  : plnx-install-location is set to ''
+11:58:28 INFO  : Successfully done setting XSCT server connection channel  
+11:58:28 INFO  : Successfully done setting workspace for the tool. 
+11:58:29 INFO  : Successfully done query RDI_DATADIR 
+11:58:29 INFO  : Platform repository initialization has completed.
+11:58:30 INFO  : Registering command handlers for Vitis TCF services
+12:31:30 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+12:32:15 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+12:32:34 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+12:32:34 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+12:32:35 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+12:33:02 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:33:02 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+12:33:05 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+12:33:20 INFO  : The hardware specfication used by project 'MP0_2' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+12:33:22 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream\MP0_wrapper.bit' stored in project is removed.
+12:33:23 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream' in project 'MP0_2'.
+12:33:23 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit\ps7_init.tcl' stored in project is removed.
+12:33:27 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit' in project 'MP0_2'.
+12:33:28 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:33:28 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+12:33:28 INFO  : 'jtag frequency' command is executed.
+12:33:28 INFO  : Context for 'APU' is selected.
+12:33:28 INFO  : System reset is completed.
+12:33:31 INFO  : 'after 3000' command is executed.
+12:33:31 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+12:33:34 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+12:33:34 INFO  : Context for 'APU' is selected.
+12:33:34 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+12:33:34 INFO  : 'configparams force-mem-access 1' command is executed.
+12:33:34 INFO  : Context for 'APU' is selected.
+12:33:34 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+12:33:34 INFO  : 'ps7_init' command is executed.
+12:33:34 INFO  : 'ps7_post_config' command is executed.
+12:33:34 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:33:34 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:33:34 INFO  : 'configparams force-mem-access 0' command is executed.
+12:33:34 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:33:35 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:33:35 INFO  : 'con' command is executed.
+12:33:35 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:33:35 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+12:45:38 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+12:45:55 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+12:45:55 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+12:45:56 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+12:46:12 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:46:12 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+12:46:14 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+12:46:25 INFO  : Disconnected from the channel tcfchan#2.
+12:46:26 INFO  : The hardware specfication used by project 'MP0_2' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+12:46:29 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream\MP0_wrapper.bit' stored in project is removed.
+12:46:30 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream' in project 'MP0_2'.
+12:46:30 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit\ps7_init.tcl' stored in project is removed.
+12:46:35 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit' in project 'MP0_2'.
+12:46:35 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:46:36 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+12:46:36 INFO  : 'jtag frequency' command is executed.
+12:46:36 INFO  : Context for 'APU' is selected.
+12:46:36 INFO  : System reset is completed.
+12:46:39 INFO  : 'after 3000' command is executed.
+12:46:39 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+12:46:41 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+12:46:41 INFO  : Context for 'APU' is selected.
+12:46:41 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+12:46:41 INFO  : 'configparams force-mem-access 1' command is executed.
+12:46:41 INFO  : Context for 'APU' is selected.
+12:46:41 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+12:46:42 INFO  : 'ps7_init' command is executed.
+12:46:42 INFO  : 'ps7_post_config' command is executed.
+12:46:42 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:46:42 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:46:42 INFO  : 'configparams force-mem-access 0' command is executed.
+12:46:42 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:46:42 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:46:42 INFO  : 'con' command is executed.
+12:46:42 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:46:42 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+13:46:34 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+13:46:52 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+13:46:52 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+13:46:53 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+13:47:11 INFO  : The hardware specfication used by project 'MP0_2' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+13:47:12 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream\MP0_wrapper.bit' stored in project is removed.
+13:47:13 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream' in project 'MP0_2'.
+13:47:13 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit\ps7_init.tcl' stored in project is removed.
+13:47:19 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit' in project 'MP0_2'.
+13:47:21 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:47:21 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+13:47:23 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+13:47:58 INFO  : Disconnected from the channel tcfchan#4.
+13:47:59 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:48:01 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+13:48:01 INFO  : 'jtag frequency' command is executed.
+13:48:01 INFO  : Context for 'APU' is selected.
+13:48:01 INFO  : System reset is completed.
+13:48:04 INFO  : 'after 3000' command is executed.
+13:48:05 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+13:48:07 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+13:48:07 INFO  : Context for 'APU' is selected.
+13:48:07 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+13:48:07 INFO  : 'configparams force-mem-access 1' command is executed.
+13:48:07 INFO  : Context for 'APU' is selected.
+13:48:07 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+13:48:07 INFO  : 'ps7_init' command is executed.
+13:48:07 INFO  : 'ps7_post_config' command is executed.
+13:48:07 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:48:08 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:48:08 INFO  : 'configparams force-mem-access 0' command is executed.
+13:48:08 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:48:08 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:48:08 INFO  : 'con' command is executed.
+13:48:08 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:48:08 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+13:50:44 INFO  : Disconnected from the channel tcfchan#6.
+13:50:45 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:50:46 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+13:50:46 INFO  : 'jtag frequency' command is executed.
+13:50:46 INFO  : Context for 'APU' is selected.
+13:50:46 INFO  : System reset is completed.
+13:50:49 INFO  : 'after 3000' command is executed.
+13:50:49 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+13:50:51 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+13:50:51 INFO  : Context for 'APU' is selected.
+13:50:51 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+13:50:51 INFO  : 'configparams force-mem-access 1' command is executed.
+13:50:51 INFO  : Context for 'APU' is selected.
+13:50:51 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+13:50:52 INFO  : 'ps7_init' command is executed.
+13:50:52 INFO  : 'ps7_post_config' command is executed.
+13:50:52 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:50:52 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:50:52 INFO  : 'configparams force-mem-access 0' command is executed.
+13:50:52 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:50:52 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:50:52 INFO  : 'con' command is executed.
+13:50:52 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:50:52 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+14:11:44 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+14:11:57 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:11:57 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+14:11:59 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+14:12:21 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+14:12:21 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+14:12:22 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+14:12:50 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:12:50 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+14:12:52 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+14:14:20 INFO  : Disconnected from the channel tcfchan#7.
+14:14:21 INFO  : The hardware specfication used by project 'MP0_2' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+14:14:22 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream\MP0_wrapper.bit' stored in project is removed.
+14:14:23 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream' in project 'MP0_2'.
+14:14:23 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit\ps7_init.tcl' stored in project is removed.
+14:14:29 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit' in project 'MP0_2'.
+14:14:29 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+14:14:30 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+14:14:30 INFO  : 'jtag frequency' command is executed.
+14:14:30 INFO  : Context for 'APU' is selected.
+14:14:30 INFO  : System reset is completed.
+14:14:33 INFO  : 'after 3000' command is executed.
+14:14:33 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+14:14:35 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+14:14:35 INFO  : Context for 'APU' is selected.
+14:14:35 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+14:14:36 INFO  : 'configparams force-mem-access 1' command is executed.
+14:14:36 INFO  : Context for 'APU' is selected.
+14:14:36 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+14:14:36 INFO  : 'ps7_init' command is executed.
+14:14:36 INFO  : 'ps7_post_config' command is executed.
+14:14:36 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:14:36 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+14:14:36 INFO  : 'configparams force-mem-access 0' command is executed.
+14:14:36 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+14:14:36 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+14:14:36 INFO  : 'con' command is executed.
+14:14:36 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+14:14:36 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+15:03:32 INFO  : Hardware specification for platform project 'MP0_wrapper_1' is updated.
+15:03:50 INFO  : Result from executing command 'getProjects': MP0_wrapper;MP0_wrapper_1
+15:03:50 INFO  : Result from executing command 'getPlatforms': MP0_wrapper_1|U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm;MP0_wrapper|U:/cpre488/Labs/MP-0/sw/MP0_wrapper/export/MP0_wrapper/MP0_wrapper.xpfm
+15:03:51 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+15:04:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:04:07 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+15:04:10 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/bitstream/MP0_wrapper.bit"
+15:04:18 INFO  : Disconnected from the channel tcfchan#9.
+15:04:19 INFO  : The hardware specfication used by project 'MP0_2' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
+15:04:21 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream\MP0_wrapper.bit' stored in project is removed.
+15:04:22 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\bitstream' in project 'MP0_2'.
+15:04:22 INFO  : The file 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit\ps7_init.tcl' stored in project is removed.
+15:04:27 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\MP-0\sw\MP0_2\_ide\psinit' in project 'MP0_2'.
+15:04:28 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:04:28 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+15:04:28 INFO  : 'jtag frequency' command is executed.
+15:04:28 INFO  : Context for 'APU' is selected.
+15:04:28 INFO  : System reset is completed.
+15:04:31 INFO  : 'after 3000' command is executed.
+15:04:31 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+15:04:34 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+15:04:34 INFO  : Context for 'APU' is selected.
+15:04:34 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+15:04:34 INFO  : 'configparams force-mem-access 1' command is executed.
+15:04:34 INFO  : Context for 'APU' is selected.
+15:04:34 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+15:04:34 INFO  : 'ps7_init' command is executed.
+15:04:34 INFO  : 'ps7_post_config' command is executed.
+15:04:34 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:04:34 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:04:35 INFO  : 'configparams force-mem-access 0' command is executed.
+15:04:35 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:04:35 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:04:35 INFO  : 'con' command is executed.
+15:04:35 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:04:35 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+15:14:20 INFO  : Disconnected from the channel tcfchan#11.
+15:14:21 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:14:21 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+15:14:21 INFO  : 'jtag frequency' command is executed.
+15:14:21 INFO  : Context for 'APU' is selected.
+15:14:21 INFO  : System reset is completed.
+15:14:24 INFO  : 'after 3000' command is executed.
+15:14:24 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+15:14:27 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+15:14:27 INFO  : Context for 'APU' is selected.
+15:14:27 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+15:14:27 INFO  : 'configparams force-mem-access 1' command is executed.
+15:14:27 INFO  : Context for 'APU' is selected.
+15:14:27 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+15:14:27 INFO  : 'ps7_init' command is executed.
+15:14:27 INFO  : 'ps7_post_config' command is executed.
+15:14:27 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:14:27 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:14:28 INFO  : 'configparams force-mem-access 0' command is executed.
+15:14:28 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:14:28 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:14:28 INFO  : 'con' command is executed.
+15:14:28 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:14:28 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+15:15:20 INFO  : Disconnected from the channel tcfchan#12.
+15:15:21 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:15:21 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+15:15:21 INFO  : 'jtag frequency' command is executed.
+15:15:21 INFO  : Context for 'APU' is selected.
+15:15:21 INFO  : System reset is completed.
+15:15:24 INFO  : 'after 3000' command is executed.
+15:15:24 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+15:15:27 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+15:15:27 INFO  : Context for 'APU' is selected.
+15:15:27 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+15:15:27 INFO  : 'configparams force-mem-access 1' command is executed.
+15:15:27 INFO  : Context for 'APU' is selected.
+15:15:27 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+15:15:27 INFO  : 'ps7_init' command is executed.
+15:15:27 INFO  : 'ps7_post_config' command is executed.
+15:15:27 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:15:27 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:15:27 INFO  : 'configparams force-mem-access 0' command is executed.
+15:15:27 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:15:27 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:15:28 INFO  : 'con' command is executed.
+15:15:28 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:15:28 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
+15:18:51 INFO  : Checking for BSP changes to sync application flags for project 'MP0_2'...
+15:19:05 INFO  : Disconnected from the channel tcfchan#13.
+15:19:06 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+15:19:06 INFO  : Jtag cable 'Digilent Zed 210248B9DA56' is selected.
+15:19:06 INFO  : 'jtag frequency' command is executed.
+15:19:06 INFO  : Context for 'APU' is selected.
+15:19:06 INFO  : System reset is completed.
+15:19:09 INFO  : 'after 3000' command is executed.
+15:19:09 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}' command is executed.
+15:19:11 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit"
+15:19:11 INFO  : Context for 'APU' is selected.
+15:19:11 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa'.
+15:19:11 INFO  : 'configparams force-mem-access 1' command is executed.
+15:19:11 INFO  : Context for 'APU' is selected.
+15:19:11 INFO  : Sourcing of 'U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl' is done.
+15:19:12 INFO  : 'ps7_init' command is executed.
+15:19:12 INFO  : 'ps7_post_config' command is executed.
+15:19:12 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:19:12 INFO  : The application 'U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf' is downloaded to processor 'ps7_cortexa9_0'.
+15:19:12 INFO  : 'configparams force-mem-access 0' command is executed.
+15:19:12 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA56" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA56-23727093-0"}
+fpga -file U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/hw/MP0_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+15:19:12 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+15:19:12 INFO  : 'con' command is executed.
+15:19:12 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+15:19:12 INFO  : Launch script is exported to file 'U:\cpre488\Labs\MP-0\sw\.sdk\launch_scripts\single_application_debug\debugger_mp0_2-default.tcl'
