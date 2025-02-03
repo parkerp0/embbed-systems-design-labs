@@ -1,0 +1,7 @@
+/*MP0_wrapper_2*/
+the_ROM_image:
+{
+  [bootloader]<MP0_wrapper_2/boot/fsbl.elf>
+   <bitstream> 
+  <elf,ps7_cortexa9_0>
+}

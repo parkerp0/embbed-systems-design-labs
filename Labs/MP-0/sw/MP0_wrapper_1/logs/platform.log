@@ -15012,3 +15012,1193 @@ TRACE::2025-01-31.15:03:50::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/s
 U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
 
 TRACE::2025-01-31.15:03:50::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:38::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened new HwDB with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWReader::Active system found as  MP0_wrapper_1
+TRACE::2025-02-03.11:14:41::SCWReader::Handling sysconfig MP0_wrapper_1
+TRACE::2025-02-03.11:14:41::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-03.11:14:41::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-03.11:14:41::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWReader::Boot application domain added for zynq_fsbl
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-03.11:14:41::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-03.11:14:41::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:14:41::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:41::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS:: library already available in sw design:  xilffs:4.3
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:41::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS:: library already available in sw design:  xilrsa:1.6
+TRACE::2025-02-03.11:14:41::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:14:41::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:14:41::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:41::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-03.11:14:41::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:41::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWReader::No isolation master present  
+TRACE::2025-02-03.11:14:41::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-03.11:14:41::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-03.11:14:41::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:41::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-03.11:14:41::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:14:41::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:14:41::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:14:41::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:41::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-03.11:14:41::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:41::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:41::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:41::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:41::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:41::SCWReader::No isolation master present  
+TRACE::2025-02-03.11:14:50::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:50::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:50::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:50::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:50::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:50::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:50::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:50::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:50::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:52::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:52::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:52::SCWPlatform:: Platform location is U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:14:52::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:52::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWMssOS::Doing hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:55::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::update - Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWMssOS::Doing hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Opened existing hwdb MP0_wrapper_0
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:55::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:55::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:55::SCWPlatform::update - Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:14:55::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:55::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Completed hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-03.11:14:55::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:55::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:55::SCWMssOS::Completed hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:14:55::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:56::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:56::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:56::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:56::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:56::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:56::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:56::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-03.11:14:59::SCWPlatform::Opened new HwDB with name MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:59::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-03.11:14:59::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-03.11:14:59::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:14:59::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:14:59::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:14:59::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:59::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Adding the swdes entry, mss present, able to open swdb U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-03.11:14:59::SCWMssOS::Writing the mss file completed U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:59::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:59::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:14:59::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:14:59::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:14:59::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:14:59::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:14:59::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:14:59::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"e7eb7ecd472555f72b367dd978989e0a",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+LOG::2025-02-03.11:15:14::SCWPlatform::Started generating the artifacts platform MP0_wrapper_1
+TRACE::2025-02-03.11:15:14::SCWPlatform::Sanity checking of platform is completed
+LOG::2025-02-03.11:15:19::SCWPlatform::Started generating the artifacts for system configuration MP0_wrapper_1
+LOG::2025-02-03.11:15:19::SCWSystem::Checking the domain zynq_fsbl
+LOG::2025-02-03.11:15:19::SCWSystem::Doing application build for :  zynq_fsbl
+TRACE::2025-02-03.11:15:19::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2025-02-03.11:15:19::SCWDomain::Skipping the build for domain :  zynq_fsbl
+LOG::2025-02-03.11:15:19::SCWSystem::Checking the domain domain_ps7_cortexa9_0
+LOG::2025-02-03.11:15:19::SCWSystem::Not a boot domain 
+LOG::2025-02-03.11:15:19::SCWSystem::Started Processing the domain domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:15:19::SCWDomain::Generating domain artifcats
+TRACE::2025-02-03.11:15:19::SCWMssOS::Generating standalone artifcats
+TRACE::2025-02-03.11:15:19::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/qemu/
+TRACE::2025-02-03.11:15:19::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/qemu/
+TRACE::2025-02-03.11:15:19::SCWMssOS:: Copying the user libraries. 
+TRACE::2025-02-03.11:15:19::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:19::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:19::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:19::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:15:19::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:19::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:15:19::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:15:19::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:15:19::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:15:19::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:19::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:15:19::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:19::SCWMssOS::Completed writing the mss file at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp
+TRACE::2025-02-03.11:15:19::SCWMssOS::Mss edits present, copying mssfile into export location U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:20::SCWMssOS::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2025-02-03.11:15:20::SCWMssOS::BSP is already built. skipping the bsp build ... 
+TRACE::2025-02-03.11:15:20::SCWDomain::Skipping the build for domain :  domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:15:20::SCWMssOS::skipping the bsp build ... 
+TRACE::2025-02-03.11:15:20::SCWMssOS::Copying to export directory.
+TRACE::2025-02-03.11:15:23::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2025-02-03.11:15:23::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+LOG::2025-02-03.11:15:23::SCWSystem::Completed Processing the domain domain_ps7_cortexa9_0
+LOG::2025-02-03.11:15:23::SCWSystem::Completed Processing the sysconfig MP0_wrapper_1
+LOG::2025-02-03.11:15:23::SCWPlatform::Completed generating the artifacts for system configuration MP0_wrapper_1
+TRACE::2025-02-03.11:15:23::SCWPlatform::Started preparing the platform 
+TRACE::2025-02-03.11:15:23::SCWSystem::Writing the bif file for system config MP0_wrapper_1
+TRACE::2025-02-03.11:15:23::SCWSystem::dir created 
+TRACE::2025-02-03.11:15:23::SCWSystem::Writing the bif 
+TRACE::2025-02-03.11:15:23::SCWPlatform::Started writing the spfm file 
+TRACE::2025-02-03.11:15:23::SCWPlatform::Started writing the xpfm file 
+TRACE::2025-02-03.11:15:24::SCWPlatform::Completed generating the platform
+TRACE::2025-02-03.11:15:24::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:15:24::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:15:24::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:15:24::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:15:24::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:15:24::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:15:24::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:15:24::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:15:24::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:15:24::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"e7eb7ecd472555f72b367dd978989e0a",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2025-02-03.11:15:24::SCWPlatform::updated the xpfm file.
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:15:24::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:15:24::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:15:24::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:15:24::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:15:24::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:15:24::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:16::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:16::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:16::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:18::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:18::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:18::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:18::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened new HwDB with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWReader::Active system found as  MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWReader::Handling sysconfig MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-03.11:33:22::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-03.11:33:22::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWReader::Boot application domain added for zynq_fsbl
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-03.11:33:22::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-03.11:33:22::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:33:22::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:22::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS:: library already available in sw design:  xilffs:4.3
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:22::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS:: library already available in sw design:  xilrsa:1.6
+TRACE::2025-02-03.11:33:22::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:33:22::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:33:22::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:22::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-03.11:33:22::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:22::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWReader::No isolation master present  
+TRACE::2025-02-03.11:33:22::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-03.11:33:22::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-03.11:33:22::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:22::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:22::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:22::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:22::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:23::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-03.11:33:23::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:33:23::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:33:23::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:33:23::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:23::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-03.11:33:23::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-03.11:33:23::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:23::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:23::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:23::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:23::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:23::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:23::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:23::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:23::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:23::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:23::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:23::SCWReader::No isolation master present  
+TRACE::2025-02-03.11:33:40::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:40::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:40::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:40::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:40::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:40::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:40::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:40::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:40::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:42::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:42::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:42::SCWPlatform:: Platform location is U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:33:42::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:42::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWMssOS::Doing hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:46::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::update - Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWMssOS::Doing hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Opened existing hwdb MP0_wrapper_1
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:46::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:46::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:46::SCWPlatform::update - Opened existing hwdb MP0_wrapper_2
+TRACE::2025-02-03.11:33:46::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:46::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Completed hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-03.11:33:46::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:46::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:46::SCWMssOS::Completed hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:33:46::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:47::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-03.11:33:51::SCWPlatform::Opened new HwDB with name MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:53::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-03.11:33:53::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-03.11:33:53::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-03.11:33:53::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:33:53::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:33:53::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:53::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Adding the swdes entry, mss present, able to open swdb U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-03.11:33:53::SCWMssOS::Writing the mss file completed U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:53::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:53::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:33:53::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:33:53::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:33:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:33:53::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:33:53::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:33:53::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"e7eb7ecd472555f72b367dd978989e0a",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+LOG::2025-02-03.11:34:15::SCWPlatform::Started generating the artifacts platform MP0_wrapper_1
+TRACE::2025-02-03.11:34:15::SCWPlatform::Sanity checking of platform is completed
+LOG::2025-02-03.11:34:21::SCWPlatform::Started generating the artifacts for system configuration MP0_wrapper_1
+LOG::2025-02-03.11:34:21::SCWSystem::Checking the domain zynq_fsbl
+LOG::2025-02-03.11:34:21::SCWSystem::Doing application build for :  zynq_fsbl
+TRACE::2025-02-03.11:34:21::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2025-02-03.11:34:21::SCWDomain::Skipping the build for domain :  zynq_fsbl
+LOG::2025-02-03.11:34:21::SCWSystem::Checking the domain domain_ps7_cortexa9_0
+LOG::2025-02-03.11:34:21::SCWSystem::Not a boot domain 
+LOG::2025-02-03.11:34:21::SCWSystem::Started Processing the domain domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:34:21::SCWDomain::Generating domain artifcats
+TRACE::2025-02-03.11:34:21::SCWMssOS::Generating standalone artifcats
+TRACE::2025-02-03.11:34:21::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/qemu/
+TRACE::2025-02-03.11:34:21::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/qemu/
+TRACE::2025-02-03.11:34:21::SCWMssOS:: Copying the user libraries. 
+TRACE::2025-02-03.11:34:21::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:21::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:21::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:21::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:34:21::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:21::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:34:21::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:34:21::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:34:21::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:34:21::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:21::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:34:21::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:21::SCWMssOS::Completed writing the mss file at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp
+TRACE::2025-02-03.11:34:21::SCWMssOS::Mss edits present, copying mssfile into export location U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:21::SCWMssOS::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2025-02-03.11:34:21::SCWMssOS::BSP is already built. skipping the bsp build ... 
+TRACE::2025-02-03.11:34:21::SCWDomain::Skipping the build for domain :  domain_ps7_cortexa9_0
+TRACE::2025-02-03.11:34:21::SCWMssOS::skipping the bsp build ... 
+TRACE::2025-02-03.11:34:21::SCWMssOS::Copying to export directory.
+TRACE::2025-02-03.11:34:27::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2025-02-03.11:34:27::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+LOG::2025-02-03.11:34:27::SCWSystem::Completed Processing the domain domain_ps7_cortexa9_0
+LOG::2025-02-03.11:34:27::SCWSystem::Completed Processing the sysconfig MP0_wrapper_1
+LOG::2025-02-03.11:34:27::SCWPlatform::Completed generating the artifacts for system configuration MP0_wrapper_1
+TRACE::2025-02-03.11:34:27::SCWPlatform::Started preparing the platform 
+TRACE::2025-02-03.11:34:28::SCWSystem::Writing the bif file for system config MP0_wrapper_1
+TRACE::2025-02-03.11:34:28::SCWSystem::dir created 
+TRACE::2025-02-03.11:34:28::SCWSystem::Writing the bif 
+TRACE::2025-02-03.11:34:28::SCWPlatform::Started writing the spfm file 
+TRACE::2025-02-03.11:34:28::SCWPlatform::Started writing the xpfm file 
+TRACE::2025-02-03.11:34:28::SCWPlatform::Completed generating the platform
+TRACE::2025-02-03.11:34:28::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:34:28::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:34:28::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:34:28::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-03.11:34:28::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-03.11:34:28::SCWMssOS::Commit changes completed.
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:34:28::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:34:28::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:34:28::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:34:28::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"e7eb7ecd472555f72b367dd978989e0a",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2025-02-03.11:34:28::SCWPlatform::updated the xpfm file.
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-03.11:34:28::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-03.11:34:28::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Opened existing hwdb MP0_wrapper_3
+TRACE::2025-02-03.11:34:28::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-03.11:34:28::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-03.11:34:28::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-03.11:34:28::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss

@@ -30,17 +30,22 @@ void NESCore_Callback_OutputFrame(word *WorkFrame) {
 	uint32_t i, j;
 	uint16_t *ptr = (uint16_t *)FBUFFER_BASEADDR;
 	uint16_t tpixel;
+	uint16_t fBuffX, fBuffY;
 
-
+	//64px bars to fill in from a 2x upscale
 	for (i = 0 ; i < NES_DISP_HEIGHT; i++) {
 
 		for (j = 0; j < NES_DISP_WIDTH; j++) {
-
 			// Grab a temporary pixel using the color palette lookup table.
 			tpixel = NesPalette3[WorkFrame[NES_DISP_WIDTH*i+j]];
 
+			fBuffX = (j*2) + 64;
+			fBuffY = (i*2);
+			ptr[fBuffY][fBuffX] = tpixel;
+			ptr[fBuffY+1][fBuffX] = tpixel;
+			ptr[fBuffY][fBuffX+1] = tpixel;
+			ptr[fBuffY+1][fBuffX+1] = tpixel;
 		}
-
 	}
   
 	// Flush the cache since VDMA does not play nicely with the cache

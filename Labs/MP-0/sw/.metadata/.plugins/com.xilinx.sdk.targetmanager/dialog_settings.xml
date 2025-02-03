@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
-	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248A49A84&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248A49A84-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248A49A84-23727093-0&quot;}}]}" key="devices_info_Local"/>
 	<item value="false" key="MP0_2-partial_bit"/>
+	<item value="false" key="cyclone_checker-partial_bit"/>
 	<item value="false" key="MP0_2-skip_rev_check"/>
-	<item value="" key="MP0_2-bmmFile"/>
+	<item value="Local" key="cyclone_checker-target"/>
+	<item value="U:\cpre488\Labs\MP-0\sw\MP0_wrapper_2\bitstream\MP0_wrapper.bit" key="cyclone_checker-bitFile"/>
 	<item value="U:\cpre488\Labs\MP-0\sw\MP0_wrapper_1\bitstream\MP0_wrapper.bit" key="MP0_2-bitFile"/>
 	<item value="MP0_2" key="programfpga.sdxproject"/>
-	<item value="Local" key="MP0_2-target"/>
 	<item value="Auto Detect" key="MP0_2-device"/>
+	<item value="false" key="cyclone_checker-skip_rev_check"/>
+	<item value="" key="cyclone_checker-bmmFile"/>
+	<item value="Auto Detect" key="cyclone_checker-device"/>
+	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248781045&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248781045-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248781045-23727093-0&quot;}}]}" key="devices_info_Local"/>
+	<item value="" key="MP0_2-bmmFile"/>
+	<item value="Local" key="MP0_2-target"/>
 </section>

@@ -1,10 +1,10 @@
-13:15:07 **** Incremental Build of configuration Debug for project MP0_2_system ****
+10:55:57 **** Build of configuration Debug for project MP0_2_system ****
 make all 
 Generating bif file for the system project
-generate_system_bif.bat 54710 U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm domain_ps7_cortexa9_0 U:/cpre488/Labs/MP-0/sw/MP0_2_system/Debug/system.bif
+generate_system_bif.bat 49676 U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm domain_ps7_cortexa9_0 U:/cpre488/Labs/MP-0/sw/MP0_2_system/Debug/system.bif
 sdcard_gen --xpfm U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/MP0_wrapper_1.xpfm --sys_config MP0_wrapper_1 --bif U:/cpre488/Labs/MP-0/sw/MP0_2_system/Debug/system.bif --bitstream U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit --elf U:/cpre488/Labs/MP-0/sw/MP0_2/Debug/MP0_2.elf,ps7_cortexa9_0
 creating BOOT.BIN using U:/cpre488/Labs/MP-0/sw/MP0_2/_ide/bitstream/MP0_wrapper.bit
 Running C:/Xilinx/Vitis/2020.1/bin/bootgen  -image U:/cpre488/Labs/MP-0/sw/MP0_2_system/Debug/sd_card_temp/boot.bif -w -o i BOOT.BIN
 
-13:15:17 Build Finished (took 9s.527ms)
+10:56:08 Build Finished (took 11s.109ms)
 
