@@ -1,10 +1,39 @@
-12:08:17 **** Incremental Build of configuration Debug for project cyclone_checker ****
+21:03:56 **** Incremental Build of configuration Debug for project cyclone_checker ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
 ' '
 make --no-print-directory main-build
-make[1]: Nothing to be done for 'main-build'.
+'Building file: ../src/cyclone_checker.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/cyclone_checker.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/cyclone_checker.d" -MT"src/cyclone_checker.o" -o "src/cyclone_checker.o" "../src/cyclone_checker.c"
+In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma.h:293,
+                 from ../src/cyclone_checker.c:24:
+../src/cyclone_checker.c: In function 'main':
+../src/cyclone_checker.c:115:105: warning: passing argument 2 of 'Xil_Out32' makes integer from pointer without a cast [-Wint-conversion]
+  115 |     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_START_ADDR_OFFSET, &test_image);  // Read Channel: VDMA MM2S Frame buffer Start Addr 1
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma_hw.h:344:50: note: in definition of macro 'XAxiVdma_WriteReg'
+  344 |     XAxiVdma_Out32((BaseAddress) + (RegOffset), (Data))
+      |                                                  ^~~~
+In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xvtc_hw.h:142,
+                 from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xvtc.h:290,
+                 from ../src/cyclone_checker.c:23:
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xil_io.h:200:48: note: expected 'u32' {aka 'long unsigned int'} but argument is of type 'u16 (*)[480][640]' {aka 'short unsigned int (*)[480][640]'}
+  200 | static INLINE void Xil_Out32(UINTPTR Addr, u32 Value)
+      |                                            ~~~~^~~~~
+'Finished building: ../src/cyclone_checker.c'
+' '
+'Building target: cyclone_checker.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bsplib/lib -o "cyclone_checker.elf"  ./src/cyclone_checker.o ./src/platform.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: cyclone_checker.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size cyclone_checker.elf  |tee "cyclone_checker.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  34592	   1152	 636984	 672728	  a43d8	cyclone_checker.elf
+'Finished building: cyclone_checker.elf.size'
+' '
 
-12:08:18 Build Finished (took 387ms)
+21:03:57 Build Finished (took 1s.58ms)
 

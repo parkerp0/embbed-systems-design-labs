@@ -3,7 +3,7 @@
 	<name>cyclone_checker</name>
 	<comment>Created by Vitis v2020.1</comment>
 	<projects>
-		<project>MP0_wrapper_2</project>
+		<project>MP0_wrapper_1</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>

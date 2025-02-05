@@ -16202,3 +16202,885 @@ TRACE::2025-02-03.11:34:28::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/s
 U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
 
 TRACE::2025-02-03.11:34:28::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:33::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:33::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:33::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:35::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:35::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:35::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:35::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened new HwDB with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWReader::Active system found as  MP0_wrapper_1
+TRACE::2025-02-04.21:33:38::SCWReader::Handling sysconfig MP0_wrapper_1
+TRACE::2025-02-04.21:33:38::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-04.21:33:38::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-04.21:33:38::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWReader::Boot application domain added for zynq_fsbl
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-04.21:33:38::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-04.21:33:38::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-04.21:33:38::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:38::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS:: library already available in sw design:  xilffs:4.3
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:38::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS:: library already available in sw design:  xilrsa:1.6
+TRACE::2025-02-04.21:33:38::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:33:38::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:33:38::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:38::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-04.21:33:38::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:38::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWReader::No isolation master present  
+TRACE::2025-02-04.21:33:38::SCWDomain::checking for install qemu data   : 
+TRACE::2025-02-04.21:33:38::SCWDomain:: Using the QEMU Data from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/
+TRACE::2025-02-04.21:33:38::SCWDomain:: Using the QEMU args  from install at  : C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:38::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-04.21:33:38::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-04.21:33:38::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:33:38::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:33:38::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:38::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2025-02-04.21:33:38::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:38::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:38::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:38::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:38::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:38::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:38::SCWReader::No isolation master present  
+TRACE::2025-02-04.21:33:43::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:43::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:43::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:43::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:43::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:43::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:43::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:43::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:43::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:45::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:45::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:45::SCWPlatform:: Platform location is U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-04.21:33:45::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:45::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWMssOS::Doing hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:47::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:47::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::update - Opened existing hwdb MP0_wrapper_10
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWMssOS::Doing hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Opened existing hwdb MP0_wrapper_9
+TRACE::2025-02-04.21:33:47::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:47::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:47::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:47::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:47::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:47::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa
+TRACE::2025-02-04.21:33:47::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/tempdsa/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:48::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:48::SCWPlatform::update - Opened existing hwdb MP0_wrapper_10
+TRACE::2025-02-04.21:33:48::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:48::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:48::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Completed hw sync for the mss in domain: zynq_fsbl
+TRACE::2025-02-04.21:33:48::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:48::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:48::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:48::SCWMssOS::Completed hw sync for the mss in domain: domain_ps7_cortexa9_0
+TRACE::2025-02-04.21:33:48::SCWMssOS::Removing the swdes entry for  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:48::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:48::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:48::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:48::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:48::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:48::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:48::SCWPlatform::Do not have an existing db opened. 
+TRACE::2025-02-04.21:33:51::SCWPlatform::Opened new HwDB with name MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:51::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2025-02-04.21:33:51::SCWMssOS::No sw design opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::mss exists loading the mss file  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Opened the sw design from mss  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Adding the swdes entry U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2025-02-04.21:33:51::SCWMssOS::updating the scw layer about changes
+TRACE::2025-02-04.21:33:51::SCWMssOS::Opened the sw design.  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:33:51::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:33:51::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:51::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Adding the swdes entry, mss present, able to open swdb U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-04.21:33:51::SCWMssOS::Writing the mss file completed U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:51::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:51::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:33:51::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:33:51::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:33:51::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:33:51::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:33:51::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:33:51::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"e7eb7ecd472555f72b367dd978989e0a",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+LOG::2025-02-04.21:34:04::SCWPlatform::Started generating the artifacts platform MP0_wrapper_1
+TRACE::2025-02-04.21:34:04::SCWPlatform::Sanity checking of platform is completed
+LOG::2025-02-04.21:34:08::SCWPlatform::Started generating the artifacts for system configuration MP0_wrapper_1
+LOG::2025-02-04.21:34:08::SCWSystem::Checking the domain zynq_fsbl
+LOG::2025-02-04.21:34:08::SCWSystem::Doing application build for :  zynq_fsbl
+TRACE::2025-02-04.21:34:08::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2025-02-04.21:34:08::SCWDomain::Skipping the build for domain :  zynq_fsbl
+LOG::2025-02-04.21:34:08::SCWSystem::Checking the domain domain_ps7_cortexa9_0
+LOG::2025-02-04.21:34:08::SCWSystem::Not a boot domain 
+LOG::2025-02-04.21:34:08::SCWSystem::Started Processing the domain domain_ps7_cortexa9_0
+TRACE::2025-02-04.21:34:08::SCWDomain::Generating domain artifcats
+TRACE::2025-02-04.21:34:08::SCWMssOS::Generating standalone artifcats
+TRACE::2025-02-04.21:34:08::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/qemu/
+TRACE::2025-02-04.21:34:08::SCWMssOS::Copying the qemu file from  C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt To U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/qemu/
+TRACE::2025-02-04.21:34:08::SCWMssOS:: Copying the user libraries. 
+TRACE::2025-02-04.21:34:08::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:34:08::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:34:08::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:34:08::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:34:08::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:34:08::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:34:08::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:34:08::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:34:08::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:34:08::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:34:08::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:34:08::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:34:08::SCWMssOS::Completed writing the mss file at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp
+TRACE::2025-02-04.21:34:08::SCWMssOS::Mss edits present, copying mssfile into export location U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:34:31::SCWMssOS::bsp generated is stale removing and regenerating. 
+TRACE::2025-02-04.21:35:01::SCWMssOS::doing bsp build ... 
+TRACE::2025-02-04.21:35:01::SCWMssOS::System Command Ran  U: & cd  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp & make 
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2025-02-04.21:35:01::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2025-02-04.21:35:01::SCWMssOS::tartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+TRACE::2025-02-04.21:35:01::SCWMssOS::-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+TRACE::2025-02-04.21:35:01::SCWMssOS::ard -nostartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+TRACE::2025-02-04.21:35:01::SCWMssOS::bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+TRACE::2025-02-04.21:35:01::SCWMssOS:: -nostartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2025-02-04.21:35:01::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2025-02-04.21:35:01::SCWMssOS::rtfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:01::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:01::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+TRACE::2025-02-04.21:35:01::SCWMssOS::make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2025-02-04.21:35:01::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2025-02-04.21:35:01::SCWMssOS::rtfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2025-02-04.21:35:02::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2025-02-04.21:35:02::SCWMssOS::tartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:02::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:02::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2025-02-04.21:35:02::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2025-02-04.21:35:02::SCWMssOS::tfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:02::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:02::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+TRACE::2025-02-04.21:35:02::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:02::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:02::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+TRACE::2025-02-04.21:35:03::SCWMssOS::s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+TRACE::2025-02-04.21:35:03::SCWMssOS::startfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:03::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:03::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2025-02-04.21:35:03::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2025-02-04.21:35:03::SCWMssOS::tfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+TRACE::2025-02-04.21:35:03::SCWMssOS::make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2025-02-04.21:35:03::SCWMssOS::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2025-02-04.21:35:03::SCWMssOS::nostartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:05::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:05::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:05::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:05::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2025-02-04.21:35:05::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2025-02-04.21:35:05::SCWMssOS::rtfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+TRACE::2025-02-04.21:35:05::SCWMssOS::make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:05::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:05::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:06::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+TRACE::2025-02-04.21:35:06::SCWMssOS::make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2025-02-04.21:35:06::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2025-02-04.21:35:06::SCWMssOS::artfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:06::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+TRACE::2025-02-04.21:35:06::SCWMssOS::make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2025-02-04.21:35:06::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2025-02-04.21:35:06::SCWMssOS::tfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:06::SCWMssOS::"Compiling axivdma"
+
+TRACE::2025-02-04.21:35:09::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+TRACE::2025-02-04.21:35:09::SCWMssOS::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+TRACE::2025-02-04.21:35:09::SCWMssOS::bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+TRACE::2025-02-04.21:35:09::SCWMssOS:: -nostartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Compiling coresightps_dcc"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+TRACE::2025-02-04.21:35:10::SCWMssOS::as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+TRACE::2025-02-04.21:35:10::SCWMssOS::ostartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Compiling cpu_cortexa9"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2025-02-04.21:35:10::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2025-02-04.21:35:10::SCWMssOS::iles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Compiling ddrps"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:10::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:10::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:10::SCWMssOS::"Compiling devcfg"
+
+TRACE::2025-02-04.21:35:11::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+TRACE::2025-02-04.21:35:11::SCWMssOS::make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2025-02-04.21:35:11::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2025-02-04.21:35:11::SCWMssOS::iles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:11::SCWMssOS::"Compiling dmaps"
+
+TRACE::2025-02-04.21:35:13::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+TRACE::2025-02-04.21:35:13::SCWMssOS::make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2025-02-04.21:35:13::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2025-02-04.21:35:13::SCWMssOS::tfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:13::SCWMssOS::"Compiling emacps"
+
+TRACE::2025-02-04.21:35:14::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+TRACE::2025-02-04.21:35:14::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:14::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:14::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:14::SCWMssOS::"Compiling gpiops"
+
+TRACE::2025-02-04.21:35:16::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+TRACE::2025-02-04.21:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+TRACE::2025-02-04.21:35:16::SCWMssOS::HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+TRACE::2025-02-04.21:35:16::SCWMssOS::les -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:16::SCWMssOS::"Compiling gpio"
+
+TRACE::2025-02-04.21:35:19::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+TRACE::2025-02-04.21:35:19::SCWMssOS::make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:19::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:19::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:19::SCWMssOS::"Compiling qspips"
+
+TRACE::2025-02-04.21:35:20::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+TRACE::2025-02-04.21:35:20::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:20::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:20::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:21::SCWMssOS::"Compiling scugic"
+
+TRACE::2025-02-04.21:35:22::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+TRACE::2025-02-04.21:35:22::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2025-02-04.21:35:22::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2025-02-04.21:35:22::SCWMssOS::rtfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:22::SCWMssOS::"Compiling scutimer"
+
+TRACE::2025-02-04.21:35:23::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+TRACE::2025-02-04.21:35:23::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:23::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:23::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:23::SCWMssOS::"Compiling scuwdt"
+
+TRACE::2025-02-04.21:35:24::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+TRACE::2025-02-04.21:35:24::SCWMssOS::make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+TRACE::2025-02-04.21:35:24::SCWMssOS::HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+TRACE::2025-02-04.21:35:24::SCWMssOS::les -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:24::SCWMssOS::"Compiling sdps"
+
+TRACE::2025-02-04.21:35:26::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+TRACE::2025-02-04.21:35:26::SCWMssOS::make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2025-02-04.21:35:26::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2025-02-04.21:35:26::SCWMssOS::tartfiles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:26::SCWMssOS::"Compiling standalone"
+
+TRACE::2025-02-04.21:35:35::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+TRACE::2025-02-04.21:35:35::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:35::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:35::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:36::SCWMssOS::"Compiling ttcps"
+
+TRACE::2025-02-04.21:35:37::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+TRACE::2025-02-04.21:35:37::SCWMssOS::make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:37::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:37::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:37::SCWMssOS::"Compiling uartps"
+
+TRACE::2025-02-04.21:35:39::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+TRACE::2025-02-04.21:35:39::SCWMssOS::make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2025-02-04.21:35:39::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2025-02-04.21:35:39::SCWMssOS::iles -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:39::SCWMssOS::"Compiling usbps"
+
+TRACE::2025-02-04.21:35:41::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+TRACE::2025-02-04.21:35:41::SCWMssOS::make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+TRACE::2025-02-04.21:35:41::SCWMssOS::IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+TRACE::2025-02-04.21:35:41::SCWMssOS::es -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:41::SCWMssOS::"Compiling video timing controller"
+
+TRACE::2025-02-04.21:35:44::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+TRACE::2025-02-04.21:35:44::SCWMssOS::make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2025-02-04.21:35:44::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2025-02-04.21:35:44::SCWMssOS::files -g -Wall -Wextra"
+
+TRACE::2025-02-04.21:35:44::SCWMssOS::"Compiling xadcps"
+
+TRACE::2025-02-04.21:35:45::SCWMssOS::'Finished building libraries'
+
+TRACE::2025-02-04.21:35:50::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2025-02-04.21:35:50::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+LOG::2025-02-04.21:35:50::SCWSystem::Completed Processing the domain domain_ps7_cortexa9_0
+LOG::2025-02-04.21:35:50::SCWSystem::Completed Processing the sysconfig MP0_wrapper_1
+LOG::2025-02-04.21:35:50::SCWPlatform::Completed generating the artifacts for system configuration MP0_wrapper_1
+TRACE::2025-02-04.21:35:50::SCWPlatform::Started preparing the platform 
+TRACE::2025-02-04.21:35:50::SCWSystem::Writing the bif file for system config MP0_wrapper_1
+TRACE::2025-02-04.21:35:50::SCWSystem::dir created 
+TRACE::2025-02-04.21:35:50::SCWSystem::Writing the bif 
+TRACE::2025-02-04.21:35:50::SCWPlatform::Started writing the spfm file 
+TRACE::2025-02-04.21:35:50::SCWPlatform::Started writing the xpfm file 
+TRACE::2025-02-04.21:35:50::SCWPlatform::Completed generating the platform
+TRACE::2025-02-04.21:35:50::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:35:50::SCWMssOS::Completed writemss as part of save.
+TRACE::2025-02-04.21:35:50::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:35:50::SCWMssOS::Saving the mss changes U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2025-02-04.21:35:50::SCWMssOS::Running validate of swdbs.
+KEYINFO::2025-02-04.21:35:50::SCWMssOS::Could not open the swdb for system_0
+KEYINFO::2025-02-04.21:35:50::SCWMssOS::Could not open the sw design at  system_0
+ERROR: [Hsi 55-1558] Software Design system_0 is not found
+
+TRACE::2025-02-04.21:35:50::SCWMssOS::Cleared the swdb table entry
+TRACE::2025-02-04.21:35:50::SCWMssOS::Adding the swdes entry, mss present, able to open swdb U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2025-02-04.21:35:50::SCWMssOS::Writing the mss file completed U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::Commit changes completed.
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:35:50::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:35:50::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:35:50::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:35:50::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWWriter::formatted JSON is {
+	"platformName":	"MP0_wrapper_1",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"MP0_wrapper_1",
+	"platHandOff":	"U:/cpre488/Labs/MP-0/MP0_wrapper.xsa",
+	"platIntHandOff":	"<platformDir>/hw/MP0_wrapper.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"MP0_wrapper_1",
+	"systems":	[{
+			"systemName":	"MP0_wrapper_1",
+			"systemDesc":	"MP0_wrapper_1",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"MP0_wrapper_1",
+			"sysActiveDom":	"domain_ps7_cortexa9_0",
+			"sysDefaultDom":	"domain_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"6a16c01a2dc85916823989659d34a150",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.3", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"domain_ps7_cortexa9_0",
+					"domainDispName":	"domain_ps7_cortexa9_0",
+					"domainDesc":	"domain_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/qemu_args.txt",
+					"qemuData":	"C:/Xilinx/Vitis/2020.1/data/emulation/platforms/zynq/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.2",
+					"mssFile":	"",
+					"md5Digest":	"5230f16c6d2202348ef9f4c9d3066efb",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2025-02-04.21:35:50::SCWPlatform::updated the xpfm file.
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to open the hw design at U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA given U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA absoulate path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform::DSA directory U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Platform Path U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/hw/MP0_wrapper.xsa
+TRACE::2025-02-04.21:35:50::SCWPlatform:: Unique name xilinx:zed::0.0
+TRACE::2025-02-04.21:35:50::SCWPlatform::Trying to set the existing hwdb with name MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Opened existing hwdb MP0_wrapper_11
+TRACE::2025-02-04.21:35:50::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2025-02-04.21:35:50::SCWMssOS::Checking the sw design at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
+TRACE::2025-02-04.21:35:50::SCWMssOS::DEBUG:  swdes dump  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss|system_0||
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2025-02-04.21:35:50::SCWMssOS::Sw design exists and opened at  U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss
