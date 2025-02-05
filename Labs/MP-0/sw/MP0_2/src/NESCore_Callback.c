@@ -58,9 +58,10 @@ void NESCore_Callback_OutputFrame(word *WorkFrame) {
 // Main input callback. Overwite the passed-by references pad1 and pad2 
 // values, presumably using the buttons and switches on your ZedBoard.
 void NESCore_Callback_InputPadState(dword *pdwPad1, dword *pdwPad2) {
-
+	uint32_t *BTNptr = (uint32_t *)XPAR_AXI_GPIO_0_BASEADDR;
+	uint32_t *SWTptr = (uint32_t *)XPAR_AXI_GPIO_1_BASEADDR;
 	// Currently hard-coded so that player 1 is pressing A and B, and player 2 is pressing nothing.
-	*pdwPad1 = NCTL_A | NCTL_B;
+	*pdwPad1 = *SWTptr | (*BTNptr << 4);//button goes in the lower field switches go in the upper field
 	*pdwPad2 = 0;
 
 	return;
