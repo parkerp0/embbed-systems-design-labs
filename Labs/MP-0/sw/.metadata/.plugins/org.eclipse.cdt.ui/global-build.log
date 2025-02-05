@@ -1,15 +1,57 @@
 Nothing to build in platform 'MP0_wrapper_1'
 
-11:10:59 **** Incremental Build of configuration Debug for project MP0_2 ****
+13:38:54 **** Incremental Build of configuration Debug for project MP0_2 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
 ' '
 make --no-print-directory main-build
-'Building file: ../src/NESCore_Callback.c'
+'Building file: ../src/nes_bootloader.c'
 'Invoking: ARM v7 gcc compiler'
-arm-none-eabi-gcc -Wall -O0 -g3 -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src" -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src\NESCore" -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src\xilsd" -c -fmessage-length=0 -MT"src/NESCore_Callback.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/NESCore_Callback.d" -MT"src/NESCore_Callback.o" -o "src/NESCore_Callback.o" "../src/NESCore_Callback.c"
-'Finished building: ../src/NESCore_Callback.c'
+arm-none-eabi-gcc -Wall -O0 -g3 -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src" -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src\NESCore" -I"U:\cpre488\Labs\MP-0\sw\MP0_2\src\xilsd" -c -fmessage-length=0 -MT"src/nes_bootloader.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/nes_bootloader.d" -MT"src/nes_bootloader.o" -o "src/nes_bootloader.o" "../src/nes_bootloader.c"
+../src/nes_bootloader.c: In function 'nes_load':
+../src/nes_bootloader.c:55:25: warning: pointer targets in passing argument 2 of 'nes_strncpy' differ in signedness [-Wpointer-sign]
+   55 |  nes_strncpy(nes_fname, "zelda.nes", 10);
+      |                         ^~~~~~~~~~~
+      |                         |
+      |                         char *
+In file included from ../src/nes_bootloader.h:30,
+                 from ../src/nes_bootloader.c:19:
+../src/utils.h:24:10: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'char *'
+   24 | uint8_t *nes_strncpy(uint8_t *dest, uint8_t *src, uint8_t n);
+      |          ^~~~~~~~~~~
+../src/nes_bootloader.c:65:27: warning: pointer targets in passing argument 1 of 'NESCore_LoadROM' differ in signedness [-Wpointer-sign]
+   65 |  result = NESCore_LoadROM(nes_fname);
+      |                           ^~~~~~~~~
+      |                           |
+      |                           uint8_t * {aka unsigned char *}
+In file included from ../src/nes_bootloader.c:20:
+U:\cpre488\Labs\MP-0\sw\MP0_2\src\NESCore/NESCore.h:298:33: note: expected 'const char *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+  298 | int NESCore_LoadROM(const char *fileName);
+      |                     ~~~~~~~~~~~~^~~~~~~~
+In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma.h:293,
+                 from ../src/nes_bootloader.h:32,
+                 from ../src/nes_bootloader.c:19:
+../src/nes_bootloader.c: In function 'xil_init':
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xaxivdma_hw.h:344:49: warning: passing argument 2 of 'Xil_Out32' makes integer from pointer without a cast [-Wint-conversion]
+  344 |     XAxiVdma_Out32((BaseAddress) + (RegOffset), (Data))
+      |                                                 ^~~~~~
+      |                                                 |
+      |                                                 uint16_t * {aka short unsigned int *}
+../src/nes_bootloader.c:168:5: note: in expansion of macro 'XAxiVdma_WriteReg'
+  168 |     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_START_ADDR_OFFSET, (uint16_t *)FBUFFER_BASEADDR);  // VDMA MM2S Start Addr 1
+      |     ^~~~~~~~~~~~~~~~~
+In file included from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xgpiops_hw.h:42,
+                 from U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xgpiops.h:109,
+                 from ../src/nes_bootloader.h:24,
+                 from ../src/nes_bootloader.c:19:
+U:/cpre488/Labs/MP-0/sw/MP0_wrapper_1/export/MP0_wrapper_1/sw/MP0_wrapper_1/domain_ps7_cortexa9_0/bspinclude/include/xil_io.h:200:48: note: expected 'u32' {aka 'long unsigned int'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
+  200 | static INLINE void Xil_Out32(UINTPTR Addr, u32 Value)
+      |                                            ~~~~^~~~~
+../src/nes_bootloader.c:110:10: warning: unused variable 'Status' [-Wunused-variable]
+  110 |  XStatus Status = XST_SUCCESS;
+      |          ^~~~~~
+'Finished building: ../src/nes_bootloader.c'
 ' '
 'Building target: MP0_2.elf'
 'Invoking: ARM v7 gcc linker'
@@ -19,6 +61,6 @@ arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=non
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size MP0_2.elf  |tee "MP0_2.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 480363	   4676	5069744	5554783	 54c25f	MP0_2.elf
+ 480523	   4676	5069744	5554943	 54c2ff	MP0_2.elf
 'Finished building: MP0_2.elf.size'
 ' '

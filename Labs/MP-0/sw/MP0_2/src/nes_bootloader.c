@@ -170,6 +170,18 @@ void xil_init() {
     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_HSIZE_OFFSET, 1280);  // 1280 bytes, VDMA MM2S HSIZE
     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_VSIZE_OFFSET, 480);  // 480 lines, VDMA MM2S VSIZE  (Note: Starts VDMA transaction
 
+    //configure tcc0 to output waveform to read the nes controller
+    uint16_t *Tcc0 = (uint16_t *)XPS_TTC0_BASEADDR;
+    uint16_t *interval = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_INTERVAL_VAL_OFFSET);
+    uint16_t *match = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_MATCH_0_OFFSET);
+    uint16_t *IER = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_IER_OFFSET);
+
+    *Tcc0 |= 0x008B;
+    *interval |= 16666;
+    *match |= 12;
+    *IER |= 2;
+    *Tcc0 = 0x008A;
+
 
   	return;
 }
