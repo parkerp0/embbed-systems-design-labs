@@ -63,6 +63,8 @@
 #define LINE_LENGTH 82
 #define TFT_DEVICE_ID 0
 
+#define TCC2OFFSET 0x00000004u
+
 // Data structure to hold individual rom metadata
 typedef struct {
   uint8_t key[9];

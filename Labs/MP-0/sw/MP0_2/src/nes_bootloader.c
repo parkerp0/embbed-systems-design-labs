@@ -171,16 +171,40 @@ void xil_init() {
     XAxiVdma_WriteReg(XPAR_AXI_VDMA_0_BASEADDR, XAXIVDMA_MM2S_ADDR_OFFSET + XAXIVDMA_VSIZE_OFFSET, 480);  // 480 lines, VDMA MM2S VSIZE  (Note: Starts VDMA transaction
 
     //configure tcc0 to output waveform to read the nes controller
-    uint16_t *Tcc0 = (uint16_t *)XPS_TTC0_BASEADDR;
+    uint16_t *Tcc0Clk = (uint16_t *)(XPS_TTC0_BASEADDR);
+    uint16_t *Tcc0 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_CNT_CNTRL_OFFSET);
     uint16_t *interval = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_INTERVAL_VAL_OFFSET);
     uint16_t *match = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_MATCH_0_OFFSET);
     uint16_t *IER = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_IER_OFFSET);
 
-    *Tcc0 |= 0x008B;
-    *interval |= 16666;
-    *match |= 12;
-    *IER |= 2;
-    *Tcc0 = 0x008A;
+
+
+
+    //output NES_latch
+    *Tcc0 = 0x004B;
+    *Tcc0Clk = 0x000d;
+    *interval = 14453;
+    *match = 11;
+    *IER = 2;
+    *Tcc0 = 0x004A;
+
+   //configure tcc1 to output data clock on the PL
+   uint16_t *Tcc0Clk_1 = (uint16_t *)(XPS_TTC0_BASEADDR + TCC2OFFSET);
+   uint16_t *Tcc0_1 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_CNT_CNTRL_OFFSET + TCC2OFFSET);
+   uint16_t *interval_1 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_INTERVAL_VAL_OFFSET + TCC2OFFSET);
+   uint16_t *match_1 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_MATCH_0_OFFSET + TCC2OFFSET);
+   uint16_t *IER_1 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_IER_OFFSET + TCC2OFFSET);
+
+   //output NES_data
+   *Tcc0_1 = 0x000B;
+   *Tcc0Clk_1 = 0x000b;
+   *interval_1 = 20;
+   *match_1 = 10;
+   *IER_1 = 1;
+   //*Tcc0_1 = 0x000A;
+
+   //turn on interrupts
+
 
 
   	return;

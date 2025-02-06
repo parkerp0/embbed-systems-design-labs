@@ -1,6 +1,6 @@
 Nothing to build in platform 'MP0_wrapper_1'
 
-13:38:54 **** Incremental Build of configuration Debug for project MP0_2 ****
+17:03:14 **** Incremental Build of configuration Debug for project MP0_2 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -61,6 +61,6 @@ arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=non
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size MP0_2.elf  |tee "MP0_2.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 480523	   4676	5069744	5554943	 54c2ff	MP0_2.elf
+ 480635	   4676	5069744	5555055	 54c36f	MP0_2.elf
 'Finished building: MP0_2.elf.size'
 ' '
