@@ -178,3 +178,17 @@ timestamp=[2025-02-06 16:58:38], mode=PLATFORM_GENERATION, duration=0:00:11.742,
 timestamp=[2025-02-06 16:58:51], mode=BUILD, duration=0:00:09.272, duration_ms=9272, data={name=MP0_2, configuration=Debug, clean_build=false}
 timestamp=[2025-02-06 17:01:38], mode=BUILD, duration=0:00:05.796, duration_ms=5796, data={name=MP0_2, configuration=Debug, clean_build=false}
 timestamp=[2025-02-06 17:03:19], mode=BUILD, duration=0:00:05.681, duration_ms=5681, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 18:36:30], mode=PLATFORM_GENERATION, duration=0:01:53.156, duration_ms=113156, data={name=MP0_wrapper_1}
+timestamp=[2025-02-06 18:36:48], mode=BUILD, duration=0:00:11.714, duration_ms=11714, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 18:43:58], mode=BUILD, duration=0:00:06.105, duration_ms=6105, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:02:34], mode=BUILD, duration=0:00:06.315, duration_ms=6315, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:06:31], mode=BUILD, duration=0:00:06.203, duration_ms=6203, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:09:01], mode=BUILD, duration=0:00:05.641, duration_ms=5641, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:20:58], mode=WORKBENCH_START, duration=0:00:07.381, duration_ms=7381, data={}
+timestamp=[2025-02-06 19:20:59], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.125, duration_ms=125, data={}
+timestamp=[2025-02-06 19:20:59], mode=WORKBENCH_UI_INIT, duration=0:00:00.797, duration_ms=797, data={editors_count=35, platform_editors_count=10, projects_count=10, platform_projects_count=1, active_platform_editor=false, projects=MP0_2,MP0_2_system,MP0_wrapper_1,RemoteSystemsTempFiles,VGAtest,VGAtest_system,cyclone_checker,cyclone_checker_system,vga_test,vga_test_system}
+timestamp=[2025-02-06 19:21:35], mode=BUILD, duration=0:00:06.712, duration_ms=6712, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:28:39], mode=BUILD, duration=0:00:05.533, duration_ms=5533, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 19:46:06], mode=BUILD, duration=0:00:05.655, duration_ms=5655, data={name=MP0_2, configuration=Debug, clean_build=false}
+timestamp=[2025-02-06 20:07:13], mode=PLATFORM_GENERATION, duration=0:00:14.014, duration_ms=14014, data={name=MP0_wrapper_1}
+timestamp=[2025-02-06 20:07:25], mode=BUILD, duration=0:00:06.969, duration_ms=6969, data={name=MP0_2, configuration=Debug, clean_build=false}

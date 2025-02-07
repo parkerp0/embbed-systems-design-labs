@@ -185,8 +185,8 @@ void xil_init() {
     *Tcc0Clk = 0x000d;
     *interval = 14453;
     *match = 11;
-    *IER = 2;
-    *Tcc0 = 0x004A;
+    //*IER = 2;
+    //*Tcc0 = 0x004A;
 
    //configure tcc1 to output data clock on the PL
    uint16_t *Tcc0Clk_1 = (uint16_t *)(XPS_TTC0_BASEADDR + TCC2OFFSET);
@@ -200,7 +200,7 @@ void xil_init() {
    *Tcc0Clk_1 = 0x000b;
    *interval_1 = 20;
    *match_1 = 10;
-   *IER_1 = 1;
+   //*IER_1 = 1;
    //*Tcc0_1 = 0x000A;
 
    //turn on interrupts
