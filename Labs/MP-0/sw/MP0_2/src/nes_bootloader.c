@@ -52,7 +52,7 @@ void nes_load() {
 	int32_t result = 0, i;
 	uint8_t nes_fname[17];
 
-	nes_strncpy(nes_fname, "zelda.nes", 10);
+	nes_strncpy(nes_fname, "contra.nes", 10);
 
 	usleep(100000);
 

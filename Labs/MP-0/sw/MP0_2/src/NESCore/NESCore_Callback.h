@@ -46,8 +46,8 @@ uint32_t squeue_tail;
 uint32_t squeue_length;
 
 // Controller bitmasks for the NESCore
-#define NCTL_A      0x01
-#define NCTL_B      0x02
+#define NCTL_A      0x100
+#define NCTL_B      0x1
 #define NCTL_SELECT 0x04
 #define NCTL_START  0x08
 #define NCTL_UP     0x10

@@ -71,10 +71,12 @@ void NESCore_Callback_InputPadState(dword *pdwPad1, dword *pdwPad2) {
 
 	//uint32_t *BTNptr = (uint32_t *)XPAR_AXI_GPIO_0_BASEADDR;
 	//uint32_t *SWTptr = (uint32_t *)XPAR_AXI_GPIO_1_BASEADDR;
-	uint32_t *SNES = (uint32_t *)XPAR_AXI_GPIO_2_BASEADDR;
-	// Currently hard-coded so that player 1 is pressing A and B, and player 2 is pressing nothing.
-	*pdwPad1 = ~(*SNES);//button goes in the lower field switches go in the upper field
-	*pdwPad2 = 0;
+	uint32_t *SNES_1 = (uint32_t *)XPAR_AXI_GPIO_0_BASEADDR;
+	uint32_t *SNES_2 = (uint32_t *)(XPAR_AXI_GPIO_0_BASEADDR + 0x00000008u);
+
+	*pdwPad1 = ~(*SNES_1);
+
+	*pdwPad2 = ~(*SNES_2);
 
 	return;
 }

@@ -14,7 +14,7 @@
 	<item value="Auto Detect" key="cyclone_checker-device"/>
 	<item value="false" key="vga_test-partial_bit"/>
 	<item value="false" key="vga_test-skip_rev_check"/>
-	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248AA38DA&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248AA38DA-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248AA38DA-23727093-0&quot;}}]}" key="devices_info_Local"/>
+	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248B9DA56&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248B9DA56-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248B9DA56-23727093-0&quot;}}]}" key="devices_info_Local"/>
 	<item value="U:\cpre488\Labs\MP-0\sw\MP0_wrapper_1\bitstream\MP0_wrapper.bit" key="vga_test-bitFile"/>
 	<item value="Local" key="vga_test-target"/>
 	<item value="" key="MP0_2-bmmFile"/>

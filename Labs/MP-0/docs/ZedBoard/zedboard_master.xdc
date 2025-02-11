@@ -97,9 +97,9 @@ set_property PACKAGE_PIN Y10  [get_ports {data_clock}];  # "JA3" #data clock
 # ----------------------------------------------------------------------------
 # JB Pmod - Bank 13
 # ---------------------------------------------------------------------------- 
-set_property PACKAGE_PIN W12 [get_ports {JB1}];  # "JB1"
-set_property PACKAGE_PIN W11 [get_ports {JB2}];  # "JB2"
-set_property PACKAGE_PIN V10 [get_ports {JB3}];  # "JB3"
+set_property PACKAGE_PIN W12 [get_ports {serial_data_2}];  # "JB1" #serial data 2
+set_property PACKAGE_PIN W11 [get_ports {data_latch_2}];  # "JB2" #data latch 2
+set_property PACKAGE_PIN V10 [get_ports {data_clock_2}];  # "JB3" #data clock 2
 #set_property PACKAGE_PIN W8 [get_ports {JB4}];  # "JB4"
 #set_property PACKAGE_PIN V12 [get_ports {JB7}];  # "JB7"
 #set_property PACKAGE_PIN W10 [get_ports {JB8}];  # "JB8"

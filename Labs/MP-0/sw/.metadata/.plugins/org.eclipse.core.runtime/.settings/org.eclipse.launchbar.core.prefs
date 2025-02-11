@@ -1,9 +1,10 @@
 LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/arch=x86_64
 LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/name=Local
 LaunchTargetManager/org.eclipse.launchbar.core.launchTargetType.local,Local/os=win32
-configDescList=org.eclipse.launchbar.core.descriptorType.default\:Debugger_cyclone_checker-Default,org.eclipse.launchbar.core.descriptorType.default\:Debugger_vga_test-Default,org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Default
+configDescList=org.eclipse.launchbar.core.descriptorType.default\:Debugger_cyclone_checker-Default,org.eclipse.launchbar.core.descriptorType.default\:Debugger_vga_test-Default,org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Emulation,org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Default
 eclipse.preferences.version=1
-org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Default/activeLaunchMode=debug
+org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Default/activeLaunchMode=run
 org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Default/activeLaunchTarget=org.eclipse.launchbar.core.launchTargetType.local\:Local
+org.eclipse.launchbar.core.descriptorType.default\:Debugger_MP0_2-Emulation/activeLaunchMode=run
 org.eclipse.launchbar.core.descriptorType.default\:Debugger_cyclone_checker-Default/activeLaunchMode=run
 org.eclipse.launchbar.core.descriptorType.default\:Debugger_vga_test-Default/activeLaunchMode=run
