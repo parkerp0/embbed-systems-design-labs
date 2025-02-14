@@ -1,0 +1,138 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.717936",
+   "Default View_TopLeft":"685,313",
+   "ExpandedHierarchyInLayout":"",
+   "comment_0":"1/28/25 ... 2:07
+We don't know what we are doing
+I hope this works",
+   "comment_1":"1/29/25 ... 12:11 pm
+parker is going to fix the rgb 
+he already di d! ",
+   "comment_2":"1/30/25 .. 2:35 
+currently fighting the VDMA
+.. and losing",
+   "comment_3":"1/31/25 ... 12:14
+Collin really do be the one
+"it's trivival"",
+   "comment_4":"1/31/25 .. 12:15
+"it's trivial" -Collin",
+   "comment_5":"1/31/25 .. 3:23
+after 18 of MP-0
+we have a vga adaptor that displays a test",
+   "commentid":"comment_1|comment_3|comment_0|comment_2|comment_4|comment_5|",
+   "fillcolor_comment_1":"",
+   "fillcolor_comment_3":"",
+   "font_comment_0":"14",
+   "font_comment_1":"14",
+   "font_comment_2":"14",
+   "font_comment_3":"14",
+   "font_comment_4":"14",
+   "font_comment_5":"14",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 7 -x 2270 -y 660 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 7 -x 2270 -y 680 -defaultsOSRD
+preplace port VGA_VS -pg 1 -lvl 7 -x 2270 -y 340 -defaultsOSRD
+preplace port VGA_HS -pg 1 -lvl 7 -x 2270 -y 320 -defaultsOSRD
+preplace port data_latch -pg 1 -lvl 7 -x 2270 -y 720 -defaultsOSRD
+preplace port data_clock -pg 1 -lvl 7 -x 2270 -y 760 -defaultsOSRD
+preplace port serial_data -pg 1 -lvl 0 -x 0 -y 1120 -defaultsOSRD
+preplace port data_latch_2 -pg 1 -lvl 7 -x 2270 -y 740 -defaultsOSRD
+preplace port serial_data_2 -pg 1 -lvl 0 -x 0 -y 1030 -defaultsOSRD
+preplace port data_clock_2 -pg 1 -lvl 7 -x 2270 -y 780 -defaultsOSRD
+preplace portBus VGA_R -pg 1 -lvl 7 -x 2270 -y 260 -defaultsOSRD
+preplace portBus VGA_B -pg 1 -lvl 7 -x 2270 -y 60 -defaultsOSRD
+preplace portBus VGA_G -pg 1 -lvl 7 -x 2270 -y 160 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 5 -x 1720 -y 740 -defaultsOSRD
+preplace inst axi_vdma_0 -pg 1 -lvl 3 -x 910 -y 710 -defaultsOSRD
+preplace inst v_axi4s_vid_out_0 -pg 1 -lvl 5 -x 1720 -y 370 -defaultsOSRD
+preplace inst rst_ps7_0_50M -pg 1 -lvl 1 -x 200 -y 710 -defaultsOSRD
+preplace inst xlslice_0 -pg 1 -lvl 6 -x 2120 -y 260 -defaultsOSRD
+preplace inst xlslice_1 -pg 1 -lvl 6 -x 2120 -y 60 -defaultsOSRD
+preplace inst xlslice_2 -pg 1 -lvl 6 -x 2120 -y 160 -defaultsOSRD
+preplace inst axi_mem_intercon -pg 1 -lvl 4 -x 1290 -y 730 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 2 -x 550 -y 810 -defaultsOSRD
+preplace inst v_tc_0 -pg 1 -lvl 4 -x 1290 -y 420 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 3 -x 910 -y 520 -defaultsOSRD
+preplace inst bit4counter_0 -pg 1 -lvl 5 -x 1720 -y 950 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 3 -x 910 -y 910 -defaultsOSRD
+preplace inst decoder4to16_snes_bu_0 -pg 1 -lvl 6 -x 2120 -y 1150 -defaultsOSRD
+preplace inst decoder4to16_snes_bu_1 -pg 1 -lvl 6 -x 2120 -y 960 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 30 1040 NJ 1040 NJ 1040 NJ 1040 NJ 1040 1940
+preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 1 4 390 1030 730 820 1120 580 1490J
+preplace netloc v_axi4s_vid_out_0_vid_vsync 1 5 2 NJ 340 NJ
+preplace netloc v_axi4s_vid_out_0_vid_hsync 1 5 2 NJ 320 NJ
+preplace netloc xlslice_0_Dout 1 6 1 NJ 260
+preplace netloc v_axi4s_vid_out_0_vid_data 1 5 1 1990 60n
+preplace netloc xlslice_1_Dout 1 6 1 NJ 60
+preplace netloc xlslice_2_Dout 1 6 1 NJ 160
+preplace netloc processing_system7_0_FCLK_CLK1 1 0 6 20 810 380 1010 720 1000 1100 590 1500 880 1930
+preplace netloc xlconstant_0_dout 1 3 2 1130 560 1480J
+preplace netloc v_tc_0_vsync_out 1 4 1 1470 360n
+preplace netloc v_tc_0_hsync_out 1 4 1 1460 340n
+preplace netloc v_tc_0_active_video_out 1 4 1 1450 320n
+preplace netloc rst_ps7_0_50M_interconnect_aresetn 1 1 3 370J 460 NJ 460 N
+preplace netloc v_axi4s_vid_out_0_vtg_ce 1 3 3 1140 570 NJ 570 1990
+preplace netloc processing_system7_0_TTC0_WAVE0_OUT 1 4 3 1500 1080 1990 740 2250J
+preplace netloc processing_system7_0_TTC0_WAVE1_OUT 1 4 3 1470 1030 1970 760 2250J
+preplace netloc wen_0_1 1 0 6 NJ 1120 NJ 1120 NJ 1120 NJ 1120 NJ 1120 NJ
+preplace netloc bit4counter_0_counter 1 5 1 1960 950n
+preplace netloc serial_data_2_1 1 0 6 NJ 1030 370J 1070 NJ 1070 NJ 1070 NJ 1070 1980J
+preplace netloc decoder4to16_snes_bu_0_buttons 1 3 4 1130 1000 1450J 1060 NJ 1060 2250
+preplace netloc decoder4to16_snes_bu_1_buttons 1 3 4 1090 1010 1440J 1050 NJ 1050 2250
+preplace netloc processing_system7_0_DDR 1 5 2 NJ 660 NJ
+preplace netloc axi_mem_intercon_M00_AXI 1 4 1 1510 720n
+preplace netloc axi_vdma_0_M_AXI_MM2S 1 3 1 1110 670n
+preplace netloc v_tc_0_vtiming_out 1 4 1 1440 300n
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 5 400 1020 NJ 1020 NJ 1020 NJ 1020 1950
+preplace netloc ps7_0_axi_periph_M01_AXI 1 2 2 700 340 NJ
+preplace netloc ps7_0_axi_periph_M00_AXI 1 2 1 710 660n
+preplace netloc processing_system7_0_FIXED_IO 1 5 2 NJ 680 NJ
+preplace netloc axi_vdma_0_M_AXIS_MM2S 1 3 2 1090 280 NJ
+preplace netloc ps7_0_axi_periph_M02_AXI 1 2 1 710 810n
+preplace cgraphic comment_2 place top 0 0 textcolor 4 linecolor 3
+preplace cgraphic comment_1 place top 0 0 textcolor 4 linecolor 3
+preplace cgraphic comment_0 place top 0 0 textcolor 4 linecolor 3
+preplace cgraphic comment_5 place top 0 0 textcolor 4 linecolor 3
+levelinfo -pg 1 0 200 550 910 1290 1720 2120 2270
+pagesize -pg 1 -db -bbox -sgen -140 0 2410 1240
+",
+   "linecolor_comment_1":"",
+   "linecolor_comment_3":"",
+   "linktoobj_comment_0":"",
+   "linktoobj_comment_1":"/xlslice_0/Din",
+   "linktoobj_comment_2":"",
+   "linktoobj_comment_3":"/xlconstant_0",
+   "linktoobj_comment_4":"",
+   "linktoobj_comment_5":"",
+   "linktotype_comment_0":"bd_design",
+   "linktotype_comment_1":"bd_pin",
+   "linktotype_comment_2":"bd_design",
+   "linktotype_comment_3":"bd_cell",
+   "linktotype_comment_4":"bd_design",
+   "linktotype_comment_5":"bd_design",
+   "textcolor_comment_1":"",
+   "textcolor_comment_3":""
+}
+{
+   """""""""""""""""""da_axi4_cnt""""""""""""""""""":"5",
+   """""""""""""""""""da_clkrst_cnt""""""""""""""""""":"21",
+   """""""""""""""""""da_ps7_cnt""""""""""""""""""":"2",
+   """""""""""""""da_axi4_cnt""""""""""""""":"4",
+   """""""""""""""da_clkrst_cnt""""""""""""""":"2",
+   """""""""""da_axi4_cnt""""""""""":"2",
+   """""""""""da_board_cnt""""""""""":"3",
+   """"""""da_axi4_cnt"""""""":"1",
+   """""""da_clkrst_cnt""""""":"1",
+   """""da_clkrst_cnt""""":"1",
+   "da_axi4_cnt":"1"
+}
+{
+   "/comment_0":"comment_0",
+   "/comment_2":"comment_2",
+   "/comment_4":"comment_4",
+   "/comment_5":"comment_5",
+   "/xlconstant_0/comment_3":"comment_3",
+   "/xlslice_0/Din/comment_1":"comment_1"
+}

@@ -19,8 +19,11 @@
 ----------------------------------------------------------------------------------
 
 
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use IEEE.STD_LOGIC_ARITH.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -36,11 +39,17 @@ port(
     clk:        in std_logic; --input clock for timing the signals
     ppm_in:     in std_logic; --input ppm wave
     reset:      in std_logic; --hardware reset input active low
-    sync_in:    in std_logic; --sync pulse timing >= configed register
-    rst_match:  out std_logic; --1 if fake sync channel reset counter
-    channel:    out std_logic_vector(2 downto 0); --which channel the ppm info should be read into
+    sync_value: in std_logic_vector(31 downto 0);
+
     cap_complete: out std_logic; --one when capture of frame is complete
-    inc:        out std_logic --increament the correct register
+
+    CH1:        out std_logic_vector(31 downto 0);
+    CH2:        out std_logic_vector(31 downto 0);
+    CH3:        out std_logic_vector(31 downto 0);
+    CH4:        out std_logic_vector(31 downto 0);
+    CH5:        out std_logic_vector(31 downto 0);
+    CH6:        out std_logic_vector(31 downto 0)
+
 );
 end ppm_capture;
 
@@ -52,6 +61,20 @@ type STATE_type is (SyncActive,SyncIdle,CH1Active,CH1Idle,CH2Active,CH2Idle,CH3A
 
 signal curr_state   : STATE_type;
 signal nxt_state    : STATE_type;
+
+signal CH1_latch  : std_logic_vector(31 downto 0);
+signal CH2_latch  : std_logic_vector(31 downto 0);
+signal CH3_latch  : std_logic_vector(31 downto 0);
+signal CH4_latch  : std_logic_vector(31 downto 0);
+signal CH5_latch  : std_logic_vector(31 downto 0);
+signal CH6_latch  : std_logic_vector(31 downto 0);
+signal sync_reg: std_logic_vector(31 downto 0);
+
+signal inc  : std_logic;
+signal channel:std_logic_vector(2 downto 0);
+signal rst_match: std_logic;
+signal sync: std_logic;
+
 
 begin
 
@@ -91,7 +114,7 @@ begin
                 nxt_state <= SyncActive;
                 channel <= "000";
                 inc <= '1';
-            elsif(ppm_in = '0' and sync_in = '0') then
+            elsif(ppm_in = '0' and sync = '0') then
                 nxt_state <= SyncActive;
                 rst_match <= '1';
                 channel <= "000";
@@ -253,4 +276,67 @@ begin
             inc <= '0';
     end case;
 end process;
+
+CH_regs: process(clk)
+begin
+	if(rising_edge(clk)) then 
+		if(reset = '0' or rst_match = '1') then
+			CH1_latch <= (others => '0');
+			CH2_latch <= (others => '0');
+			CH3_latch <= (others => '0');
+			CH4_latch <= (others => '0');
+			CH5_latch <= (others => '0');
+			CH6_latch <= (others => '0');
+
+            sync_reg <= (others => '0');
+		elsif(inc = '1') then
+			case channel is 
+                when "000" =>
+                    sync_reg <= sync_reg + 1;
+				when "001" =>
+					CH1_latch <= CH1_latch + 1;
+				when "010" =>
+					CH2_latch <= CH2_latch + 1;
+				when "011" =>
+					CH3_latch <= CH3_latch + 1;
+				when "100" =>
+					CH4_latch <= CH4_latch + 1;
+				when "101" =>
+					CH5_latch <= CH5_latch + 1;
+				when "110" =>
+					CH6_latch <= CH6_latch + 1;
+				when others =>
+					CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
+
+                    sync_reg <= sync_reg;
+			end case;
+		end if;
+	end if;
+end process;
+
+syncDetectLatch:process(clk)
+begin
+    if(rising_edge(clk)) then
+        if(reset = '0' or rst_match = '1') then
+            sync <= '0';
+        elsif(sync_reg = sync_value) then
+            sync <= '1';
+        else
+            sync <= sync;
+        end if;
+    end if;
+end process;
+        
+CH1 <= CH1_latch;
+CH2 <= CH2_latch;
+CH3 <= CH3_latch;
+CH4 <= CH4_latch;
+CH5 <= CH5_latch;
+CH6 <= CH6_latch;
+
 end Behavioral;

@@ -1,0 +1,1 @@
+-wto "c734b28056244349ad6527b0cfee3ee2" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "xilinx_vip" -L "unisims_ver" -L "unimacro_ver" -L "secureip" -L "xpm" --snapshot "tb4to16decoder_snes_buttons_behav" "xil_defaultlib.tb4to16decoder_snes_buttons" "xil_defaultlib.glbl" -log "elaborate.log" 

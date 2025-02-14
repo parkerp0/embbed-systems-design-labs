@@ -90,29 +90,41 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 
 	--Capture component
 	component ppm_capture is
-	port(
-		clk:        in std_logic; --input clock for timing the signals
-		ppm_in:     in std_logic; --input ppm wave
-		reset:      in std_logic; --hardware reset input from reset module
-		sync_in:    in std_logic; --sync pulse timing >= configed register
-		rst_match:  out std_logic; --1 if fake sync channel reset counter
-		channel:    out std_logic_vector(2 downto 0); --which channel the ppm info should be read into
-		cap_complete: out std_logic; --one when capture of frame is complete
-		inc:        out std_logic --increament the correct register
-	);
-	end component;
+        port(
+            clk:        in std_logic; --input clock for timing the signals
+            ppm_in:     in std_logic; --input ppm wave
+            reset:      in std_logic; --hardware reset input active low
+            sync_value: in std_logic_vector(31 downto 0);
+            cap_complete: out std_logic; --one when capture of frame is complete
+            CH1:        out std_logic_vector(31 downto 0);
+            CH2:        out std_logic_vector(31 downto 0);
+            CH3:        out std_logic_vector(31 downto 0);
+            CH4:        out std_logic_vector(31 downto 0);
+            CH5:        out std_logic_vector(31 downto 0);
+            CH6:        out std_logic_vector(31 downto 0)
+        );
+    end component;
 
 	--signals capture
-	signal sync_in:		std_logic;
-	signal rst_match:	std_logic;
-	signal channel:		std_logic_vector(2 downto 0);
 	signal cap_done:	std_logic;
-	signal inc:			std_logic;
+	signal CH1_in: std_logic_vector(31 downto 0);
+	signal CH2_in: std_logic_vector(31 downto 0);
+	signal CH3_in: std_logic_vector(31 downto 0);
+	signal CH4_in: std_logic_vector(31 downto 0);
+	signal CH5_in: std_logic_vector(31 downto 0);
+	signal CH6_in: std_logic_vector(31 downto 0);
 
 	--signals generate
 	signal counter  : std_logic_vector(3 downto 0);
 
-	--input for the outpux
+	--input for the output
+	signal slv_reg20_mux:	std_logic_vector(31 downto 0);
+	signal slv_reg21_mux:	std_logic_vector(31 downto 0);
+	signal slv_reg22_mux:	std_logic_vector(31 downto 0);
+	signal slv_reg23_mux:	std_logic_vector(31 downto 0);
+	signal slv_reg24_mux:	std_logic_vector(31 downto 0);
+	signal slv_reg25_mux:	std_logic_vector(31 downto 0);
+
 	signal pre_ppm_out:	std_logic;
 
 
@@ -123,8 +135,10 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 		rst:		in  std_logic; 				      --reset
 		count:      in  std_logic_vector(3 downto 0); --next data register
 		complete:   out std_logic;					  --frame generation done  
-		ppm_out:    out std_logic;					  --output frame
-	)
+		ppm_out:    out std_logic					  --output frame
+	);
+	end component;
+	
 
 
 	-- AXI4LITE signals
@@ -293,7 +307,7 @@ begin
 	      slv_reg6 <= (others => '0');
 	      slv_reg7 <= (others => '0');
 	      slv_reg8 <= (others => '0');
---	      slv_reg9 <= (others => '0');
+	      slv_reg9 <= (others => '0');
 --	      slv_reg10 <= (others => '0');
 --	      slv_reg11 <= (others => '0');
 --	      slv_reg12 <= (others => '0');
@@ -393,13 +407,13 @@ begin
 	              end if;
 	            end loop;
 	          when b"01001" =>
---	            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8-1) loop
---	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
---	                -- Respective byte enables are asserted as per write strobes                   
---	                -- slave registor 9
---	                slv_reg9(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
---	              end if;
---	            end loop;
+	            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8-1) loop
+	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
+	                -- Respective byte enables are asserted as per write strobes                   
+	                -- slave registor 9
+	                slv_reg9(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	              end if;
+	            end loop;
 --	          when b"01010" =>
 --	            for byte_index in 0 to (C_S_AXI_DATA_WIDTH/8-1) loop
 --	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
@@ -586,7 +600,7 @@ begin
 	            slv_reg6 <= slv_reg6;
 	            slv_reg7 <= slv_reg7;
 	            slv_reg8 <= slv_reg8;
---	            slv_reg9 <= slv_reg9;
+	            slv_reg9 <= slv_reg9;
 --	            slv_reg10 <= slv_reg10;
 --	            slv_reg11 <= slv_reg11;
 --	            slv_reg12 <= slv_reg12;
@@ -794,77 +808,49 @@ begin
 	--running through the entire AXI interface
 
 	-- Add user logic here
-	capture:ppm_capture 
+	capture_channel: ppm_capture
 	port map(
-		clk => S_AXI_ACLK,
-		ppm_in => ppm_in,
-		reset => S_AXI_ARESETN,
-		sync_in => sync_in,
-		rst_match => rst_match,
-		channel => channel,
-		cap_complete => cap_done,
-		inc => inc
+    	clk => S_AXI_ACLK,
+    	ppm_in => ppm_in,
+    	reset => S_AXI_ARESETN,
+    	sync_value => slv_reg9, --connect reg9 value to for adjustable sync detection
+    	cap_complete => cap_done,
+    	CH1 => CH1_in,
+    	CH2 => CH2_in,
+    	CH3 => CH3_in,
+    	CH4 => CH4_in,
+    	CH5 => CH5_in,
+    	CH6 => CH6_in
 	);
 
-	--Essentially A mux into a d-flop that latches if ppm ever makes it into the sync pulse
-	syncCheck: process(S_AXI_ACLK)
-	begin
-		if(rising_edge(S_AXI_ACLK)) then
-			if(S_AXI_ARESETN = '0' or rst_match = '1') then
-				sync_in <= '0';
-			elsif(sync_in = '1') then
-				sync_in <= '1';
-			elsif(slv_reg8 = slv_reg9) then
-				sync_in<= '1';
-			else
-				sync_in <= '0';
-			end if;
-		end if;
-	end process;
-
-
-	--keep track of the increamentation of the correct registers for the ppm capture
-	--may result in problems with double driving if not disconnected from axi writes
-	--might also cause double driver from sync check
+	--when capture is complete update register file with values from capture channel
 	increment: process(S_AXI_ACLK)
 	begin
 		if(rising_edge(S_AXI_ACLK)) then 
-			if(S_AXI_ARESETN = '0' or rst_match = '1') then
-				slv_reg9 <= (others => '0');
+			if(S_AXI_ARESETN = '0') then -- reset
+				slv_reg1 <=  (others => '0');
 				slv_reg10 <= (others => '0');
 				slv_reg11 <= (others => '0');
 				slv_reg12 <= (others => '0');
 				slv_reg13 <= (others => '0');
 				slv_reg14 <= (others => '0');
 				slv_reg15 <= (others => '0');
-			elsif(inc = '1') then
-				case channel is 
-					when "000" =>
-						slv_reg9 <= slv_reg9 + 1;
-					when "001" =>
-						slv_reg10 <= slv_reg10 + 1;
-					when "010" =>
-						slv_reg11 <= slv_reg11 + 1;
-					when "011" =>
-						slv_reg12 <= slv_reg12 + 1;
-					when "100" =>
-						slv_reg13 <= slv_reg13 + 1;
-					when "101" =>
-						slv_reg14 <= slv_reg14 + 1;
-					when "110" =>
-						slv_reg15 <= slv_reg15 + 1;
-					when others =>
-						slv_reg9 <= slv_reg9;
-						slv_reg10 <= slv_reg10;
-						slv_reg11 <= slv_reg11;
-						slv_reg12 <= slv_reg12;
-						slv_reg13 <= slv_reg13;
-						slv_reg14 <= slv_reg14;
-						slv_reg15 <= slv_reg15;
-				end case;
-			end if;
-			if(cap_done = '1') then --inc the total frames captured register
+			elsif(cap_done = '1') then -- overwrite
+				slv_reg10 <= CH1_in;
+				slv_reg11 <= CH2_in;
+				slv_reg12 <= CH3_in;
+				slv_reg13 <= CH4_in;
+				slv_reg14 <= CH5_in;
+				slv_reg15 <= CH6_in;
 				slv_reg1 <= slv_reg1 + 1;
+			else --latch
+				slv_reg10 <= slv_reg10;
+				slv_reg11 <= slv_reg11;
+				slv_reg12 <= slv_reg12;
+				slv_reg13 <= slv_reg13;
+				slv_reg14 <= slv_reg14;
+				slv_reg15 <= slv_reg15;
+				slv_reg1 <= slv_reg1;
 			end if;
 		end if;
 	end process;
@@ -872,15 +858,20 @@ begin
 	--take the clock cycles from the writable registers
 	--to time states and increment counter for
 	--generator to move to the next state 
-	count: process(S_AXI_ACLK)
-	begin
-		if(rising_edge(S_AXI_ACLK)) then
-			case counter is
-				when "0000" =>
-					if
+--	count: process(S_AXI_ACLK)
+--	begin
+--		if(rising_edge(S_AXI_ACLK)) then
+--			case counter is
+--				when "0000" =>
+--					if
 
 
-			
+	--software relay mux
+	--mux 20-25 to make a software relay
+	-- software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
+	-- begin
+	-- 	if(slv_reg0(0) = '1')
+	-- 		slv_reg20
 			
 
 	--final mux for the output of ppm

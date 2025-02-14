@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../IP/4to16decoder_snes_buttons.vhd" \
+"../../../../IP/tb4to16decoder_snes_buttons.vhd" \
+
+# Do not sort compile order
+nosort
