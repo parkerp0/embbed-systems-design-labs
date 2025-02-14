@@ -16,7 +16,8 @@ entity axi_ppm_v1_0 is
 	);
 	port (
 		-- Users to add ports here
-
+		ppm_input : in std_logic;
+        ppm_output: out std_logic;
 		-- User ports ends
 		-- Do not modify the ports beyond this line
 
@@ -55,6 +56,10 @@ architecture arch_imp of axi_ppm_v1_0 is
 		C_S_AXI_ADDR_WIDTH	: integer	:= 7
 		);
 		port (
+		--users ports
+		ppm_in : in std_logic;
+        ppm_out: out std_logic;
+		--end user ports
 		S_AXI_ACLK	: in std_logic;
 		S_AXI_ARESETN	: in std_logic;
 		S_AXI_AWADDR	: in std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
@@ -88,6 +93,12 @@ axi_ppm_v1_0_S00_AXI_inst : axi_ppm_v1_0_S00_AXI
 		C_S_AXI_ADDR_WIDTH	=> C_S00_AXI_ADDR_WIDTH
 	)
 	port map (
+		--start user ports
+		ppm_in	=> ppm_input,
+		ppm_out	=> ppm_output,
+
+		--end user ports
+
 		S_AXI_ACLK	=> s00_axi_aclk,
 		S_AXI_ARESETN	=> s00_axi_aresetn,
 		S_AXI_AWADDR	=> s00_axi_awaddr,
