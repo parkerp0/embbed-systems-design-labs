@@ -102,16 +102,29 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 	);
 	end component;
 
-	--signals
+	--signals capture
 	signal sync_in:		std_logic;
 	signal rst_match:	std_logic;
 	signal channel:		std_logic_vector(2 downto 0);
 	signal cap_done:	std_logic;
 	signal inc:			std_logic;
 
+	--signals generate
+	signal counter  : std_logic_vector(3 downto 0);
+
+	--input for the outpux
 	signal pre_ppm_out:	std_logic;
 
+
 	--Generate component
+	component ppm_generate 
+	port(
+		clk:		in  std_logic; 					  --clock
+		rst:		in  std_logic; 				      --reset
+		count:      in  std_logic_vector(3 downto 0); --next data register
+		complete:   out std_logic;					  --frame generation done  
+		ppm_out:    out std_logic;					  --output frame
+	)
 
 
 	-- AXI4LITE signals
@@ -856,6 +869,19 @@ begin
 		end if;
 	end process;
 
+	--take the clock cycles from the writable registers
+	--to time states and increment counter for
+	--generator to move to the next state 
+	count: process(S_AXI_ACLK)
+	begin
+		if(rising_edge(S_AXI_ACLK)) then
+			case counter is
+				when "0000" =>
+					if
+
+
+			
+			
 
 	--final mux for the output of ppm
 	--sets up hardware relay
@@ -867,5 +893,6 @@ begin
 			ppm_out <= pre_ppm_out;--hookup state machine output here
 		end if;
 	end process;
+
 
 end arch_imp;
