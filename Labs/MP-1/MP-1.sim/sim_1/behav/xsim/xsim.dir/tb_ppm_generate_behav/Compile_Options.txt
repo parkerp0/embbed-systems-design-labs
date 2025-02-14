@@ -1,0 +1,1 @@
+-wto "72b7d17f39b14c4da7f7068d2901f4b9" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" --snapshot "tb_ppm_generate_behav" "xil_defaultlib.tb_ppm_generate" -log "elaborate.log" 
