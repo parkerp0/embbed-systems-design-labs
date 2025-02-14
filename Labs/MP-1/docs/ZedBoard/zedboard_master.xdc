@@ -84,7 +84,7 @@
 # ----------------------------------------------------------------------------
 # JA Pmod - Bank 13 
 # ---------------------------------------------------------------------------- 
-#set_property PACKAGE_PIN Y11  [get_ports {JA1}];  # "JA1"
+set_property PACKAGE_PIN Y11  [get_ports {ppm_output}];  # "JA1"
 #set_property PACKAGE_PIN AA8  [get_ports {JA10}];  # "JA10"
 #set_property PACKAGE_PIN AA11 [get_ports {JA2}];  # "JA2"
 #set_property PACKAGE_PIN Y10  [get_ports {JA3}];  # "JA3"
@@ -97,7 +97,7 @@
 # ----------------------------------------------------------------------------
 # JB Pmod - Bank 13
 # ---------------------------------------------------------------------------- 
-#set_property PACKAGE_PIN W12 [get_ports {JB1}];  # "JB1"
+set_property PACKAGE_PIN W12 [get_ports {ppm_input}];  # "JB1"
 #set_property PACKAGE_PIN W11 [get_ports {JB2}];  # "JB2"
 #set_property PACKAGE_PIN V10 [get_ports {JB3}];  # "JB3"
 #set_property PACKAGE_PIN W8 [get_ports {JB4}];  # "JB4"
