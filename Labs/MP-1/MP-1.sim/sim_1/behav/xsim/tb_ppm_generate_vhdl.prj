@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../../ip_repo/axi_ppm_1.0/hdl/ppm_generate.vhd" \
+"../../../../../ip_repo/axi_ppm_1.0/hdl/tb_ppm_generate.vhd" \
+
+# Do not sort compile order
+nosort
