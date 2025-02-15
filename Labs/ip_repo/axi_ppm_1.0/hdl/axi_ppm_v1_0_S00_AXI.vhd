@@ -323,12 +323,12 @@ begin
 	      slv_reg17 <= (others => '0');
 	      slv_reg18 <= (others => '0');
 	      slv_reg19 <= (others => '0');
-	      slv_reg20 <= (others => '0');
-	      slv_reg21 <= (others => '0');
-	      slv_reg22 <= (others => '0');
-	      slv_reg23 <= (others => '0');
-	      slv_reg24 <= (others => '0');
-	      slv_reg25 <= (others => '0');
+	    --   slv_reg20 <= (others => '0');
+	    --   slv_reg21 <= (others => '0');
+	    --   slv_reg22 <= (others => '0');
+	    --   slv_reg23 <= (others => '0');
+	    --   slv_reg24 <= (others => '0');
+	    --   slv_reg25 <= (others => '0');
 	      slv_reg26 <= (others => '0');
 	      slv_reg27 <= (others => '0');
 	      slv_reg28 <= (others => '0');
@@ -504,7 +504,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 20
-	                slv_reg20(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg20_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10101" =>
@@ -512,7 +512,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 21
-	                slv_reg21(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg21_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10110" =>
@@ -520,7 +520,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 22
-	                slv_reg22(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg22_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10111" =>
@@ -528,7 +528,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 23
-	                slv_reg23(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg23_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11000" =>
@@ -536,7 +536,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 24
-	                slv_reg24(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg24_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11001" =>
@@ -544,7 +544,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 25
-	                slv_reg25(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg25_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11010" =>
@@ -883,7 +883,7 @@ begin
 						counter <= "0001";
 
 						--start counting active time
-						active_time <= x"000000"
+						active_time <= x"000000";
 					end if;
 						
 				--on channel one high
@@ -894,7 +894,7 @@ begin
 						counter <= "0010";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 
 						--to check if channel two is going to have valid data
 						check_data <= '1';
@@ -938,7 +938,7 @@ begin
 						counter <= "0100";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 
 						--do not know if channel three is going to have valid data
 						check_data <= '1';
@@ -982,7 +982,7 @@ begin
 						counter <= "0110";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 
 						-- do not know if channel four is going to have data
 						check_data <= '1';
@@ -1012,7 +1012,7 @@ begin
 				when "0111" =>
 
 					--check to make sure register has data
-					if(slv_reg23 = x"00000000" and check_data = '1')
+					if(slv_reg23 = x"00000000" and check_data = '1') then
 						
 						--if not then reset
 						counter <= "0000";
@@ -1026,7 +1026,7 @@ begin
 						counter <= "1000";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 
 						--do not know if channel four is going to have valid data
 						check_data <= '1';
@@ -1056,7 +1056,7 @@ begin
 				when "1001" =>
 
 					--check to make sure register has data
-					if (slv_reg24 = x"00000000" and check_data ='1')
+					if (slv_reg24 = x"00000000" and check_data ='1') then
 						
 						--if not then reset
 						counter <= "0000";
@@ -1070,7 +1070,7 @@ begin
 						counter <= "1010";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 
 						--do not know if channel six is going to have valid data
 						check_data <= '1';
@@ -1100,7 +1100,7 @@ begin
 				when "1011" =>
 
 					--check to make sure register has data
-					if (slv_reg25 = x"00000000" and check_data = '1')
+					if (slv_reg25 = x"00000000" and check_data = '1') then
 
 						--if not then reset
 						counter <= "0000";
@@ -1114,7 +1114,7 @@ begin
 						counter <= "1100";
 
 						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40"
+						low_time <= x"9C40";
 				    else
 						
 						--decrement the cycles in channel one
@@ -1151,19 +1151,23 @@ begin
 					else
 						--decrement idle_time
 						idle_time <= idle_time - 1;
-					end if;						
+					end if;		
+					
+				when others =>
+				    
+				    counter <= "0000";				
 						 
 		    end case;
 		end if;
-	end processs;
+	end process;
 
 
-	--software relay mux
-	--mux 20-25 to make a software relay
-	-- software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
-	-- begin
-	-- 	if(slv_reg0(0) = '1')
-	-- 		slv_reg20
+	software relay mux
+	mux 20-25 to make a software relay
+	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
+	begin
+		if(slv_reg0(0) = '1')
+			slv_reg20
 			
 
 	--final mux for the output of ppm
