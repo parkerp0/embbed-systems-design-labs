@@ -887,6 +887,7 @@ begin
 				when "0000" =>
 
 					--wait for reg0 to have values this might cause issues with how long start has to last
+					--if so then maybe see if start is also 400micro and wait for that along with reg
 					if (slv_reg20 = x"00000000") then
 
 						--if has no values then keep waiting
@@ -1023,7 +1024,7 @@ begin
 					end if;
 
 				--on channel four high
-				when "1000" =>
+				when "0111" =>
 
 					--check to make sure register has data
 					if(slv_reg23 = x"00000000" and check_data = '1')
@@ -1033,10 +1034,11 @@ begin
 
 						--reset check data
 						check_data <= '0';
+					end if;
 					
 					--if register has ran out of clocks, then move to channel four low
 				    if (slv_reg23 = x"00000000") then
-						counter <= "1001";
+						counter <= "1000";
 
 						--set low time of 40,000 clocks which is 400 microseconds
 						low_time <= x"9C40"
@@ -1052,11 +1054,11 @@ begin
 					end if;
 
 				--on channel four low
-				when "1001" =>
+				when "1000" =>
 					
 					--if 40,000 clocks have passed then move to channel five high
 					if (low_time <= x"0000") then
-						counter <= "1010";
+						counter <= "1001";
 					else
 
 						--decrement low time
@@ -1066,7 +1068,7 @@ begin
 					end if;
 
 				--on channel five high
-				when "1010" =>
+				when "1001" =>
 
 					--check to make sure register has data
 					if (slv_reg24 = x"00000000" and check_data ='1')
@@ -1076,10 +1078,11 @@ begin
 
 						--reset check data
 						check_data <= '0';
+					end if;
 					
 					--if register has ran out of clocks, then move to channel five low
 				    if (slv_reg24 = x"00000000") then
-						counter <= "1011";
+						counter <= "1010";
 
 						--set low time of 40,000 clocks which is 400 microseconds
 						low_time <= x"9C40"
@@ -1095,11 +1098,11 @@ begin
 					end if;
 
 				--on channel five low
-				when "1011" =>
+				when "1010" =>
 					
 					--if 40,000 clocks have passed then move to channel six high
 					if (low_time <= x"0000") then
-						counter <= "1100";
+						counter <= "1011";
 					else
 
 						--decrement low time
@@ -1109,7 +1112,7 @@ begin
 					end if;
 
 				--on channel six high
-				when "1100" =>
+				when "1011" =>
 
 					--check to make sure register has data
 					if (slv_reg25 = x"00000000" and check_data = '1')
@@ -1117,15 +1120,13 @@ begin
 						--if not then reset
 						counter <= "0000";
 
-						--reset check data
-						check_data <= '0';
-
 						--do not know valid data
 						check_data <= '1';
+					end if;
 					
 					--if register has ran out of clocks, then move to channel six low
 				    if (slv_reg25 = x"00000000") then
-						counter <= "1101";
+						counter <= "1100";
 
 						--set low time of 40,000 clocks which is 400 microseconds
 						low_time <= x"9C40"
@@ -1138,11 +1139,11 @@ begin
 					end if;
 
 				--on channel six low
-				when "1101" =>
+				when "1100" =>
 					
 					--if 40,000 clocks have passed then move to channel idle
 					if (low_time <= x"0000") then
-						counter <= "1110";
+						counter <= "1101";
 
 						--set the frame time of 20ms
 						frame_time <= x"1E8480";
@@ -1157,7 +1158,7 @@ begin
 					end if;
 
 				--on idle
-				when "1110" =>
+				when "1101" =>
 
 					--if idle time has passed move back to start
 					if (idle_time = x"000000") then
@@ -1166,10 +1167,10 @@ begin
 						--decrement idle_time
 						idle_time <= idle_time - 1;
 					end if;						
-						
-				    
+						 
 		    end case;
 		end if;
+	end processs;
 
 
 			
