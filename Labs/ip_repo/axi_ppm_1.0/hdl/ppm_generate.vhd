@@ -64,7 +64,7 @@ UPDATE_state : process(clk)
 begin
     if (rising_edge(clk)) then
         if (rst = '1') then
-            curr_state <= CH1_HIGH;
+            curr_state <= START;
         else 
             curr_state <= next_state;
         end if;
@@ -87,6 +87,7 @@ begin
         -- Setting channel one high
         if ( count = "0000" ) then
             ppm <= '0';
+        else 
             next_state <= CH1_HIGH;
         end if;
 
@@ -95,6 +96,7 @@ begin
         -- Setting channel one low
         if ( count = "0001" ) then
             ppm <= '1';
+        elsif ( count = "0010" )
             next_state <= CH1_LOW;
         else 
             next_state <= START;
@@ -105,7 +107,8 @@ begin
         -- Setting channel two high
         if ( count  = "0010" ) then
             ppm <= '0';
-            next_state <= CH2_HIGH;
+        elsif ( count = "0011" ) then
+            next_state <= CH2_HIGH;            
         else 
             next_state <= START;
         end if;
@@ -115,6 +118,7 @@ begin
         -- Setting channel two low
         if ( count = "0011" ) then
             ppm <= '1';
+        elsif ( count = "0100" ) then
             next_state <= CH2_LOW;
         else 
             next_state <= START;    
@@ -125,6 +129,7 @@ begin
         -- Setting channel three high
         if ( count = "0100" ) then
             ppm <= '0';
+        elsif ( count = "0101" ) then
             next_state <= CH3_HIGH;
         else 
             next_state <= START;
@@ -133,8 +138,9 @@ begin
     when CH3_HIGH => 
     
         -- Setting channel three low
-        if ( count = "0101") then
+        if ( count = "0101" ) then
             ppm <= '1';
+        elsif ( count = "0110" ) then
             next_state <= CH3_LOW;
         else 
             next_state <= START;
@@ -143,8 +149,9 @@ begin
      when CH3_LOW =>
     
         -- Setting channel four high
-        if ( count  = "0110") then
+        if ( count  = "0110" ) then
             ppm <= '0';
+        elsif ( count = "0111" ) then
             next_state <= CH4_HIGH;
         else 
             next_state <= START;
@@ -155,6 +162,7 @@ begin
         -- Setting channel four low
         if ( count = "0111" ) then
             ppm <= '1';
+        elsif ( count = "1000" ) then
             next_state <= CH4_LOW;
         else 
             next_state <= START;
@@ -165,6 +173,7 @@ begin
         -- Setting channel five high
         if ( count  = "1000" ) then
             ppm <= '0';
+        elsif ( count = "1001" ) then
             next_state <= CH5_HIGH;
         else 
             next_state <= START;
@@ -175,6 +184,7 @@ begin
         -- Setting channel five low
         if ( count = "1001" ) then
             ppm <= '1';
+        elsif ( count = "1010" ) then
             next_state <= CH5_LOW;
         else 
             next_state <= START;
@@ -185,6 +195,7 @@ begin
         -- Setting channel six high
         if ( count  = "1010" ) then
             ppm <= '0';
+        elsif ( count = "1011") then
             next_state <= CH6_HIGH;
         else 
             next_state <= START;
@@ -195,6 +206,7 @@ begin
         -- Setting channel six low
         if ( count = "1011" ) then
             ppm <= '1';
+        elsif ( count = "1100" ) then
             next_state <= CH6_LOW;
         else 
             next_state <= START;
@@ -203,22 +215,22 @@ begin
     when CH6_LOW =>
             
          -- Setting idle    
-         if ( count = "1100" ) then
+        if ( count = "1100" ) then
             ppm <= '0';
+        elsif ( count = "1101") then
             next_state <= IDLE;
-         else 
+        else 
             next_state <= START;
-         end if;
+        end if;
     
     when IDLE =>
          
-         if ( count = "1101" ) then
+        if ( count = "1101" ) then
             ppm <= '1';
+        else
             c_s <= '1';
             next_state <= START;
-         else
-            next_state <= START;
-         end if;
+        end if;
     
     when others =>
         next_state <= START;    
