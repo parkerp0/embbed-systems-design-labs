@@ -1162,12 +1162,12 @@ begin
 	end process;
 
 
-	software relay mux
-	mux 20-25 to make a software relay
-	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
-	begin
-		if(slv_reg0(0) = '1')
-			slv_reg20
+--	software relay mux
+--	mux 20-25 to make a software relay
+--	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
+--	begin
+--		if(slv_reg0(0) = '1')
+--			slv_reg20
 			
 
 	--final mux for the output of ppm

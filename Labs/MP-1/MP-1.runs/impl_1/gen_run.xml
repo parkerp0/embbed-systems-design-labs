@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z020clg484-1" LaunchTime="1739560363">
+<GenRun Id="impl_1" LaunchPart="xc7z020clg484-1" LaunchTime="1739654201">
   <File Type="BITSTR-BMM" Name="MP1_wrapper_bd.bmm"/>
   <File Type="OPT-METHODOLOGY-DRC" Name="MP1_wrapper_methodology_drc_opted.rpt"/>
   <File Type="INIT-TIMING" Name="MP1_wrapper_timing_summary_init.rpt"/>
@@ -126,7 +126,10 @@
     <Step Id="post_route_phys_opt_design"/>
     <Step Id="write_bitstream"/>
   </Strategy>
+  <BlockFileSet Type="BlockSrcs" Name="MP1_axi_gpio_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="MP1_processing_system7_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="MP1_rst_ps7_0_50M_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="MP1_xbar_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="MP1_axi_gpio_1_0"/>
   <BlockFileSet Type="BlockSrcs" Name="MP1_axi_ppm_0_1"/>
 </GenRun>

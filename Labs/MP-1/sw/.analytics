@@ -1,28 +1,33 @@
-timestamp=[2025-02-11 14:36:04], mode=WORKBENCH_START, duration=0:00:10.756, duration_ms=10756, data={}
-timestamp=[2025-02-11 14:36:04], mode=WORKBENCH_UI_INIT, duration=0:00:00.364, duration_ms=364, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
-timestamp=[2025-02-11 14:36:07], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:02.983, duration_ms=2983, data={}
-timestamp=[2025-02-13 17:50:31], mode=WORKBENCH_START, duration=0:00:04.626, duration_ms=4626, data={}
-timestamp=[2025-02-13 17:50:32], mode=WORKBENCH_UI_INIT, duration=0:00:00.463, duration_ms=463, data={editors_count=0, platform_editors_count=0, projects_count=1, platform_projects_count=0, active_platform_editor=false, projects=RemoteSystemsTempFiles}
-timestamp=[2025-02-13 17:50:35], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:03.162, duration_ms=3162, data={}
-timestamp=[2025-02-13 17:53:26], mode=APP_CREATION, duration=0:01:39.492, duration_ms=99492, data={name=MP-1, project_type=sdk, os=standalone, processor=ps7_cortexa9, runtime=cpp, platform=MP1_wrapper, application_type=application}
-timestamp=[2025-02-13 18:07:21], mode=PLATFORM_GENERATION, duration=0:01:24.249, duration_ms=84249, data={name=MP1_wrapper}
-timestamp=[2025-02-13 18:07:22], mode=BUILD, duration=0:00:01.332, duration_ms=1332, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 18:11:58], mode=BUILD, duration=0:00:00.880, duration_ms=880, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 18:12:33], mode=BUILD, duration=0:00:01.202, duration_ms=1202, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 18:42:52], mode=BUILD, duration=0:00:04.683, duration_ms=4683, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 18:43:32], mode=BUILD, duration=0:00:04.683, duration_ms=4683, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 18:43:39], mode=BUILD, duration=0:00:01.121, duration_ms=1121, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-13 19:26:20], mode=WORKBENCH_START, duration=0:00:05.045, duration_ms=5045, data={}
-timestamp=[2025-02-13 19:26:22], mode=WORKBENCH_UI_INIT, duration=0:00:01.985, duration_ms=1985, data={editors_count=5, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=true, projects=MP-1,MP-1_system,MP1_wrapper,RemoteSystemsTempFiles}
-timestamp=[2025-02-13 19:26:23], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:01.816, duration_ms=1816, data={}
-timestamp=[2025-02-13 19:27:59], mode=PLATFORM_GENERATION, duration=0:00:56.855, duration_ms=56855, data={name=MP1_wrapper}
-timestamp=[2025-02-13 19:28:07], mode=BUILD, duration=0:00:05.179, duration_ms=5179, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-14 12:59:00], mode=WORKBENCH_START, duration=0:00:08.990, duration_ms=8990, data={}
-timestamp=[2025-02-14 12:59:01], mode=WORKBENCH_UI_INIT, duration=0:00:00.552, duration_ms=552, data={editors_count=5, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=true, projects=MP-1,MP-1_system,MP1_wrapper,RemoteSystemsTempFiles}
-timestamp=[2025-02-14 12:59:01], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.128, duration_ms=128, data={}
-timestamp=[2025-02-14 13:03:19], mode=PLATFORM_GENERATION, duration=0:01:03.499, duration_ms=63499, data={name=MP1_wrapper}
-timestamp=[2025-02-14 13:03:28], mode=BUILD, duration=0:00:05.345, duration_ms=5345, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-14 13:03:38], mode=BUILD, duration=0:00:00.321, duration_ms=321, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-14 13:19:33], mode=PLATFORM_GENERATION, duration=0:00:10.873, duration_ms=10873, data={name=MP1_wrapper}
-timestamp=[2025-02-14 13:19:37], mode=BUILD, duration=0:00:00.434, duration_ms=434, data={name=MP-1, configuration=Debug, clean_build=false}
-timestamp=[2025-02-14 13:28:27], mode=BUILD, duration=0:00:04.789, duration_ms=4789, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 15:48:40], mode=WORKBENCH_START, duration=0:00:06.468, duration_ms=6468, data={}
+timestamp=[2025-02-15 15:48:40], mode=WORKBENCH_UI_INIT, duration=0:00:00.195, duration_ms=195, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
+timestamp=[2025-02-15 15:48:42], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:01.577, duration_ms=1577, data={}
+timestamp=[2025-02-15 15:51:17], mode=APP_CREATION, duration=0:01:22.014, duration_ms=82014, data={name=MP-1, project_type=sdk, os=standalone, processor=ps7_cortexa9, runtime=cpp, platform=MP1_wrapper, application_type=application}
+timestamp=[2025-02-15 16:27:09], mode=PLATFORM_GENERATION, duration=0:01:41.193, duration_ms=101193, data={name=MP1_wrapper}
+timestamp=[2025-02-15 16:27:10], mode=BUILD, duration=0:00:01.289, duration_ms=1289, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:29:33], mode=BUILD, duration=0:00:00.815, duration_ms=815, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:31:36], mode=BUILD, duration=0:00:00.829, duration_ms=829, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:36:15], mode=BUILD, duration=0:00:00.956, duration_ms=956, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:37:11], mode=BUILD, duration=0:00:02.461, duration_ms=2461, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:37:36], mode=BUILD, duration=0:00:00.697, duration_ms=697, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:38:13], mode=BUILD, duration=0:00:01.137, duration_ms=1137, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:38:52], mode=BUILD, duration=0:00:00.503, duration_ms=503, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:39:50], mode=BUILD, duration=0:00:01.141, duration_ms=1141, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:40:36], mode=BUILD, duration=0:00:01.129, duration_ms=1129, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:45:44], mode=BUILD, duration=0:00:00.508, duration_ms=508, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:46:50], mode=BUILD, duration=0:00:00.507, duration_ms=507, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:47:17], mode=BUILD, duration=0:00:00.515, duration_ms=515, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:47:42], mode=BUILD, duration=0:00:00.513, duration_ms=513, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:48:07], mode=BUILD, duration=0:00:00.505, duration_ms=505, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 16:48:16], mode=BUILD, duration=0:00:02.635, duration_ms=2635, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:24:54], mode=BUILD, duration=0:00:02.130, duration_ms=2130, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:25:18], mode=BUILD, duration=0:00:01.259, duration_ms=1259, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:35:33], mode=BUILD, duration=0:00:02.422, duration_ms=2422, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:36:25], mode=BUILD, duration=0:00:01.328, duration_ms=1328, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:40:34], mode=BUILD, duration=0:00:01.453, duration_ms=1453, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:40:56], mode=BUILD, duration=0:00:01.448, duration_ms=1448, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 17:41:54], mode=BUILD, duration=0:00:02.945, duration_ms=2945, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 18:00:54], mode=BUILD, duration=0:00:00.585, duration_ms=585, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 18:02:13], mode=BUILD, duration=0:00:00.520, duration_ms=520, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 18:02:41], mode=BUILD, duration=0:00:01.326, duration_ms=1326, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 18:04:48], mode=BUILD, duration=0:00:01.318, duration_ms=1318, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-15 18:07:30], mode=BUILD, duration=0:00:01.417, duration_ms=1417, data={name=MP-1, configuration=Debug, clean_build=false}
