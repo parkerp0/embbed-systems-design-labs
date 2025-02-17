@@ -67,7 +67,7 @@ end component ppm_generate;
 
   -- Make sure to add addtional states here if you want a longer sequence of inputs sent to DUT!!
 type my_input_states is (S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, 
-                         S12, S13, STOP_TEST);
+                         S12, S13, S14, STOP_TEST);
                          
 signal dut1_inputs : std_logic_vector(1 downto 0);  -- inputs to dut 1
 signal dut1_ch1 : std_logic_vector(31 downto 0);  -- inputs to ch1
@@ -80,7 +80,7 @@ signal dut1_ch6 : std_logic_vector(31 downto 0);  -- inputs to ch6
 
 signal dut1_outputs : std_logic_vector(3 downto 0); -- outputs from dut 1
 
-signal  input_state    : my_input_states;  -- Direct which input vector to use
+signal input_state    : my_input_states;  -- Direct which input vector to use
 
 signal clk : std_logic;
 signal rst : std_logic;
@@ -124,7 +124,7 @@ end process system_clk_gen;
 toggle_reset : process
 begin
   rst <= '1'; -- place circuit in reset
-  wait for 35 ns;
+  wait for 95 ns;
   rst <= '0'; 
   wait;
 end process toggle_reset;
@@ -139,9 +139,8 @@ end process toggle_reset;
 --                                                        --
 ------------------------------------------------------------
 ------------------------------------------------------------
-DUT_stimulus : process(clk)
+DUT_stimulus : process
 begin
-  if (clk = '1' and clk'event) then
 
     -- Initialize the test
     if(rst = '1') then
@@ -152,7 +151,7 @@ begin
       -- Cycle thought DUT input stimulus patteren
       case input_state is
 
-      --start
+      --before start
       when S0 =>
 
         dut1_inputs(1 downto 0) <= "00";       --sof, v_d = 00
@@ -162,36 +161,42 @@ begin
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        
+        wait for 200000 ns;
 
         input_state <= S1;
-
-      --ch1 high
+        
+      --actual start
       when S1 =>
 
-        dut1_inputs(1 downto 0) <= "10";       --sof, v_d = 10
-        dut1_ch1(31 downto 0) <= x"000186A0";
-        dut1_ch2(31 downto 0) <= x"00000000";
-        dut1_ch3(31 downto 0) <= x"00000000";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
-
-        input_state <= S2;
-      
-      --ch1 low
-      when S2 =>
-
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"00000000";
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
+
+        input_state <= S2;
+        
+        
+
+      --ch1 high
+      when S2 =>
+
+        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 10
+        dut1_ch1(31 downto 0) <= x"000186A0";
+        dut1_ch2(31 downto 0) <= x"000186A0";
+        dut1_ch3(31 downto 0) <= x"00000000";
+        dut1_ch4(31 downto 0) <= x"00000000";
+        dut1_ch5(31 downto 0) <= x"00000000";
+        dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S3;
-        
-      --ch2 high
+      
+      --ch1 low
       when S3 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -201,23 +206,25 @@ begin
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S4;
-      
-      --ch2 low
+        
+      --ch2 high
       when S4 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
-        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch3(31 downto 0) <= x"00000000";
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S5;
-
-      --ch3 high
+      
+      --ch2 low
       when S5 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -227,23 +234,25 @@ begin
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S6;
-      
-      --ch3 low
+
+      --ch3 high
       when S6 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
-        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S7;
-        
-      --ch4 high
+      
+      --ch3 low
       when S7 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -253,10 +262,11 @@ begin
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S8;
-      
-      --ch4 low
+        
+      --ch4 high
       when S8 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -264,12 +274,13 @@ begin
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
-        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S9;
-
-      --ch5 high
+      
+      --ch4 low
       when S9 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -279,10 +290,11 @@ begin
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S10;
-      
-      --ch5 low
+
+      --ch5 high
       when S10 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -291,11 +303,12 @@ begin
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
-        dut1_ch6(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= S11;
-        
-      --ch6 high
+      
+      --ch5 low
       when S11 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -305,10 +318,11 @@ begin
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
         dut1_ch6(31 downto 0) <= x"000186A0";
+        wait for 200000 ns;
 
         input_state <= S12;
         
-      --ch6 low
+      --ch6 high
       when S12 =>
 
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
@@ -318,11 +332,26 @@ begin
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
         dut1_ch6(31 downto 0) <= x"000186A0";
+        wait for 200000 ns;
 
         input_state <= S13;
         
-      --idle
+      --ch6 low
       when S13 =>
+
+        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_ch1(31 downto 0) <= x"000186A0";
+        dut1_ch2(31 downto 0) <= x"000186A0";
+        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
+        wait for 200000 ns;
+
+        input_state <= S14;
+        
+      --idle
+      when S14 =>
 
         dut1_inputs(1 downto 0) <= "00";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"00000000";
@@ -331,6 +360,7 @@ begin
         dut1_ch4(31 downto 0) <= x"00000000";
         dut1_ch5(31 downto 0) <= x"00000000";
         dut1_ch6(31 downto 0) <= x"00000000";
+        wait for 200000 ns;
 
         input_state <= STOP_TEST;
       
@@ -347,7 +377,6 @@ begin
       end case;  
 
     end if;
-  end if;
 end process DUT_stimulus;      
 
 
@@ -362,10 +391,10 @@ port map
   ch4        => dut1_ch4,
   ch5        => dut1_ch5,
   ch6        => dut1_ch6,
-	sof        => dut1_inputs(1),
-	valid_data => dut1_inputs(0),
-	num_chan   => dut1_outputs(3 downto 1),
-	ppm_out    => dut1_outputs(0)
+  sof        => dut1_inputs(1),
+  valid_data => dut1_inputs(0),
+  num_chan   => dut1_outputs(3 downto 1),
+  ppm_out    => dut1_outputs(0)
 );
   
 
