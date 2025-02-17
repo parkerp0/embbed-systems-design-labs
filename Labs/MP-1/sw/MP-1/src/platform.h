@@ -34,6 +34,10 @@
 #define __PLATFORM_H_
 
 #include "platform_config.h"
+#include "xparameters.h"
+#include "xil_cache.h"
+
+#include "platform_config.h"
 
 void init_platform();
 void cleanup_platform();

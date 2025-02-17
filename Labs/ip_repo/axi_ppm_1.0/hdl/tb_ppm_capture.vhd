@@ -130,7 +130,7 @@ begin
     wait for 10 ns; -- CH6 low
     
     ppm_in      <= '1';
-    wait for 100 ns; --sync high
+    wait for 110 ns; --sync high
     
     ppm_in      <= '0';
     wait for 10 ns; --sync low

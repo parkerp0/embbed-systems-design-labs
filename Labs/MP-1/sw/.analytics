@@ -31,3 +31,38 @@ timestamp=[2025-02-15 18:02:13], mode=BUILD, duration=0:00:00.520, duration_ms=5
 timestamp=[2025-02-15 18:02:41], mode=BUILD, duration=0:00:01.326, duration_ms=1326, data={name=MP-1, configuration=Debug, clean_build=false}
 timestamp=[2025-02-15 18:04:48], mode=BUILD, duration=0:00:01.318, duration_ms=1318, data={name=MP-1, configuration=Debug, clean_build=false}
 timestamp=[2025-02-15 18:07:30], mode=BUILD, duration=0:00:01.417, duration_ms=1417, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:36:37], mode=WORKBENCH_START, duration=0:00:06.624, duration_ms=6624, data={}
+timestamp=[2025-02-17 11:36:38], mode=WORKBENCH_UI_INIT, duration=0:00:00.624, duration_ms=624, data={editors_count=5, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=MP-1,MP-1_system,MP1_wrapper,RemoteSystemsTempFiles}
+timestamp=[2025-02-17 11:36:38], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.133, duration_ms=133, data={}
+timestamp=[2025-02-17 11:48:07], mode=BUILD, duration=0:00:05.416, duration_ms=5416, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:50:16], mode=BUILD, duration=0:00:01.639, duration_ms=1639, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:50:26], mode=BUILD, duration=0:00:01.125, duration_ms=1125, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:55:52], mode=BUILD, duration=0:00:00.762, duration_ms=762, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:56:16], mode=BUILD, duration=0:00:05.276, duration_ms=5276, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 11:56:28], mode=BUILD, duration=0:00:03.139, duration_ms=3139, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:18:21], mode=BUILD, duration=0:00:01.479, duration_ms=1479, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:20:15], mode=BUILD, duration=0:00:01.473, duration_ms=1473, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:24:06], mode=BUILD, duration=0:00:01.162, duration_ms=1162, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:24:23], mode=BUILD, duration=0:00:00.316, duration_ms=316, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:33:41], mode=BUILD, duration=0:00:01.402, duration_ms=1402, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:50:40], mode=PLATFORM_GENERATION, duration=0:01:08.381, duration_ms=68381, data={name=MP1_wrapper}
+timestamp=[2025-02-17 12:50:46], mode=BUILD, duration=0:00:05.106, duration_ms=5106, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:54:24], mode=BUILD, duration=0:00:01.437, duration_ms=1437, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:55:29], mode=BUILD, duration=0:00:01.416, duration_ms=1416, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 12:58:53], mode=PLATFORM_GENERATION, duration=0:00:55.366, duration_ms=55366, data={name=MP1_wrapper}
+timestamp=[2025-02-17 12:58:57], mode=BUILD, duration=0:00:03.731, duration_ms=3731, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 13:38:25], mode=BUILD, duration=0:00:01.642, duration_ms=1642, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 13:56:55], mode=BUILD, duration=0:00:01.446, duration_ms=1446, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 14:52:14], mode=PLATFORM_GENERATION, duration=0:00:11.084, duration_ms=11084, data={name=MP1_wrapper}
+timestamp=[2025-02-17 14:52:17], mode=BUILD, duration=0:00:00.398, duration_ms=398, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 14:58:06], mode=BUILD, duration=0:00:01.473, duration_ms=1473, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 15:30:27], mode=PLATFORM_GENERATION, duration=0:00:11.103, duration_ms=11103, data={name=MP1_wrapper}
+timestamp=[2025-02-17 15:30:31], mode=BUILD, duration=0:00:00.425, duration_ms=425, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 15:47:06], mode=PLATFORM_GENERATION, duration=0:00:11.250, duration_ms=11250, data={name=MP1_wrapper}
+timestamp=[2025-02-17 15:47:10], mode=BUILD, duration=0:00:00.401, duration_ms=401, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 16:01:36], mode=BUILD, duration=0:00:01.274, duration_ms=1274, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 16:40:56], mode=PLATFORM_GENERATION, duration=0:00:11.061, duration_ms=11061, data={name=MP1_wrapper}
+timestamp=[2025-02-17 16:41:01], mode=BUILD, duration=0:00:00.474, duration_ms=474, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 16:41:41], mode=BUILD, duration=0:00:01.078, duration_ms=1078, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-17 17:19:37], mode=PLATFORM_GENERATION, duration=0:00:18.213, duration_ms=18213, data={name=MP1_wrapper}
+timestamp=[2025-02-17 17:19:43], mode=BUILD, duration=0:00:00.387, duration_ms=387, data={name=MP-1, configuration=Debug, clean_build=false}

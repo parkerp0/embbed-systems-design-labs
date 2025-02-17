@@ -25,15 +25,6 @@ use ieee.numeric_std.all;
 use IEEE.STD_LOGIC_ARITH.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
 entity ppm_capture is
 port(
     clk:        in std_logic; --input clock for timing the signals
@@ -42,6 +33,14 @@ port(
     sync_value: in std_logic_vector(31 downto 0);
 
     cap_complete: out std_logic; --one when capture of frame is complete
+
+
+    --DEBUG ports
+    match: out std_logic;
+    increase: out std_logic;
+    channel_out: out std_logic_vector(2 downto 0);
+    sync_out: out std_logic;
+
 
     CH1:        out std_logic_vector(31 downto 0);
     CH2:        out std_logic_vector(31 downto 0);
@@ -78,6 +77,11 @@ signal sync: std_logic;
 
 begin
 
+match <= rst_match;
+sync_out <= sync;
+channel_out <= channel;
+increase <= inc;
+
 UPDATE_state : process(clk)
 begin
 
@@ -99,7 +103,7 @@ end process UPDATE_state;
 --probably should have made an CH counter to keep track of which channel is on
 --idk
 
-logic : process(ppm_in)
+logic : process(ppm_in,curr_state,sync)
 begin
     --default assignments
     nxt_state <= SyncIdle;
@@ -266,8 +270,8 @@ begin
                 inc <= '0';
             else
                 nxt_state <= SyncActive;
-                channel <= "110";
-                inc <= '0';
+                channel <= "000";
+                inc <= '1';
             end if;
 
         when Others =>
@@ -293,18 +297,60 @@ begin
 			case channel is 
                 when "000" =>
                     sync_reg <= sync_reg + 1;
+                    CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
 				when "001" =>
 					CH1_latch <= CH1_latch + 1;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
+                    sync_reg <= sync_reg;
 				when "010" =>
 					CH2_latch <= CH2_latch + 1;
+					CH1_latch <= CH1_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
+                    sync_reg <= sync_reg;
 				when "011" =>
 					CH3_latch <= CH3_latch + 1;
+					CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
+                    sync_reg <= sync_reg;
 				when "100" =>
 					CH4_latch <= CH4_latch + 1;
+					CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH5_latch <= CH5_latch;
+					CH6_latch <= CH6_latch;
+                    sync_reg <= sync_reg;
 				when "101" =>
 					CH5_latch <= CH5_latch + 1;
+					CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH6_latch <= CH6_latch;
+                    sync_reg <= sync_reg;
 				when "110" =>
 					CH6_latch <= CH6_latch + 1;
+					CH1_latch <= CH1_latch;
+					CH2_latch <= CH2_latch;
+					CH3_latch <= CH3_latch;
+					CH4_latch <= CH4_latch;
+					CH5_latch <= CH5_latch;
+					sync_reg <= sync_reg;
 				when others =>
 					CH1_latch <= CH1_latch;
 					CH2_latch <= CH2_latch;
@@ -312,9 +358,16 @@ begin
 					CH4_latch <= CH4_latch;
 					CH5_latch <= CH5_latch;
 					CH6_latch <= CH6_latch;
-
                     sync_reg <= sync_reg;
 			end case;
+        else
+            CH1_latch <= CH1_latch;
+            CH2_latch <= CH2_latch;
+            CH3_latch <= CH3_latch;
+            CH4_latch <= CH4_latch;
+            CH5_latch <= CH5_latch;
+            CH6_latch <= CH6_latch;
+            sync_reg <= sync_reg;
 		end if;
 	end if;
 end process;

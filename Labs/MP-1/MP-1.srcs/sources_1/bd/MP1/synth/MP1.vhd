@@ -1,7 +1,7 @@
 --Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
---Date        : Sat Feb 15 15:14:36 2025
+--Date        : Mon Feb 17 17:04:44 2025
 --Host        : CO2041-15 running 64-bit major release  (build 9200)
 --Command     : generate_target MP1.bd
 --Design      : MP1
@@ -1351,12 +1351,14 @@ entity MP1 is
     FIXED_IO_ps_porb : inout STD_LOGIC;
     FIXED_IO_ps_srstb : inout STD_LOGIC;
     btns_5bits_tri_i : in STD_LOGIC_VECTOR ( 4 downto 0 );
+    ppm_capture : out STD_LOGIC;
     ppm_input : in STD_LOGIC;
+    ppm_match : out STD_LOGIC;
     ppm_output : out STD_LOGIC;
     sws_8bits_tri_i : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of MP1 : entity is "MP1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=MP1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=12,numReposBlks=7,numNonXlnxBlks=1,numHierBlks=5,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=4,da_board_cnt=2,da_ps7_cnt=1,synth_mode=OOC_per_IP}";
+  attribute CORE_GENERATION_INFO of MP1 : entity is "MP1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=MP1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=15,numReposBlks=10,numNonXlnxBlks=1,numHierBlks=5,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=4,da_board_cnt=2,da_clkrst_cnt=1,da_ps7_cnt=1,synth_mode=OOC_per_IP}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of MP1 : entity is "MP1.hwdef";
 end MP1;
@@ -1500,6 +1502,13 @@ architecture STRUCTURE of MP1 is
   port (
     ppm_input : in STD_LOGIC;
     ppm_output : out STD_LOGIC;
+    cap_done : in STD_LOGIC;
+    CH1_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH2_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH3_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH4_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH5_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH6_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_aclk : in STD_LOGIC;
     s00_axi_aresetn : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 6 downto 0 );
@@ -1523,10 +1532,71 @@ architecture STRUCTURE of MP1 is
     s00_axi_rready : in STD_LOGIC
   );
   end component MP1_axi_ppm_0_1;
+  component MP1_xlconstant_0_0 is
+  port (
+    dout : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
+  end component MP1_xlconstant_0_0;
+  component MP1_system_ila_0_0 is
+  port (
+    clk : in STD_LOGIC;
+    probe0 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe1 : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    probe2 : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    probe3 : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    probe4 : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    probe5 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe6 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe7 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe8 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe9 : in STD_LOGIC_VECTOR ( 2 downto 0 )
+  );
+  end component MP1_system_ila_0_0;
+  component MP1_ppm_capture_0_0 is
+  port (
+    clk : in STD_LOGIC;
+    ppm_in : in STD_LOGIC;
+    reset : in STD_LOGIC;
+    sync_value : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    cap_complete : out STD_LOGIC;
+    match : out STD_LOGIC;
+    increase : out STD_LOGIC;
+    channel_out : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    sync_out : out STD_LOGIC;
+    CH1 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH2 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH3 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH4 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH5 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH6 : out STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
+  end component MP1_ppm_capture_0_0;
   signal axi_gpio_0_GPIO_TRI_I : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal axi_gpio_1_GPIO_TRI_I : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal axi_ppm_0_ppm_output : STD_LOGIC;
+  signal ppm_capture_0_CH1 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute DEBUG : string;
+  attribute DEBUG of ppm_capture_0_CH1 : signal is "true";
+  attribute MARK_DEBUG : boolean;
+  attribute MARK_DEBUG of ppm_capture_0_CH1 : signal is std.standard.true;
+  signal ppm_capture_0_CH2 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal ppm_capture_0_CH3 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal ppm_capture_0_CH4 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute DEBUG of ppm_capture_0_CH4 : signal is "true";
+  attribute MARK_DEBUG of ppm_capture_0_CH4 : signal is std.standard.true;
+  signal ppm_capture_0_CH5 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute DEBUG of ppm_capture_0_CH5 : signal is "true";
+  attribute MARK_DEBUG of ppm_capture_0_CH5 : signal is std.standard.true;
+  signal ppm_capture_0_CH6 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute DEBUG of ppm_capture_0_CH6 : signal is "true";
+  attribute MARK_DEBUG of ppm_capture_0_CH6 : signal is std.standard.true;
+  signal ppm_capture_0_cap_complete : STD_LOGIC;
+  signal ppm_capture_0_increase : STD_LOGIC;
+  signal ppm_capture_0_match : STD_LOGIC;
+  signal ppm_capture_0_sync_out : STD_LOGIC;
   signal ppm_input_1 : STD_LOGIC;
+  attribute DEBUG of ppm_input_1 : signal is "true";
+  attribute MARK_DEBUG of ppm_input_1 : signal is std.standard.true;
   signal processing_system7_0_DDR_ADDR : STD_LOGIC_VECTOR ( 14 downto 0 );
   signal processing_system7_0_DDR_BA : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal processing_system7_0_DDR_CAS_N : STD_LOGIC;
@@ -1642,6 +1712,8 @@ architecture STRUCTURE of MP1 is
   signal ps7_0_axi_periph_M02_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal ps7_0_axi_periph_M02_AXI_WVALID : STD_LOGIC;
   signal rst_ps7_0_50M_peripheral_aresetn : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xlconstant_0_dout : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal NLW_ppm_capture_0_channel_out_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal NLW_processing_system7_0_TTC0_WAVE0_OUT_UNCONNECTED : STD_LOGIC;
   signal NLW_processing_system7_0_TTC0_WAVE1_OUT_UNCONNECTED : STD_LOGIC;
   signal NLW_processing_system7_0_TTC0_WAVE2_OUT_UNCONNECTED : STD_LOGIC;
@@ -1681,7 +1753,9 @@ architecture STRUCTURE of MP1 is
 begin
   axi_gpio_0_GPIO_TRI_I(4 downto 0) <= btns_5bits_tri_i(4 downto 0);
   axi_gpio_1_GPIO_TRI_I(7 downto 0) <= sws_8bits_tri_i(7 downto 0);
+  ppm_capture <= ppm_capture_0_cap_complete;
   ppm_input_1 <= ppm_input;
+  ppm_match <= ppm_capture_0_match;
   ppm_output <= axi_ppm_0_ppm_output;
 axi_gpio_0: component MP1_axi_gpio_0_0
      port map (
@@ -1731,6 +1805,13 @@ axi_gpio_1: component MP1_axi_gpio_1_0
     );
 axi_ppm_0: component MP1_axi_ppm_0_1
      port map (
+      CH1_in(31 downto 0) => ppm_capture_0_CH1(31 downto 0),
+      CH2_in(31 downto 0) => ppm_capture_0_CH2(31 downto 0),
+      CH3_in(31 downto 0) => ppm_capture_0_CH3(31 downto 0),
+      CH4_in(31 downto 0) => ppm_capture_0_CH4(31 downto 0),
+      CH5_in(31 downto 0) => ppm_capture_0_CH5(31 downto 0),
+      CH6_in(31 downto 0) => ppm_capture_0_CH6(31 downto 0),
+      cap_done => ppm_capture_0_cap_complete,
       ppm_input => ppm_input_1,
       ppm_output => axi_ppm_0_ppm_output,
       s00_axi_aclk => processing_system7_0_FCLK_CLK0,
@@ -1754,6 +1835,24 @@ axi_ppm_0: component MP1_axi_ppm_0_1
       s00_axi_wready => ps7_0_axi_periph_M00_AXI_WREADY,
       s00_axi_wstrb(3 downto 0) => ps7_0_axi_periph_M00_AXI_WSTRB(3 downto 0),
       s00_axi_wvalid => ps7_0_axi_periph_M00_AXI_WVALID
+    );
+ppm_capture_0: component MP1_ppm_capture_0_0
+     port map (
+      CH1(31 downto 0) => ppm_capture_0_CH1(31 downto 0),
+      CH2(31 downto 0) => ppm_capture_0_CH2(31 downto 0),
+      CH3(31 downto 0) => ppm_capture_0_CH3(31 downto 0),
+      CH4(31 downto 0) => ppm_capture_0_CH4(31 downto 0),
+      CH5(31 downto 0) => ppm_capture_0_CH5(31 downto 0),
+      CH6(31 downto 0) => ppm_capture_0_CH6(31 downto 0),
+      cap_complete => ppm_capture_0_cap_complete,
+      channel_out(2 downto 0) => NLW_ppm_capture_0_channel_out_UNCONNECTED(2 downto 0),
+      clk => processing_system7_0_FCLK_CLK0,
+      increase => ppm_capture_0_increase,
+      match => ppm_capture_0_match,
+      ppm_in => ppm_input_1,
+      reset => rst_ps7_0_50M_peripheral_aresetn(0),
+      sync_out => ppm_capture_0_sync_out,
+      sync_value(31 downto 0) => xlconstant_0_dout(31 downto 0)
     );
 processing_system7_0: component MP1_processing_system7_0_0
      port map (
@@ -1942,5 +2041,25 @@ rst_ps7_0_50M: component MP1_rst_ps7_0_50M_0
       peripheral_aresetn(0) => rst_ps7_0_50M_peripheral_aresetn(0),
       peripheral_reset(0) => NLW_rst_ps7_0_50M_peripheral_reset_UNCONNECTED(0),
       slowest_sync_clk => processing_system7_0_FCLK_CLK0
+    );
+system_ila_0: component MP1_system_ila_0_0
+     port map (
+      clk => processing_system7_0_FCLK_CLK0,
+      probe0(0) => ppm_capture_0_cap_complete,
+      probe1(31 downto 0) => ppm_capture_0_CH1(31 downto 0),
+      probe2(31 downto 0) => ppm_capture_0_CH4(31 downto 0),
+      probe3(31 downto 0) => ppm_capture_0_CH5(31 downto 0),
+      probe4(31 downto 0) => ppm_capture_0_CH6(31 downto 0),
+      probe5(0) => ppm_input_1,
+      probe6(0) => ppm_capture_0_increase,
+      probe7(0) => ppm_capture_0_sync_out,
+      probe8(0) => ppm_capture_0_match,
+      probe9(2) => ppm_capture_0_increase,
+      probe9(1) => ppm_capture_0_increase,
+      probe9(0) => ppm_capture_0_increase
+    );
+xlconstant_0: component MP1_xlconstant_0_0
+     port map (
+      dout(31 downto 0) => xlconstant_0_dout(31 downto 0)
     );
 end STRUCTURE;

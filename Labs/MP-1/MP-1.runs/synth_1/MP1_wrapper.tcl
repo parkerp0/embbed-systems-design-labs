@@ -70,7 +70,10 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param tcl.collectionResultDisplayLimit 0
 set_param chipscope.maxJobs 5
+set_param xicom.use_bs_reader 1
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg484-1
 
@@ -106,6 +109,12 @@ set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/M
 set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_axi_gpio_1_0/MP1_axi_gpio_1_0_board.xdc]
 set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_axi_gpio_1_0/MP1_axi_gpio_1_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_axi_gpio_1_0/MP1_axi_gpio_1_0.xdc]
+set_property used_in_synthesis false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila_impl.xdc]
+set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila_impl.xdc]
+set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc]
+set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/bd_0/ip/ip_0/bd_0b9b_ila_lib_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/bd_0/bd_0b9b_ooc.xdc]
+set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_system_ila_0_0/MP1_system_ila_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_auto_pc_0/MP1_auto_pc_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all U:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/MP1_ooc.xdc]
 

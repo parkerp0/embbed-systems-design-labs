@@ -1,7 +1,6 @@
 #include "platform.h"
-#include "xparameters.h"
 #include "ppm.h"
-#include "xil_types.h"
+#include "xil_printf.h"
 #include <stdlib.h>
 
 #define btns (*(volatile uint32_t*)XPAR_GPIO_0_BASEADDR)
@@ -42,19 +41,18 @@ int main() {
 		}
 		currentCount = ppm_waitForCount();//busy wait here until a new count comes up
 
+		newCapture = malloc(sizeof(uint32_t) * 6);
+
 		if(relayMode || debugMode || recordMode || filterMode)
 		{
-			newCapture = malloc(sizeof(uint32_t) * 6);
 			ppm_capture(newCapture);
-		}
-		if(debugMode)
-		{
-			//write out all of the values to putty
+
 		}
 		if(recordMode)
 		{
 			if(btns & 0x00000020)//btnD
 			{
+
 				storage[captureIndex] = (ppm_frame){newCapture,currentCount,(currentCount - firstCount)};
 				captureIndex ++;
 			}else if(btns & 0x00000001)
@@ -68,14 +66,15 @@ int main() {
 		}
 		if(replayMode)
 		{
-			if(btns & 0x00000008)//btnD
+			if(btns & 0x00000008)//btnL
 				{
+					free(newCapture);//free the current capture before loading from index to prevent leaks
 					newCapture = storage[replayIndex].CHptr;
 					replayIndex ++;
 				}else if(btns & 0x00000002)
 				{
 					while(btns & 0x00000002)
-					{
+					{//while btn held down continue decreasing
 						replayIndex --;
 						usleep(1);
 					}
@@ -86,10 +85,17 @@ int main() {
 			//idk what to do about this exactly
 			//change the current capture before the write back hits
 		}
-		if(relayMode || replayMode || filterMode)
+		if(debugMode)//debug mode happens after processing to allow post process viewing
 		{
+			xil_printf("Count:%lu,\t CH1:%lu,\t CH2:%lu,\t CH3:%lu,\t CH4:%lu,\t CH5:%lu,\t CH6:%lu\n\r",
+					currentCount,newCapture[0],newCapture[1],newCapture[2],newCapture[3],newCapture[4],newCapture[5]);
+
+		}
+		if(relayMode || replayMode || filterMode)
+		{//when replay is on it will passthrough until replay btns turn on
 			ppm_write(newCapture);
 		}
+		free(newCapture);
 	}
 
 	cleanup_platform();

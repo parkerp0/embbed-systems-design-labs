@@ -11,7 +11,7 @@
 
 void ppm_init(){
 	ppm_cr = 0x00000000;
-	ppm_match = 800000;
+	ppm_match = 1000000;
 }
 
 void ppm_setMode(uint32_t mode){
@@ -37,6 +37,12 @@ void ppm_capture(uint32_t* nextIndex){
 	nextIndex[3] = ppm_CH[3];
 	nextIndex[4] = ppm_CH[4];
 	nextIndex[5] = ppm_CH[5];
+//	if(nextIndex[4] == 0)
+//	{
+//
+//		nextIndex[0] = 15;
+//
+//	}
 }
 
 void ppm_write(uint32_t* nextIndex){

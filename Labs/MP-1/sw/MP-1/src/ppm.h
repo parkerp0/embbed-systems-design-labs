@@ -1,3 +1,6 @@
+#ifndef PPM_H
+#define PPM_H
+
 #include "xil_types.h"
 #include <unistd.h>
 
@@ -14,3 +17,5 @@ typedef struct
 	uint32_t 	overallFrame;
 	uint32_t	relativeFrame;
 }ppm_frame;
+
+#endif

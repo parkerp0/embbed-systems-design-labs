@@ -21,6 +21,17 @@ entity axi_ppm_v1_0_S00_AXI is
         ppm_in : in std_logic;
         ppm_out: out std_logic;
 		-- User ports ends
+
+		--TEST PORTS FOR ILA DEBUG
+		cap_done: in std_logic;
+		CH1_in: in std_logic_vector(31 downto 0);
+		CH2_in: in std_logic_vector(31 downto 0);
+		CH3_in: in std_logic_vector(31 downto 0);
+		CH4_in: in std_logic_vector(31 downto 0);
+		CH5_in: in std_logic_vector(31 downto 0);
+		CH6_in: in std_logic_vector(31 downto 0);
+
+
 		-- Do not modify the ports beyond this line
 
 		-- Global Clock Signal
@@ -89,30 +100,30 @@ end axi_ppm_v1_0_S00_AXI;
 architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 
 	--Capture component
-	component ppm_capture is
-        port(
-            clk:        in std_logic; --input clock for timing the signals
-            ppm_in:     in std_logic; --input ppm wave
-            reset:      in std_logic; --hardware reset input active low
-            sync_value: in std_logic_vector(31 downto 0);
-            cap_complete: out std_logic; --one when capture of frame is complete
-            CH1:        out std_logic_vector(31 downto 0);
-            CH2:        out std_logic_vector(31 downto 0);
-            CH3:        out std_logic_vector(31 downto 0);
-            CH4:        out std_logic_vector(31 downto 0);
-            CH5:        out std_logic_vector(31 downto 0);
-            CH6:        out std_logic_vector(31 downto 0)
-        );
-    end component;
+	-- component ppm_capture is
+    --     port(
+    --         clk:        in std_logic; --input clock for timing the signals
+    --         ppm_in:     in std_logic; --input ppm wave
+    --         reset:      in std_logic; --hardware reset input active low
+    --         sync_value: in std_logic_vector(31 downto 0);
+    --         cap_complete: out std_logic; --one when capture of frame is complete
+    --         CH1:        out std_logic_vector(31 downto 0);
+    --         CH2:        out std_logic_vector(31 downto 0);
+    --         CH3:        out std_logic_vector(31 downto 0);
+    --         CH4:        out std_logic_vector(31 downto 0);
+    --         CH5:        out std_logic_vector(31 downto 0);
+    --         CH6:        out std_logic_vector(31 downto 0)
+    --     );
+    -- end component;
 
 	--signals capture
-	signal cap_done:	std_logic;
-	signal CH1_in: std_logic_vector(31 downto 0);
-	signal CH2_in: std_logic_vector(31 downto 0);
-	signal CH3_in: std_logic_vector(31 downto 0);
-	signal CH4_in: std_logic_vector(31 downto 0);
-	signal CH5_in: std_logic_vector(31 downto 0);
-	signal CH6_in: std_logic_vector(31 downto 0);
+	-- signal cap_done:	std_logic;
+	-- signal CH1_in: std_logic_vector(31 downto 0);
+	-- signal CH2_in: std_logic_vector(31 downto 0);
+	-- signal CH3_in: std_logic_vector(31 downto 0);
+	-- signal CH4_in: std_logic_vector(31 downto 0);
+	-- signal CH5_in: std_logic_vector(31 downto 0);
+	-- signal CH6_in: std_logic_vector(31 downto 0);
 
 	--signals generate
 	signal counter     : std_logic_vector(3 downto 0);
@@ -813,20 +824,20 @@ begin
 	--running through the entire AXI interface
 
 	-- Add user logic here
-	capture_channel: ppm_capture
-	port map(
-    	clk => S_AXI_ACLK,
-    	ppm_in => ppm_in,
-    	reset => S_AXI_ARESETN,
-    	sync_value => slv_reg9, --connect reg9 value to for adjustable sync detection
-    	cap_complete => cap_done,
-    	CH1 => CH1_in,
-    	CH2 => CH2_in,
-    	CH3 => CH3_in,
-    	CH4 => CH4_in,
-    	CH5 => CH5_in,
-    	CH6 => CH6_in
-	);
+	-- capture_channel: ppm_capture
+	-- port map(
+    -- 	clk => S_AXI_ACLK,
+    -- 	ppm_in => ppm_in,
+    -- 	reset => S_AXI_ARESETN,
+    -- 	sync_value => slv_reg9, --connect reg9 value to for adjustable sync detection
+    -- 	cap_complete => cap_done,
+    -- 	CH1 => CH1_in,
+    -- 	CH2 => CH2_in,
+    -- 	CH3 => CH3_in,
+    -- 	CH4 => CH4_in,
+    -- 	CH5 => CH5_in,
+    -- 	CH6 => CH6_in
+	-- );
 
 	--when capture is complete update register file with values from capture channel
 	increment: process(S_AXI_ACLK)
@@ -857,6 +868,14 @@ begin
 				slv_reg15 <= slv_reg15;
 				slv_reg1 <= slv_reg1;
 			end if;
+		else
+		  slv_reg10 <= slv_reg10;
+			slv_reg11 <= slv_reg11;
+			slv_reg12 <= slv_reg12;
+			slv_reg13 <= slv_reg13;
+			slv_reg14 <= slv_reg14;
+			slv_reg15 <= slv_reg15;
+			slv_reg1 <= slv_reg1;
 		end if;
 	end process;
 
