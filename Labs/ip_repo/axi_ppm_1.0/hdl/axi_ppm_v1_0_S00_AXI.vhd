@@ -885,58 +885,58 @@ begin
 	begin
 
 		--check of channel one has data
-		if(channel_number = "000") then
+		if(channel_number = "001") then
 			--If not then do not start frame
  			if(slv_reg20 = x"00000000") then
-				start_of_frame = '0';
+				start_of_frame <= '0';
 			--If so then start frame
 			else 
-				start_of_frame = '1';
+				start_of_frame <= '1';
 			end if;
 		end if;
 
 		--check of channel two has data
-		if(channel_number = "001") then
+		if(channel_number = "010") then
 			if(slv_reg21 = x"00000000") then
-				validated_data = '0';
+				validated_data <= '0';
 			else 
-				validated_data = '1';
+				validated_data <= '1';
 			end if;
 		end if;
 		
 		--check of channel three has data
-		if(channel_number = "010") then
+		if(channel_number = "011") then
 			if(slv_reg22 = x"00000000") then
-				validated_data = '0';
+				validated_data <= '0';
 			else 
-				validated_data = '1';
+				validated_data <= '1';
 			end if;
 		end if;
 
 		--check of channel four has data
-		if(channel_number = "011") then
+		if(channel_number = "100") then
 			if(slv_reg23 = x"00000000") then
-				validated_data = '0';
+				validated_data <= '0';
 			else 
-				validated_data = '1';
+				validated_data <= '1';
 			end if;
 		end if;
 
 		--check of channel five has data
-		if(channel_number = "100") then
+		if(channel_number = "101") then
 			if(slv_reg24 = x"00000000") then
-				validated_data = '0';
+				validated_data <= '0';
 			else 
-				validated_data = '1';
+				validated_data <= '1';
 			end if;
 		end if;
 
 		--check of channel six has data
-		if(channel_number = "101") then
+		if(channel_number = "110") then
 			if(slv_reg25 = x"00000000") then
-				validated_data = '0';
+				validated_data <= '0';
 			else 
-				validated_data = '1';
+				validated_data <= '1';
 			end if;
 		end if;
 

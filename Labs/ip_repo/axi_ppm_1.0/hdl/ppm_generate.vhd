@@ -93,16 +93,12 @@ begin
     end if;
 end process UPDATE_state;
 
-state_machine : process (curr_state, sof,valid_data, chan1, chan2, chan3, chan4, chan5, chan6, low_time, idle_time)
+state_machine : process (curr_state, sof, valid_data, chan1, chan2, chan3, chan4, chan5, chan6, low_time, idle_time)
 begin
     
     -- defaults
     next_state <= curr_state;
-    -- channel_number <= "000";
-    -- dec_reg    <= '0';
-    -- dec_low    <= '0';
-    -- ppm        <= '0';
-    
+
     case curr_state is
     
         --Wait for channel one
@@ -113,9 +109,6 @@ begin
             -- Does active time increment here?
             if ( sof = '1' ) then
                 next_state     <= CH1_HIGH;
-                active_time    <= x"000000";
-                dec_reg        <= '1';
-                dec_low        <= '0';
             end if;
 
         --Generate channel one high
@@ -124,10 +117,6 @@ begin
             --if register has ran out of clocks, then move to channel one low
             if (chan1 = x"00000000") then
                 next_state <= CH1_LOW;
-
-                --decrement 
-                dec_reg <= '0';
-                dec_low <= '1';
 
             end if;  
     
@@ -140,8 +129,6 @@ begin
                 --if true then move to channel two high
                 if ( valid_data = '1') then
                     next_state    <= CH2_HIGH;
-                    dec_reg <= '1';
-                    dec_low <= '0';
                 
                 --else reset back to start
                 else 
@@ -156,9 +143,6 @@ begin
             if (chan2 = x"00000000") then
                 next_state <= CH2_LOW;
 
-                --decrement 
-                dec_reg <= '0';
-                dec_low <= '1';
             end if;  
     
         --Generate channel two low
@@ -170,8 +154,6 @@ begin
                 --if true then move to channel three high
                 if ( valid_data = '1') then
                     next_state    <= CH3_HIGH;
-                    dec_reg <= '1';
-                    dec_low <= '0';
                 
                 --else reset back to start
                 else 
@@ -186,9 +168,6 @@ begin
             if (chan3 = x"00000000") then
                 next_state <= CH3_LOW;
 
-                --decrement 
-                dec_reg <= '0';
-                dec_low <= '1';
             end if;  
     
         --Generate channel three low
@@ -200,9 +179,6 @@ begin
                 --if true then move to channel four high
                 if ( valid_data = '1') then
                     next_state    <= CH4_HIGH;
-                    chan4          <= ch4;
-                    dec_reg <= '1';
-                    dec_low <= '0';
                 
                 --else reset back to start
                 else 
@@ -214,12 +190,9 @@ begin
         when CH4_HIGH => 
 
             --if register has ran out of clocks, then move to channel four low
-            if (chan5 = x"00000000") then
+            if (chan4 = x"00000000") then
                 next_state <= CH4_LOW;
 
-                --decrement
-                dec_reg <= '0';
-                dec_low <= '1';
             end if;  
     
         --Generate channel four low
@@ -231,9 +204,6 @@ begin
                 --if true then move to channel five high
                 if ( valid_data = '1') then
                     next_state    <= CH5_HIGH;
-                    chan5          <= ch5;
-                    dec_reg <= '1';
-                    dec_low <= '0';
                 
                 --else reset back to start
                 else 
@@ -248,9 +218,6 @@ begin
             if (chan5 = x"00000000") then
                 next_state <= CH5_LOW;
 
-                --decrement
-                dec_reg <= '0';
-                dec_low <= '1';
             end if;  
     
         --Generate channel five low
@@ -259,12 +226,9 @@ begin
             --if 40,000 clocks have passed, then check for valid data
             if ( low_time  = x"0000" ) then
 
-                --if true then move to channel two high
+                --if true then move to channel six high
                 if ( valid_data = '1') then
                     next_state    <= CH6_HIGH;
-                    chan6          <= ch6;
-                    dec_reg <= '1';
-                    dec_low <= '0';
                 
                 --else reset back to start
                 else 
@@ -279,9 +243,6 @@ begin
             if (chan6 = x"00000000") then
                 next_state <= CH6_LOW;
 
-                --decrement
-                dec_reg <= '0';
-                dec_low <= '1';
             end if;  
     
         --Generate channel six low
@@ -293,13 +254,9 @@ begin
                 --if true then move to idle
                 if ( valid_data = '1') then
                     next_state    <= IDLE;
-
-                    dec_reg <= '1';
-                    dec_low <= '0';
-                
-                --else reset back to start
                 else 
-                    next_state <= START;
+                    next_state    <= START;
+                
                 end if;
             end if;
         
@@ -309,10 +266,7 @@ begin
             --if idle time has passed then go to start
             if ( idle_time = x"000000" ) then
                 next_state <= START;
-                channel_number <= "000";
 
-                dec_reg <= '0';
-                dec_low <= '0';
             end if;
         
         when others =>
@@ -333,18 +287,27 @@ begin
             chan4 <= x"00000000";
             chan5 <= x"00000000";
             chan6 <= x"00000000";
+            active_time <= x"000000";   
+            low_time <= x"0000";
+            ppm <= '0';
+            active_time <= x"000000";
+            idle_time <= x"000000";
+            frame_time <= x"1E8480";
+            channel_number <= "000";
+            dec_reg    <= '0';
+            dec_low    <= '0';
         else 
-            if (dec_reg = '1' or sof = '1') then 
+            if (dec_reg = '1') then 
                 case curr_state is
-                    when START =>
-
-                        chan1 <= ch1;
                     
                     when CH1_HIGH =>        
 
                         if (chan1 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "001";
                             --generate pulse
@@ -353,6 +316,9 @@ begin
                             chan1 <= chan1 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
 
                     when CH2_HIGH =>        
@@ -360,6 +326,9 @@ begin
                         if (chan2 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "010";
                             --generate pulse
@@ -368,6 +337,9 @@ begin
                             chan2 <= chan2 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
 
                     when CH3_HIGH =>        
@@ -375,6 +347,9 @@ begin
                         if (chan3 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "011";
                             --generate pulse
@@ -383,6 +358,9 @@ begin
                             chan3 <= chan3 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
 
                     when CH4_HIGH =>        
@@ -390,6 +368,9 @@ begin
                         if (chan4 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "100";
                             --generate pulse
@@ -398,6 +379,9 @@ begin
                             chan4 <= chan4 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
 
                     when CH5_HIGH =>        
@@ -405,6 +389,9 @@ begin
                         if (chan5 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "101";
                             --generate pulse
@@ -413,6 +400,9 @@ begin
                             chan5 <= chan5 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
 
                     when CH6_HIGH =>        
@@ -420,6 +410,9 @@ begin
                         if (chan6 = x"00000000") then
                             --set low time of 40,000 clocks which is 400 microseconds
                             low_time <= x"9C40";
+                            --decrement 
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         else
                             channel_number <= "110";
                             --generate pulse
@@ -428,106 +421,215 @@ begin
                             chan6 <= chan6 - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         end if;
                     
                     when IDLE =>
 
-                        --generate pulse
-                        ppm <= '1';
-                        --decrement idle time
-                        idle_time <= idle_time - 1;
+                        if (idle_time = x"00000000") then
+                            dec_reg <= '0';
+                            dec_low <= '0';
+                            active_time <= x"000000";
+                        else
+                            channel_number <= "111";
+                            --generate pulse
+                            ppm <= '1';
+                            --decrement idle time
+                            idle_time <= idle_time - 1;
+                            --decrement 
+                            dec_reg <= '1';
+                            dec_low <= '0';
+                        end if;
 
                     when others =>
-
-                        ppm <= '0';
+                        chan1 <= chan1;
+                        chan2 <= chan2;
+                        chan3 <= chan3;
+                        chan4 <= chan4;
+                        chan5 <= chan5;
+                        chan6 <= chan6;
+                        low_time <= low_time;
+                        ppm <= ppm;
+                        active_time <= active_time;
+                        idle_time <= idle_time;
+                        channel_number <= channel_number;
+                        dec_reg    <= dec_reg;
+                        dec_low    <= dec_low;
 
                 end case;
-            elsif (dec_low = '1' or sof = '0') then
-                case curr_state is
-
-                    when START =>
-                        --generate pulse
-                        ppm <= '0';
-                        channel_number <= "000";    
+            elsif (dec_low = '1') then
+                case curr_state is  
 
                     when CH1_LOW =>
                         if (low_time <= x"0000") then
                             chan2 <= ch2;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "001";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
 
                     when CH2_LOW =>
                         if (low_time <= x"0000") then
                             chan3 <= ch3;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "010";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
                     
                     when CH3_LOW =>
                         if (low_time <= x"0000") then
                             chan4 <= ch4;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "011";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
 
                     when CH4_LOW =>
                         if (low_time <= x"0000") then
                             chan5 <= ch5;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "100";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
 
                     when CH5_LOW =>
                         if (low_time <= x"0000") then
                             chan6 <= ch6;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "101";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
 
                     when CH6_LOW =>
                         if (low_time <= x"0000") then
-                            --set the frame time of 20ms
-                            frame_time <= x"1E8480";
                             --set idle time from the frame time of 20 ms - the total active time
                             idle_time <= frame_time - active_time;
+                            dec_reg <= '1';
+                            dec_low <= '0';
                         else 
+
+                            channel_number <= "110";
                             --generate pulse
                             ppm <= '0';
                             --decrement low time
                             low_time <= low_time - 1;
                             --increment total active cycles
                             active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '1';
                         end if;
                             
                     when others =>
-                        ppm <= '0';
-                    
+                        chan1 <= chan1;
+                        chan2 <= chan2;
+                        chan3 <= chan3;
+                        chan4 <= chan4;
+                        chan5 <= chan5;
+                        chan6 <= chan6;
+                        low_time <= low_time;
+                        ppm <= ppm;
+                        active_time <= active_time;
+                        idle_time <= idle_time;
+                        channel_number <= channel_number;
+                        dec_reg    <= dec_reg;
+                        dec_low    <= dec_low;    
+                end case;
+            elsif (sof = '1') then
+                case curr_state is
+                    when START =>
+
+                        chan1 <= ch1;
+                        active_time    <= x"000000";
+                        dec_reg        <= '1';
+                        dec_low        <= '0';
+                    when others =>
+                        chan1 <= chan1;
+                        chan2 <= chan2;
+                        chan3 <= chan3;
+                        chan4 <= chan4;
+                        chan5 <= chan5;
+                        chan6 <= chan6;
+                        low_time <= low_time;
+                        ppm <= ppm;
+                        active_time <= active_time;
+                        idle_time <= idle_time;
+                        channel_number <= channel_number;
+                        dec_reg    <= dec_reg;
+                        dec_low    <= dec_low; 
+                end case;
+            elsif (sof = '0') then
+                case curr_state is
+                    when START =>
+
+                        --generate pulse
+                       ppm <= '0';
+                       channel_number <= "000"; 
+                    when others =>
+                        chan1 <= chan1;
+                        chan2 <= chan2;
+                        chan3 <= chan3;
+                        chan4 <= chan4;
+                        chan5 <= chan5;
+                        chan6 <= chan6;
+                        low_time <= low_time;
+                        ppm <= ppm;
+                        active_time <= active_time;
+                        idle_time <= idle_time;
+                        channel_number <= channel_number;
+                        dec_reg    <= dec_reg;
+                        dec_low    <= dec_low; 
                 end case;
             end if;
         end if;

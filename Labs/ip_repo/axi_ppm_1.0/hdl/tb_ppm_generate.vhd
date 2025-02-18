@@ -172,10 +172,10 @@ begin
         dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
-        dut1_ch3(31 downto 0) <= x"00000000";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S2;
@@ -188,10 +188,10 @@ begin
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
-        dut1_ch3(31 downto 0) <= x"00000000";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S3;
@@ -202,10 +202,10 @@ begin
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
-        dut1_ch3(31 downto 0) <= x"00000000";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S4;
@@ -216,10 +216,10 @@ begin
         dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
-        dut1_ch3(31 downto 0) <= x"00000000";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch3(31 downto 0) <= x"000186A0";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S5;
@@ -231,9 +231,9 @@ begin
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S6;
@@ -245,9 +245,9 @@ begin
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
-        dut1_ch4(31 downto 0) <= x"00000000";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch4(31 downto 0) <= x"000186A0";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S7;
@@ -260,8 +260,8 @@ begin
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S8;
@@ -274,8 +274,8 @@ begin
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
-        dut1_ch5(31 downto 0) <= x"00000000";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch5(31 downto 0) <= x"000186A0";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S9;
@@ -289,7 +289,7 @@ begin
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S10;
@@ -303,7 +303,7 @@ begin
         dut1_ch3(31 downto 0) <= x"000186A0";
         dut1_ch4(31 downto 0) <= x"000186A0";
         dut1_ch5(31 downto 0) <= x"000186A0";
-        dut1_ch6(31 downto 0) <= x"00000000";
+        dut1_ch6(31 downto 0) <= x"000186A0";
         wait for 200000 ns;
 
         input_state <= S11;
@@ -363,10 +363,17 @@ begin
         wait for 200000 ns;
 
         input_state <= STOP_TEST;
-      
+        
       when STOP_TEST =>
 
         dut1_inputs <= (others => '0');
+        dut1_ch1    <= (others => '0');
+        dut1_ch2    <= (others => '0');
+        dut1_ch3    <= (others => '0');
+        dut1_ch4    <= (others => '0');
+        dut1_ch5    <= (others => '0');
+        dut1_ch6    <= (others => '0');
+
 
         input_state <= STOP_TEST;
      
