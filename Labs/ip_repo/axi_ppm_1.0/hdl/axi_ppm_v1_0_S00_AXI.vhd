@@ -125,13 +125,29 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 	signal CH5_in: std_logic_vector(31 downto 0);
 	signal CH6_in: std_logic_vector(31 downto 0);
 
+	--Generate component
+	component ppm_generate 
+	port(
+		clk        : in  std_logic; 					 --clock
+		rst        : in  std_logic; 				     --reset
+		ch1        : in  std_logic_vector(31 downto 0);  --channel one data
+		ch2        : in  std_logic_vector(31 downto 0);  --channel two data
+		ch3        : in  std_logic_vector(31 downto 0);  --channel three data
+		ch4        : in  std_logic_vector(31 downto 0);  --channel four data
+		ch5        : in  std_logic_vector(31 downto 0);  --channel five data
+		ch6        : in  std_logic_vector(31 downto 0);  --channel six data
+		sof        : in  std_logic;                      --start of frame
+		valid_data : in  std_logic;					     --channel register has valid data
+		num_chan   : out std_logic_vector(2 downto 0);   --channel number
+		ppm_out    : out std_logic					     --output frame
+	);
+	end component;
+
 	--signals generate
-	signal counter     : std_logic_vector(3 downto 0);
-	signal low_time    : std_logic_vector(15 downto 0);
-    signal frame_time  : std_logic_vector(23 downto 0);
-	signal active_time : std_logic_vector(23 downto 0);
-	signal idle_time   : std_logic_vector(23 downto 0);
-	signal check_data  : std_logic;
+	signal start_of_frame : std_logic;
+	signal validated_data : std_logic;
+	signal channel_number : std_logic_vector(2 downto 0);
+	signal sw_PPM_Output  : std_logic;
 
 	--input for the output
 	signal slv_reg20_mux:	std_logic_vector(31 downto 0);
@@ -141,19 +157,7 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 	signal slv_reg24_mux:	std_logic_vector(31 downto 0);
 	signal slv_reg25_mux:	std_logic_vector(31 downto 0);
 
-	signal pre_ppm_out:	std_logic;
 
-
-	--Generate component
-	component ppm_generate 
-	port(
-		clk:		in  std_logic; 					  --clock
-		rst:		in  std_logic; 				      --reset
-		count:      in  std_logic_vector(3 downto 0); --next data register
-		complete:   out std_logic;					  --frame generation done  
-		ppm_out:    out std_logic					  --output frame
-	);
-	end component;
 	
 
 
@@ -879,324 +883,101 @@ begin
 		end if;
 	end process;
 
-			--take the clock cycles from the writable registers
-	--to time states and increment counter for
-	--generator to move to the next state 
-	count: process(S_AXI_ACLK)
+	generate_channel: ppm_generate
+	port map( 
+		clk        => S_AXI_ACLK,
+		rst        => S_AXI_ARESETN,
+		ch1        => slv_reg20,
+        ch2        => slv_reg21,
+        ch3        => slv_reg22,
+        ch4        => slv_reg23,
+        ch5        => slv_reg24,
+        ch6        => slv_reg25,
+		sof        => start_of_frame,
+		valid_data => validated_data,
+		num_chan   => channel_number,
+		ppm_out    => sw_PPM_Output
+	);
+
+	--make process that checks if register is valid data
+	check_data: process(channel_number)
 	begin
-		if(rising_edge(S_AXI_ACLK)) then
-			case counter is
 
-				--when waiting for start
-				when "0000" =>
-
-					--wait for reg0 to have values this might cause issues with how long start has to last
-					--if so then maybe see if start is also 400micro and wait for that along with reg
-					if (slv_reg20 = x"00000000") then
-
-						--if has no values then keep waiting
-						counter <= "0000";
-				    else 
-						
-						--move to channel one high
-						counter <= "0001";
-
-						--start counting active time
-						active_time <= x"000000";
-					end if;
-						
-				--on channel one high
-				when "0001" =>
-					
-					--if register has ran out of clocks, then move to channel one low
-				    if (slv_reg20 = x"00000000") then
-						counter <= "0010";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-
-						--to check if channel two is going to have valid data
-						check_data <= '1';
-				    else
-						
-						--decrement the cycles in channel one
-						slv_reg20 <= slv_reg20 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;
-					end if;
-
-				--on channel one low
-				when "0010" =>
-					
-					--if 40,000 clocks have passed then move to channel two high
-					if (low_time <= x"0000") then
-						counter <= "0011";
-					else
-
-						--decrement low time
-						low_time <= low_time - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;																						
-					end if;
-
-				--on channel two high
-				when "0011" =>
-					
-				    --check to make sure register has data 
-					if (slv_reg21 = x"00000000" and check_data = '1') then
-
-						--if not then reset
-						counter <= "0000";
-						
-						--reset check data
-						check_data <= '0';
-					end if;
-
-					--if register has ran out of clocks, then move to channel one low
-				    if (slv_reg21 = x"00000000") then
-						counter <= "0100";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-
-						--do not know if channel three is going to have valid data
-						check_data <= '1';
-				    else
-						
-						--decrement the cycles in channel one
-						slv_reg21 <= slv_reg21 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel two low
-				when "0100" =>
-					
-					--if 40,000 clocks have passed then move to channel two high
-					if (low_time <= x"0000") then
-						counter <= "0101";
-					else
-
-						--decrement low time
-						low_time <= low_time - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel three high
-				when "0101" =>
-					
-					--check to make sure register has data 
-					if (slv_reg22 = x"00000000" and check_data = '1') then
-
-						--if not then reset
-						counter <= "0000";
-
-						--reset check data
-						check_data <= '0';
-					end if;
-
-					--if register has ran out of clocks, then move to channel three low
-				    if (slv_reg22 = x"00000000") then
-						counter <= "0110";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-
-						-- do not know if channel four is going to have data
-						check_data <= '1';
-				    else
-						
-						--decrement the cycles in channel three
-						slv_reg22 <= slv_reg22 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel three low
-				when "0110" =>
-					
-					--if 40,000 clocks have passed then move to channel four high
-					if (low_time <= x"0000") then
-						counter <= "0111";
-					else
-
-						--decrement low time
-						low_time <= low_time - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel four high
-				when "0111" =>
-
-					--check to make sure register has data
-					if(slv_reg23 = x"00000000" and check_data = '1') then
-						
-						--if not then reset
-						counter <= "0000";
-
-						--reset check data
-						check_data <= '0';
-					end if;
-					
-					--if register has ran out of clocks, then move to channel four low
-				    if (slv_reg23 = x"00000000") then
-						counter <= "1000";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-
-						--do not know if channel four is going to have valid data
-						check_data <= '1';
-				    else
-						
-						--decrement the cycles in channel four
-						slv_reg23 <= slv_reg23 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel four low
-				when "1000" =>
-					
-					--if 40,000 clocks have passed then move to channel five high
-					if (low_time <= x"0000") then
-						counter <= "1001";
-					else
-
-						--decrement low time
-						low_time <= low_time - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel five high
-				when "1001" =>
-
-					--check to make sure register has data
-					if (slv_reg24 = x"00000000" and check_data ='1') then
-						
-						--if not then reset
-						counter <= "0000";
-
-						--reset check data
-						check_data <= '0';
-					end if;
-					
-					--if register has ran out of clocks, then move to channel five low
-				    if (slv_reg24 = x"00000000") then
-						counter <= "1010";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-
-						--do not know if channel six is going to have valid data
-						check_data <= '1';
-				    else
-						
-						--decrement the cycles in channel five
-						slv_reg24 <= slv_reg24 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel five low
-				when "1010" =>
-					
-					--if 40,000 clocks have passed then move to channel six high
-					if (low_time <= x"0000") then
-						counter <= "1011";
-					else
-
-						--decrement low time
-						low_time <= low_time -1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel six high
-				when "1011" =>
-
-					--check to make sure register has data
-					if (slv_reg25 = x"00000000" and check_data = '1') then
-
-						--if not then reset
-						counter <= "0000";
-
-						--do not know valid data
-						check_data <= '1';
-					end if;
-					
-					--if register has ran out of clocks, then move to channel six low
-				    if (slv_reg25 = x"00000000") then
-						counter <= "1100";
-
-						--set low time of 40,000 clocks which is 400 microseconds
-						low_time <= x"9C40";
-				    else
-						
-						--decrement the cycles in channel one
-						slv_reg25 <= slv_reg25 - 1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on channel six low
-				when "1100" =>
-					
-					--if 40,000 clocks have passed then move to channel idle
-					if (low_time <= x"0000") then
-						counter <= "1101";
-
-						--set the frame time of 20ms
-						frame_time <= x"1E8480";
-						--set idle time from the frame time of 20 ms - the total active time
-						idle_time <= frame_time - active_time;
-					else
-
-						--decrement low time
-						low_time <= low_time -1;
-						--increment total active cycles
-						active_time <= active_time + 1;						
-					end if;
-
-				--on idle
-				when "1101" =>
-
-					--if idle time has passed move back to start
-					if (idle_time = x"000000") then
-						counter <= "0000";
-					else
-						--decrement idle_time
-						idle_time <= idle_time - 1;
-					end if;		
-					
-				when others =>
-				    
-				    counter <= "0000";				
-						 
-		    end case;
+		--check of channel one has data
+		if(channel_number = "001") then
+			--If not then do not start frame
+ 			if(slv_reg20 = x"00000000") then
+				start_of_frame <= '0';
+			--If so then start frame
+			else 
+				start_of_frame <= '1';
+			end if;
 		end if;
+
+		--check of channel two has data
+		if(channel_number = "010") then
+			if(slv_reg21 = x"00000000") then
+				validated_data <= '0';
+			else 
+				validated_data <= '1';
+			end if;
+		end if;
+		
+		--check of channel three has data
+		if(channel_number = "011") then
+			if(slv_reg22 = x"00000000") then
+				validated_data <= '0';
+			else 
+				validated_data <= '1';
+			end if;
+		end if;
+
+		--check of channel four has data
+		if(channel_number = "100") then
+			if(slv_reg23 = x"00000000") then
+				validated_data <= '0';
+			else 
+				validated_data <= '1';
+			end if;
+		end if;
+
+		--check of channel five has data
+		if(channel_number = "101") then
+			if(slv_reg24 = x"00000000") then
+				validated_data <= '0';
+			else 
+				validated_data <= '1';
+			end if;
+		end if;
+
+		--check of channel six has data
+		if(channel_number = "110") then
+			if(slv_reg25 = x"00000000") then
+				validated_data <= '0';
+			else 
+				validated_data <= '1';
+			end if;
+		end if;
+
 	end process;
 
 
---	software relay mux
---	mux 20-25 to make a software relay
---	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
---	begin
---		if(slv_reg0(0) = '1')
---			slv_reg20
+	-- software relay mux
+	-- mux 20-25 to make a software relay
+	-- software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
+	-- begin
+	-- 	if(slv_reg0(0) = '1')
+	-- 		slv_reg20
 			
 
 	--final mux for the output of ppm
 	--sets up hardware relay
-	ppm_output: process(slv_reg0,ppm_in,pre_ppm_out)
+	ppm_output: process(slv_reg0,ppm_in,sw_PPM_Output)
 	begin
 		if(slv_reg0(0) = '0') then
 			ppm_out <= ppm_in;
 		else
-			ppm_out <= pre_ppm_out;--hookup state machine output here
+			ppm_out <= sw_PPM_Output; 
 		end if;
 	end process;
 
