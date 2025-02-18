@@ -19,6 +19,16 @@ entity axi_ppm_v1_0 is
 		ppm_input : in std_logic;
         ppm_output: out std_logic;
 		-- User ports ends
+		
+		--DEBUG OPTIONS
+		-- cap_done: in std_logic;
+		-- CH1_in: in std_logic_vector(31 downto 0);
+		-- CH2_in: in std_logic_vector(31 downto 0);
+		-- CH3_in: in std_logic_vector(31 downto 0);
+		-- CH4_in: in std_logic_vector(31 downto 0);
+		-- CH5_in: in std_logic_vector(31 downto 0);
+		-- CH6_in: in std_logic_vector(31 downto 0);
+		
 		-- Do not modify the ports beyond this line
 
 
@@ -59,6 +69,15 @@ architecture arch_imp of axi_ppm_v1_0 is
 		--users ports
 		ppm_in : in std_logic;
         ppm_out: out std_logic;
+        
+        --TEST PORTS FOR ILA DEBUG
+		-- cap_done: in std_logic;
+		-- CH1_in: in std_logic_vector(31 downto 0);
+		-- CH2_in: in std_logic_vector(31 downto 0);
+		-- CH3_in: in std_logic_vector(31 downto 0);
+		-- CH4_in: in std_logic_vector(31 downto 0);
+		-- CH5_in: in std_logic_vector(31 downto 0);
+		-- CH6_in: in std_logic_vector(31 downto 0);
 		--end user ports
 		S_AXI_ACLK	: in std_logic;
 		S_AXI_ARESETN	: in std_logic;
@@ -96,6 +115,15 @@ axi_ppm_v1_0_S00_AXI_inst : axi_ppm_v1_0_S00_AXI
 		--start user ports
 		ppm_in	=> ppm_input,
 		ppm_out	=> ppm_output,
+
+        --DEBUG PORTS
+        -- cap_done => cap_done,
+		-- CH1_in => CH1_in,
+		-- CH2_in => CH2_in,
+		-- CH3_in => CH3_in,
+		-- CH4_in => CH4_in,
+		-- CH5_in => CH5_in,
+		-- CH6_in => CH6_in,
 
 		--end user ports
 

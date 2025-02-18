@@ -96,7 +96,7 @@ begin
         -- Setting channel one low
         if ( count = "0001" ) then
             ppm <= '1';
-        elsif ( count = "0010" )
+        elsif ( count = "0010" ) then
             next_state <= CH1_LOW;
         else 
             next_state <= START;

@@ -18,7 +18,16 @@ set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_rst_ps7_0_5
 # IP: bd/MP1/ip/MP1_axi_ppm_0_1/MP1_axi_ppm_0_1.xci
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_axi_ppm_0_1 || ORIG_REF_NAME==MP1_axi_ppm_0_1} -quiet] -quiet
 
-# IP: bd/MP1/ip/MP1_auto_pc_0_1/MP1_auto_pc_0.xci
+# IP: bd/MP1/ip/MP1_xbar_0/MP1_xbar_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_xbar_0 || ORIG_REF_NAME==MP1_xbar_0} -quiet] -quiet
+
+# IP: bd/MP1/ip/MP1_axi_gpio_0_0/MP1_axi_gpio_0_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_axi_gpio_0_0 || ORIG_REF_NAME==MP1_axi_gpio_0_0} -quiet] -quiet
+
+# IP: bd/MP1/ip/MP1_axi_gpio_1_0/MP1_axi_gpio_1_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_axi_gpio_1_0 || ORIG_REF_NAME==MP1_axi_gpio_1_0} -quiet] -quiet
+
+# IP: bd/MP1/ip/MP1_auto_pc_0/MP1_auto_pc_0.xci
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==MP1_auto_pc_0 || ORIG_REF_NAME==MP1_auto_pc_0} -quiet] -quiet
 
 # XDC: bd/MP1/MP1_ooc.xdc

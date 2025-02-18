@@ -21,6 +21,17 @@ entity axi_ppm_v1_0_S00_AXI is
         ppm_in : in std_logic;
         ppm_out: out std_logic;
 		-- User ports ends
+
+		--TEST PORTS FOR ILA DEBUG
+		-- cap_done: in std_logic;
+		-- CH1_in: in std_logic_vector(31 downto 0);
+		-- CH2_in: in std_logic_vector(31 downto 0);
+		-- CH3_in: in std_logic_vector(31 downto 0);
+		-- CH4_in: in std_logic_vector(31 downto 0);
+		-- CH5_in: in std_logic_vector(31 downto 0);
+		-- CH6_in: in std_logic_vector(31 downto 0);
+
+
 		-- Do not modify the ports beyond this line
 
 		-- Global Clock Signal
@@ -88,7 +99,7 @@ end axi_ppm_v1_0_S00_AXI;
 
 architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 
-	--Capture component
+--	Capture component
 	component ppm_capture is
         port(
             clk:        in std_logic; --input clock for timing the signals
@@ -105,7 +116,7 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
         );
     end component;
 
-	--signals capture
+--	signals capture
 	signal cap_done:	std_logic;
 	signal CH1_in: std_logic_vector(31 downto 0);
 	signal CH2_in: std_logic_vector(31 downto 0);
@@ -857,6 +868,14 @@ begin
 				slv_reg15 <= slv_reg15;
 				slv_reg1 <= slv_reg1;
 			end if;
+		else
+		  slv_reg10 <= slv_reg10;
+			slv_reg11 <= slv_reg11;
+			slv_reg12 <= slv_reg12;
+			slv_reg13 <= slv_reg13;
+			slv_reg14 <= slv_reg14;
+			slv_reg15 <= slv_reg15;
+			slv_reg1 <= slv_reg1;
 		end if;
 	end process;
 
@@ -1162,12 +1181,12 @@ begin
 	end process;
 
 
-	software relay mux
-	mux 20-25 to make a software relay
-	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
-	begin
-		if(slv_reg0(0) = '1')
-			slv_reg20
+--	software relay mux
+--	mux 20-25 to make a software relay
+--	software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
+--	begin
+--		if(slv_reg0(0) = '1')
+--			slv_reg20
 			
 
 	--final mux for the output of ppm
