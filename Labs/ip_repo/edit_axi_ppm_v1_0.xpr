@@ -77,16 +77,15 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/axi_ppm_1.0/hdl/axi_ppm_v1_0.vhd">
-        <FileInfo>
-          <Attr Name="Library" Val=""/>
+      <File Path="$PPRDIR/axi_ppm_1.0/hdl/ppm_capture.vhd">
+        <FileInfo RelPath="ppm_capture.vhd">
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/axi_ppm_1.0/hdl/ppm_capture.vhd">
-        <FileInfo RelPath="ppm_capture.vhd">
-          <Attr Name="AutoDisabled" Val="1"/>
+      <File Path="$PPRDIR/axi_ppm_1.0/hdl/axi_ppm_v1_0.vhd">
+        <FileInfo>
+          <Attr Name="Library" Val=""/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>

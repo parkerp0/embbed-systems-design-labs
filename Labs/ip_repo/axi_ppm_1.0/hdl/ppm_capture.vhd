@@ -36,10 +36,10 @@ port(
 
 
     --DEBUG ports
-    match: out std_logic;
-    increase: out std_logic;
-    channel_out: out std_logic_vector(2 downto 0);
-    sync_out: out std_logic;
+    -- match: out std_logic;
+    -- increase: out std_logic;
+    -- channel_out: out std_logic_vector(2 downto 0);
+    -- sync_out: out std_logic;
 
 
     CH1:        out std_logic_vector(31 downto 0);
@@ -74,13 +74,17 @@ signal channel:std_logic_vector(2 downto 0);
 signal rst_match: std_logic;
 signal sync: std_logic;
 
+--input filtering
+signal filter : std_logic;
+signal ppm_filtered : std_logic;
+
 
 begin
 
-match <= rst_match;
-sync_out <= sync;
-channel_out <= channel;
-increase <= inc;
+-- match <= rst_match;
+-- sync_out <= sync;
+-- channel_out <= channel;
+-- increase <= inc;
 
 UPDATE_state : process(clk)
 begin
@@ -95,6 +99,20 @@ begin
 
 end process UPDATE_state;
 
+inputFilter : process(clk)
+begin
+    if(rising_edge(clk)) then
+        if(reset = '0') then
+            filter <= '0';
+            ppm_filtered <= '0';
+        else
+            filter <= ppm_in;
+            ppm_filtered <= filter;
+        end if;
+    end if;
+end process inputFilter; 
+    
+
 --assuming 1 is active according to the channel reads other people got
 --this may need to be inverted later if our controller was goofy
 
@@ -103,10 +121,10 @@ end process UPDATE_state;
 --probably should have made an CH counter to keep track of which channel is on
 --idk
 
-logic : process(ppm_in,curr_state,sync)
+logic : process(ppm_filtered,curr_state,sync)
 begin
     --default assignments
-    nxt_state <= SyncIdle;
+    nxt_state <= SyncActive;
     channel <= "000";
     inc <= '0';
     rst_match <= '0';
@@ -114,11 +132,11 @@ begin
 
     case curr_state is
         when SyncActive => 
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= SyncActive;
                 channel <= "000";
                 inc <= '1';
-            elsif(ppm_in = '0' and sync = '0') then
+            elsif(ppm_filtered = '0' and sync = '0') then
                 nxt_state <= SyncActive;
                 rst_match <= '1';
                 channel <= "000";
@@ -131,7 +149,7 @@ begin
             end if;
             
         when SyncIdle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= SyncIdle;
                 channel <= "000";
                 inc <= '0';
@@ -142,7 +160,7 @@ begin
             end if;
             
         when CH1Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH1Active;
                 channel <= "001";
                 inc <= '1';
@@ -153,7 +171,7 @@ begin
             end if;
 
         when CH1Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH1Idle;
                 channel <= "001";
                 inc <= '0';
@@ -164,7 +182,7 @@ begin
             end if;
 
         when CH2Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH2Active;
                 channel <= "010";
                 inc <= '1';
@@ -175,7 +193,7 @@ begin
             end if;
 
         when CH2Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH2Idle;
                 channel <= "010";
                 inc <= '0';
@@ -186,7 +204,7 @@ begin
             end if;
 
         when CH3Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH3Active;
                 channel <= "011";
                 inc <= '1';
@@ -197,7 +215,7 @@ begin
             end if;
 
         when CH3Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH3Idle;
                 channel <= "011";
                 inc <= '0';
@@ -208,7 +226,7 @@ begin
             end if;
 
         when CH4Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH4Active;
                 channel <= "100";
                 inc <= '1';
@@ -219,7 +237,7 @@ begin
             end if;
 
         when CH4Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH4Idle;
                 channel <= "100";
                 inc <= '0';
@@ -230,7 +248,7 @@ begin
             end if;
 
         when CH5Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH5Active;
                 channel <= "101";
                 inc <= '1';
@@ -241,7 +259,7 @@ begin
             end if;
 
         when CH5Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH5Idle;
                 channel <= "101";
                 inc <= '0';
@@ -252,7 +270,7 @@ begin
             end if;
 
         when CH6Active =>
-            if(ppm_in = '1')then 
+            if(ppm_filtered = '1')then 
                 nxt_state <= CH6Active;
                 channel <= "110";
                 inc <= '1';
@@ -264,7 +282,7 @@ begin
             end if;
 
         when CH6Idle =>
-            if(ppm_in = '0')then 
+            if(ppm_filtered = '0')then 
                 nxt_state <= CH6Idle;
                 channel <= "110";
                 inc <= '0';
@@ -297,60 +315,18 @@ begin
 			case channel is 
                 when "000" =>
                     sync_reg <= sync_reg + 1;
-                    CH1_latch <= CH1_latch;
-					CH2_latch <= CH2_latch;
-					CH3_latch <= CH3_latch;
-					CH4_latch <= CH4_latch;
-					CH5_latch <= CH5_latch;
-					CH6_latch <= CH6_latch;
 				when "001" =>
 					CH1_latch <= CH1_latch + 1;
-					CH2_latch <= CH2_latch;
-					CH3_latch <= CH3_latch;
-					CH4_latch <= CH4_latch;
-					CH5_latch <= CH5_latch;
-					CH6_latch <= CH6_latch;
-                    sync_reg <= sync_reg;
 				when "010" =>
 					CH2_latch <= CH2_latch + 1;
-					CH1_latch <= CH1_latch;
-					CH3_latch <= CH3_latch;
-					CH4_latch <= CH4_latch;
-					CH5_latch <= CH5_latch;
-					CH6_latch <= CH6_latch;
-                    sync_reg <= sync_reg;
 				when "011" =>
 					CH3_latch <= CH3_latch + 1;
-					CH1_latch <= CH1_latch;
-					CH2_latch <= CH2_latch;
-					CH4_latch <= CH4_latch;
-					CH5_latch <= CH5_latch;
-					CH6_latch <= CH6_latch;
-                    sync_reg <= sync_reg;
 				when "100" =>
 					CH4_latch <= CH4_latch + 1;
-					CH1_latch <= CH1_latch;
-					CH2_latch <= CH2_latch;
-					CH3_latch <= CH3_latch;
-					CH5_latch <= CH5_latch;
-					CH6_latch <= CH6_latch;
-                    sync_reg <= sync_reg;
 				when "101" =>
 					CH5_latch <= CH5_latch + 1;
-					CH1_latch <= CH1_latch;
-					CH2_latch <= CH2_latch;
-					CH3_latch <= CH3_latch;
-					CH4_latch <= CH4_latch;
-					CH6_latch <= CH6_latch;
-                    sync_reg <= sync_reg;
 				when "110" =>
 					CH6_latch <= CH6_latch + 1;
-					CH1_latch <= CH1_latch;
-					CH2_latch <= CH2_latch;
-					CH3_latch <= CH3_latch;
-					CH4_latch <= CH4_latch;
-					CH5_latch <= CH5_latch;
-					sync_reg <= sync_reg;
 				when others =>
 					CH1_latch <= CH1_latch;
 					CH2_latch <= CH2_latch;
@@ -360,15 +336,7 @@ begin
 					CH6_latch <= CH6_latch;
                     sync_reg <= sync_reg;
 			end case;
-        else
-            CH1_latch <= CH1_latch;
-            CH2_latch <= CH2_latch;
-            CH3_latch <= CH3_latch;
-            CH4_latch <= CH4_latch;
-            CH5_latch <= CH5_latch;
-            CH6_latch <= CH6_latch;
-            sync_reg <= sync_reg;
-		end if;
+        end if;
 	end if;
 end process;
 

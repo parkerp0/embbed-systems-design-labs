@@ -1,8 +1,8 @@
 -- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
--- Date        : Mon Feb 17 16:31:37 2025
--- Host        : CO2041-15 running 64-bit major release  (build 9200)
+-- Date        : Tue Feb 18 15:47:24 2025
+-- Host        : CO2041-13 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_axi_ppm_0_1/MP1_axi_ppm_0_1_sim_netlist.vhdl
 -- Design      : MP1_axi_ppm_0_1
@@ -10,6 +10,3722 @@
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
 -- Device      : xc7z020clg484-1
 -- --------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity MP1_axi_ppm_0_1_ppm_capture is
+  port (
+    clear : out STD_LOGIC;
+    CH1 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH2 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH3 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH4 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH5 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    CH6 : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    cap_done : out STD_LOGIC;
+    s00_axi_aclk : in STD_LOGIC;
+    ppm_input : in STD_LOGIC;
+    s00_axi_aresetn : in STD_LOGIC;
+    Q : in STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of MP1_axi_ppm_0_1_ppm_capture : entity is "ppm_capture";
+end MP1_axi_ppm_0_1_ppm_capture;
+
+architecture STRUCTURE of MP1_axi_ppm_0_1_ppm_capture is
+  signal \^ch1\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH1_latch : STD_LOGIC;
+  signal \CH1_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH1_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^ch2\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH2_latch : STD_LOGIC;
+  signal \CH2_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH2_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^ch3\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH3_latch : STD_LOGIC;
+  signal \CH3_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH3_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^ch4\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH4_latch : STD_LOGIC;
+  signal \CH4_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH4_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^ch5\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH5_latch : STD_LOGIC;
+  signal \CH5_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH5_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^ch6\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH6_latch : STD_LOGIC;
+  signal \CH6_latch[0]_i_3_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \CH6_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^clear\ : STD_LOGIC;
+  signal curr_state : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal eqOp : STD_LOGIC;
+  signal filter : STD_LOGIC;
+  signal \nxt_state__0\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal ppm_filtered : STD_LOGIC;
+  signal sync : STD_LOGIC;
+  signal sync_i_10_n_0 : STD_LOGIC;
+  signal sync_i_11_n_0 : STD_LOGIC;
+  signal sync_i_12_n_0 : STD_LOGIC;
+  signal sync_i_13_n_0 : STD_LOGIC;
+  signal sync_i_14_n_0 : STD_LOGIC;
+  signal sync_i_15_n_0 : STD_LOGIC;
+  signal sync_i_1_n_0 : STD_LOGIC;
+  signal sync_i_4_n_0 : STD_LOGIC;
+  signal sync_i_5_n_0 : STD_LOGIC;
+  signal sync_i_6_n_0 : STD_LOGIC;
+  signal sync_i_8_n_0 : STD_LOGIC;
+  signal sync_i_9_n_0 : STD_LOGIC;
+  signal \sync_reg[0]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg[0]_i_4_n_0\ : STD_LOGIC;
+  signal \sync_reg__0\ : STD_LOGIC;
+  signal sync_reg_i_2_n_2 : STD_LOGIC;
+  signal sync_reg_i_2_n_3 : STD_LOGIC;
+  signal sync_reg_i_3_n_0 : STD_LOGIC;
+  signal sync_reg_i_3_n_1 : STD_LOGIC;
+  signal sync_reg_i_3_n_2 : STD_LOGIC;
+  signal sync_reg_i_3_n_3 : STD_LOGIC;
+  signal sync_reg_i_7_n_0 : STD_LOGIC;
+  signal sync_reg_i_7_n_1 : STD_LOGIC;
+  signal sync_reg_i_7_n_2 : STD_LOGIC;
+  signal sync_reg_i_7_n_3 : STD_LOGIC;
+  signal sync_reg_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \sync_reg_reg[0]_i_3_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[0]_i_3_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \sync_reg_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \NLW_CH1_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_CH2_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_CH3_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_CH4_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_CH5_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_CH6_latch_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal NLW_sync_reg_i_2_CO_UNCONNECTED : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal NLW_sync_reg_i_2_O_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_sync_reg_i_3_O_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_sync_reg_i_7_O_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_sync_reg_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  attribute ADDER_THRESHOLD : integer;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH1_latch_reg[8]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH2_latch_reg[8]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH3_latch_reg[8]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH4_latch_reg[8]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH5_latch_reg[8]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \CH6_latch_reg[8]_i_1\ : label is 11;
+  attribute SOFT_HLUTNM : string;
+  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[1]_i_1\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[2]_i_1\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[3]_i_1\ : label is "soft_lutpair1";
+  attribute FSM_ENCODED_STATES : string;
+  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[0]\ : label is "ch1idle:0011,ch2active:0100,ch6idle:1101,ch1active:0010,ch5idle:1011,ch6active:1100,ch5active:1010,syncidle:0001,syncactive:0000,ch4idle:1001,ch3idle:0111,ch4active:1000,ch3active:0110,ch2idle:0101";
+  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[1]\ : label is "ch1idle:0011,ch2active:0100,ch6idle:1101,ch1active:0010,ch5idle:1011,ch6active:1100,ch5active:1010,syncidle:0001,syncactive:0000,ch4idle:1001,ch3idle:0111,ch4active:1000,ch3active:0110,ch2idle:0101";
+  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[2]\ : label is "ch1idle:0011,ch2active:0100,ch6idle:1101,ch1active:0010,ch5idle:1011,ch6active:1100,ch5active:1010,syncidle:0001,syncactive:0000,ch4idle:1001,ch3idle:0111,ch4active:1000,ch3active:0110,ch2idle:0101";
+  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[3]\ : label is "ch1idle:0011,ch2active:0100,ch6idle:1101,ch1active:0010,ch5idle:1011,ch6active:1100,ch5active:1010,syncidle:0001,syncactive:0000,ch4idle:1001,ch3idle:0111,ch4active:1000,ch3active:0110,ch2idle:0101";
+  attribute SOFT_HLUTNM of \slv_reg10[31]_i_1\ : label is "soft_lutpair0";
+  attribute ADDER_THRESHOLD of \sync_reg_reg[0]_i_3\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \sync_reg_reg[8]_i_1\ : label is 11;
+begin
+  CH1(31 downto 0) <= \^ch1\(31 downto 0);
+  CH2(31 downto 0) <= \^ch2\(31 downto 0);
+  CH3(31 downto 0) <= \^ch3\(31 downto 0);
+  CH4(31 downto 0) <= \^ch4\(31 downto 0);
+  CH5(31 downto 0) <= \^ch5\(31 downto 0);
+  CH6(31 downto 0) <= \^ch6\(31 downto 0);
+  clear <= \^clear\;
+\CH1_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00000048"
+    )
+        port map (
+      I0 => curr_state(1),
+      I1 => ppm_filtered,
+      I2 => curr_state(0),
+      I3 => curr_state(2),
+      I4 => curr_state(3),
+      O => CH1_latch
+    );
+\CH1_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch1\(0),
+      O => \CH1_latch[0]_i_3_n_0\
+    );
+\CH1_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[0]_i_2_n_7\,
+      Q => \^ch1\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH1_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH1_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH1_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH1_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH1_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH1_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH1_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH1_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch1\(3 downto 1),
+      S(0) => \CH1_latch[0]_i_3_n_0\
+    );
+\CH1_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[8]_i_1_n_5\,
+      Q => \^ch1\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[8]_i_1_n_4\,
+      Q => \^ch1\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[12]_i_1_n_7\,
+      Q => \^ch1\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH1_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(15 downto 12)
+    );
+\CH1_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[12]_i_1_n_6\,
+      Q => \^ch1\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[12]_i_1_n_5\,
+      Q => \^ch1\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[12]_i_1_n_4\,
+      Q => \^ch1\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[16]_i_1_n_7\,
+      Q => \^ch1\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH1_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(19 downto 16)
+    );
+\CH1_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[16]_i_1_n_6\,
+      Q => \^ch1\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[16]_i_1_n_5\,
+      Q => \^ch1\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[16]_i_1_n_4\,
+      Q => \^ch1\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[0]_i_2_n_6\,
+      Q => \^ch1\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[20]_i_1_n_7\,
+      Q => \^ch1\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH1_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(23 downto 20)
+    );
+\CH1_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[20]_i_1_n_6\,
+      Q => \^ch1\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[20]_i_1_n_5\,
+      Q => \^ch1\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[20]_i_1_n_4\,
+      Q => \^ch1\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[24]_i_1_n_7\,
+      Q => \^ch1\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH1_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(27 downto 24)
+    );
+\CH1_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[24]_i_1_n_6\,
+      Q => \^ch1\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[24]_i_1_n_5\,
+      Q => \^ch1\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[24]_i_1_n_4\,
+      Q => \^ch1\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[28]_i_1_n_7\,
+      Q => \^ch1\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH1_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH1_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(31 downto 28)
+    );
+\CH1_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[28]_i_1_n_6\,
+      Q => \^ch1\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[0]_i_2_n_5\,
+      Q => \^ch1\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[28]_i_1_n_5\,
+      Q => \^ch1\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[28]_i_1_n_4\,
+      Q => \^ch1\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[0]_i_2_n_4\,
+      Q => \^ch1\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[4]_i_1_n_7\,
+      Q => \^ch1\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH1_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(7 downto 4)
+    );
+\CH1_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[4]_i_1_n_6\,
+      Q => \^ch1\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[4]_i_1_n_5\,
+      Q => \^ch1\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[4]_i_1_n_4\,
+      Q => \^ch1\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[8]_i_1_n_7\,
+      Q => \^ch1\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH1_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH1_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH1_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH1_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH1_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH1_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH1_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH1_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH1_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH1_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch1\(11 downto 8)
+    );
+\CH1_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH1_latch,
+      D => \CH1_latch_reg[8]_i_1_n_6\,
+      Q => \^ch1\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00000480"
+    )
+        port map (
+      I0 => curr_state(1),
+      I1 => ppm_filtered,
+      I2 => curr_state(0),
+      I3 => curr_state(2),
+      I4 => curr_state(3),
+      O => CH2_latch
+    );
+\CH2_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch2\(0),
+      O => \CH2_latch[0]_i_3_n_0\
+    );
+\CH2_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[0]_i_2_n_7\,
+      Q => \^ch2\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH2_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH2_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH2_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH2_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH2_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH2_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH2_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH2_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch2\(3 downto 1),
+      S(0) => \CH2_latch[0]_i_3_n_0\
+    );
+\CH2_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[8]_i_1_n_5\,
+      Q => \^ch2\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[8]_i_1_n_4\,
+      Q => \^ch2\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[12]_i_1_n_7\,
+      Q => \^ch2\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH2_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(15 downto 12)
+    );
+\CH2_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[12]_i_1_n_6\,
+      Q => \^ch2\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[12]_i_1_n_5\,
+      Q => \^ch2\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[12]_i_1_n_4\,
+      Q => \^ch2\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[16]_i_1_n_7\,
+      Q => \^ch2\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH2_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(19 downto 16)
+    );
+\CH2_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[16]_i_1_n_6\,
+      Q => \^ch2\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[16]_i_1_n_5\,
+      Q => \^ch2\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[16]_i_1_n_4\,
+      Q => \^ch2\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[0]_i_2_n_6\,
+      Q => \^ch2\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[20]_i_1_n_7\,
+      Q => \^ch2\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH2_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(23 downto 20)
+    );
+\CH2_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[20]_i_1_n_6\,
+      Q => \^ch2\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[20]_i_1_n_5\,
+      Q => \^ch2\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[20]_i_1_n_4\,
+      Q => \^ch2\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[24]_i_1_n_7\,
+      Q => \^ch2\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH2_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(27 downto 24)
+    );
+\CH2_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[24]_i_1_n_6\,
+      Q => \^ch2\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[24]_i_1_n_5\,
+      Q => \^ch2\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[24]_i_1_n_4\,
+      Q => \^ch2\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[28]_i_1_n_7\,
+      Q => \^ch2\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH2_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH2_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(31 downto 28)
+    );
+\CH2_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[28]_i_1_n_6\,
+      Q => \^ch2\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[0]_i_2_n_5\,
+      Q => \^ch2\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[28]_i_1_n_5\,
+      Q => \^ch2\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[28]_i_1_n_4\,
+      Q => \^ch2\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[0]_i_2_n_4\,
+      Q => \^ch2\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[4]_i_1_n_7\,
+      Q => \^ch2\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH2_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(7 downto 4)
+    );
+\CH2_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[4]_i_1_n_6\,
+      Q => \^ch2\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[4]_i_1_n_5\,
+      Q => \^ch2\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[4]_i_1_n_4\,
+      Q => \^ch2\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[8]_i_1_n_7\,
+      Q => \^ch2\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH2_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH2_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH2_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH2_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH2_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH2_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH2_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH2_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH2_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH2_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch2\(11 downto 8)
+    );
+\CH2_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH2_latch,
+      D => \CH2_latch_reg[8]_i_1_n_6\,
+      Q => \^ch2\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00480000"
+    )
+        port map (
+      I0 => curr_state(0),
+      I1 => ppm_filtered,
+      I2 => curr_state(1),
+      I3 => curr_state(3),
+      I4 => curr_state(2),
+      O => CH3_latch
+    );
+\CH3_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch3\(0),
+      O => \CH3_latch[0]_i_3_n_0\
+    );
+\CH3_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[0]_i_2_n_7\,
+      Q => \^ch3\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH3_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH3_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH3_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH3_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH3_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH3_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH3_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH3_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch3\(3 downto 1),
+      S(0) => \CH3_latch[0]_i_3_n_0\
+    );
+\CH3_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[8]_i_1_n_5\,
+      Q => \^ch3\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[8]_i_1_n_4\,
+      Q => \^ch3\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[12]_i_1_n_7\,
+      Q => \^ch3\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH3_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(15 downto 12)
+    );
+\CH3_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[12]_i_1_n_6\,
+      Q => \^ch3\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[12]_i_1_n_5\,
+      Q => \^ch3\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[12]_i_1_n_4\,
+      Q => \^ch3\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[16]_i_1_n_7\,
+      Q => \^ch3\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH3_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(19 downto 16)
+    );
+\CH3_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[16]_i_1_n_6\,
+      Q => \^ch3\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[16]_i_1_n_5\,
+      Q => \^ch3\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[16]_i_1_n_4\,
+      Q => \^ch3\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[0]_i_2_n_6\,
+      Q => \^ch3\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[20]_i_1_n_7\,
+      Q => \^ch3\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH3_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(23 downto 20)
+    );
+\CH3_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[20]_i_1_n_6\,
+      Q => \^ch3\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[20]_i_1_n_5\,
+      Q => \^ch3\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[20]_i_1_n_4\,
+      Q => \^ch3\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[24]_i_1_n_7\,
+      Q => \^ch3\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH3_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(27 downto 24)
+    );
+\CH3_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[24]_i_1_n_6\,
+      Q => \^ch3\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[24]_i_1_n_5\,
+      Q => \^ch3\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[24]_i_1_n_4\,
+      Q => \^ch3\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[28]_i_1_n_7\,
+      Q => \^ch3\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH3_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH3_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(31 downto 28)
+    );
+\CH3_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[28]_i_1_n_6\,
+      Q => \^ch3\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[0]_i_2_n_5\,
+      Q => \^ch3\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[28]_i_1_n_5\,
+      Q => \^ch3\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[28]_i_1_n_4\,
+      Q => \^ch3\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[0]_i_2_n_4\,
+      Q => \^ch3\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[4]_i_1_n_7\,
+      Q => \^ch3\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH3_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(7 downto 4)
+    );
+\CH3_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[4]_i_1_n_6\,
+      Q => \^ch3\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[4]_i_1_n_5\,
+      Q => \^ch3\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[4]_i_1_n_4\,
+      Q => \^ch3\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[8]_i_1_n_7\,
+      Q => \^ch3\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH3_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH3_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH3_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH3_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH3_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH3_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH3_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH3_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH3_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH3_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch3\(11 downto 8)
+    );
+\CH3_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH3_latch,
+      D => \CH3_latch_reg[8]_i_1_n_6\,
+      Q => \^ch3\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00800400"
+    )
+        port map (
+      I0 => curr_state(0),
+      I1 => ppm_filtered,
+      I2 => curr_state(1),
+      I3 => curr_state(3),
+      I4 => curr_state(2),
+      O => CH4_latch
+    );
+\CH4_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch4\(0),
+      O => \CH4_latch[0]_i_3_n_0\
+    );
+\CH4_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[0]_i_2_n_7\,
+      Q => \^ch4\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH4_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH4_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH4_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH4_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH4_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH4_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH4_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH4_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch4\(3 downto 1),
+      S(0) => \CH4_latch[0]_i_3_n_0\
+    );
+\CH4_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[8]_i_1_n_5\,
+      Q => \^ch4\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[8]_i_1_n_4\,
+      Q => \^ch4\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[12]_i_1_n_7\,
+      Q => \^ch4\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH4_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(15 downto 12)
+    );
+\CH4_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[12]_i_1_n_6\,
+      Q => \^ch4\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[12]_i_1_n_5\,
+      Q => \^ch4\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[12]_i_1_n_4\,
+      Q => \^ch4\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[16]_i_1_n_7\,
+      Q => \^ch4\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH4_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(19 downto 16)
+    );
+\CH4_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[16]_i_1_n_6\,
+      Q => \^ch4\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[16]_i_1_n_5\,
+      Q => \^ch4\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[16]_i_1_n_4\,
+      Q => \^ch4\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[0]_i_2_n_6\,
+      Q => \^ch4\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[20]_i_1_n_7\,
+      Q => \^ch4\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH4_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(23 downto 20)
+    );
+\CH4_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[20]_i_1_n_6\,
+      Q => \^ch4\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[20]_i_1_n_5\,
+      Q => \^ch4\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[20]_i_1_n_4\,
+      Q => \^ch4\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[24]_i_1_n_7\,
+      Q => \^ch4\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH4_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(27 downto 24)
+    );
+\CH4_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[24]_i_1_n_6\,
+      Q => \^ch4\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[24]_i_1_n_5\,
+      Q => \^ch4\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[24]_i_1_n_4\,
+      Q => \^ch4\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[28]_i_1_n_7\,
+      Q => \^ch4\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH4_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH4_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(31 downto 28)
+    );
+\CH4_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[28]_i_1_n_6\,
+      Q => \^ch4\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[0]_i_2_n_5\,
+      Q => \^ch4\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[28]_i_1_n_5\,
+      Q => \^ch4\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[28]_i_1_n_4\,
+      Q => \^ch4\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[0]_i_2_n_4\,
+      Q => \^ch4\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[4]_i_1_n_7\,
+      Q => \^ch4\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH4_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(7 downto 4)
+    );
+\CH4_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[4]_i_1_n_6\,
+      Q => \^ch4\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[4]_i_1_n_5\,
+      Q => \^ch4\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[4]_i_1_n_4\,
+      Q => \^ch4\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[8]_i_1_n_7\,
+      Q => \^ch4\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH4_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH4_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH4_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH4_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH4_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH4_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH4_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH4_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH4_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH4_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch4\(11 downto 8)
+    );
+\CH4_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH4_latch,
+      D => \CH4_latch_reg[8]_i_1_n_6\,
+      Q => \^ch4\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00004800"
+    )
+        port map (
+      I0 => curr_state(0),
+      I1 => ppm_filtered,
+      I2 => curr_state(1),
+      I3 => curr_state(3),
+      I4 => curr_state(2),
+      O => CH5_latch
+    );
+\CH5_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch5\(0),
+      O => \CH5_latch[0]_i_3_n_0\
+    );
+\CH5_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[0]_i_2_n_7\,
+      Q => \^ch5\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH5_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH5_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH5_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH5_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH5_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH5_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH5_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH5_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch5\(3 downto 1),
+      S(0) => \CH5_latch[0]_i_3_n_0\
+    );
+\CH5_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[8]_i_1_n_5\,
+      Q => \^ch5\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[8]_i_1_n_4\,
+      Q => \^ch5\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[12]_i_1_n_7\,
+      Q => \^ch5\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH5_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(15 downto 12)
+    );
+\CH5_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[12]_i_1_n_6\,
+      Q => \^ch5\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[12]_i_1_n_5\,
+      Q => \^ch5\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[12]_i_1_n_4\,
+      Q => \^ch5\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[16]_i_1_n_7\,
+      Q => \^ch5\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH5_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(19 downto 16)
+    );
+\CH5_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[16]_i_1_n_6\,
+      Q => \^ch5\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[16]_i_1_n_5\,
+      Q => \^ch5\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[16]_i_1_n_4\,
+      Q => \^ch5\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[0]_i_2_n_6\,
+      Q => \^ch5\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[20]_i_1_n_7\,
+      Q => \^ch5\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH5_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(23 downto 20)
+    );
+\CH5_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[20]_i_1_n_6\,
+      Q => \^ch5\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[20]_i_1_n_5\,
+      Q => \^ch5\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[20]_i_1_n_4\,
+      Q => \^ch5\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[24]_i_1_n_7\,
+      Q => \^ch5\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH5_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(27 downto 24)
+    );
+\CH5_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[24]_i_1_n_6\,
+      Q => \^ch5\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[24]_i_1_n_5\,
+      Q => \^ch5\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[24]_i_1_n_4\,
+      Q => \^ch5\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[28]_i_1_n_7\,
+      Q => \^ch5\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH5_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH5_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(31 downto 28)
+    );
+\CH5_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[28]_i_1_n_6\,
+      Q => \^ch5\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[0]_i_2_n_5\,
+      Q => \^ch5\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[28]_i_1_n_5\,
+      Q => \^ch5\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[28]_i_1_n_4\,
+      Q => \^ch5\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[0]_i_2_n_4\,
+      Q => \^ch5\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[4]_i_1_n_7\,
+      Q => \^ch5\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH5_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(7 downto 4)
+    );
+\CH5_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[4]_i_1_n_6\,
+      Q => \^ch5\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[4]_i_1_n_5\,
+      Q => \^ch5\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[4]_i_1_n_4\,
+      Q => \^ch5\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[8]_i_1_n_7\,
+      Q => \^ch5\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH5_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH5_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH5_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH5_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH5_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH5_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH5_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH5_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH5_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH5_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch5\(11 downto 8)
+    );
+\CH5_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH5_latch,
+      D => \CH5_latch_reg[8]_i_1_n_6\,
+      Q => \^ch5\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"0C800000"
+    )
+        port map (
+      I0 => curr_state(1),
+      I1 => ppm_filtered,
+      I2 => curr_state(0),
+      I3 => curr_state(2),
+      I4 => curr_state(3),
+      O => CH6_latch
+    );
+\CH6_latch[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^ch6\(0),
+      O => \CH6_latch[0]_i_3_n_0\
+    );
+\CH6_latch_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[0]_i_2_n_7\,
+      Q => \^ch6\(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \CH6_latch_reg[0]_i_2_n_0\,
+      CO(2) => \CH6_latch_reg[0]_i_2_n_1\,
+      CO(1) => \CH6_latch_reg[0]_i_2_n_2\,
+      CO(0) => \CH6_latch_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \CH6_latch_reg[0]_i_2_n_4\,
+      O(2) => \CH6_latch_reg[0]_i_2_n_5\,
+      O(1) => \CH6_latch_reg[0]_i_2_n_6\,
+      O(0) => \CH6_latch_reg[0]_i_2_n_7\,
+      S(3 downto 1) => \^ch6\(3 downto 1),
+      S(0) => \CH6_latch[0]_i_3_n_0\
+    );
+\CH6_latch_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[8]_i_1_n_5\,
+      Q => \^ch6\(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[8]_i_1_n_4\,
+      Q => \^ch6\(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[12]_i_1_n_7\,
+      Q => \^ch6\(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[8]_i_1_n_0\,
+      CO(3) => \CH6_latch_reg[12]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[12]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[12]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[12]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[12]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[12]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[12]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(15 downto 12)
+    );
+\CH6_latch_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[12]_i_1_n_6\,
+      Q => \^ch6\(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[12]_i_1_n_5\,
+      Q => \^ch6\(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[12]_i_1_n_4\,
+      Q => \^ch6\(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[16]_i_1_n_7\,
+      Q => \^ch6\(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[12]_i_1_n_0\,
+      CO(3) => \CH6_latch_reg[16]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[16]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[16]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[16]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[16]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[16]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[16]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(19 downto 16)
+    );
+\CH6_latch_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[16]_i_1_n_6\,
+      Q => \^ch6\(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[16]_i_1_n_5\,
+      Q => \^ch6\(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[16]_i_1_n_4\,
+      Q => \^ch6\(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[0]_i_2_n_6\,
+      Q => \^ch6\(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[20]_i_1_n_7\,
+      Q => \^ch6\(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[16]_i_1_n_0\,
+      CO(3) => \CH6_latch_reg[20]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[20]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[20]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[20]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[20]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[20]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[20]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(23 downto 20)
+    );
+\CH6_latch_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[20]_i_1_n_6\,
+      Q => \^ch6\(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[20]_i_1_n_5\,
+      Q => \^ch6\(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[20]_i_1_n_4\,
+      Q => \^ch6\(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[24]_i_1_n_7\,
+      Q => \^ch6\(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[20]_i_1_n_0\,
+      CO(3) => \CH6_latch_reg[24]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[24]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[24]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[24]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[24]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[24]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[24]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(27 downto 24)
+    );
+\CH6_latch_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[24]_i_1_n_6\,
+      Q => \^ch6\(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[24]_i_1_n_5\,
+      Q => \^ch6\(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[24]_i_1_n_4\,
+      Q => \^ch6\(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[28]_i_1_n_7\,
+      Q => \^ch6\(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_CH6_latch_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \CH6_latch_reg[28]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[28]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[28]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[28]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[28]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[28]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(31 downto 28)
+    );
+\CH6_latch_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[28]_i_1_n_6\,
+      Q => \^ch6\(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[0]_i_2_n_5\,
+      Q => \^ch6\(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[28]_i_1_n_5\,
+      Q => \^ch6\(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[28]_i_1_n_4\,
+      Q => \^ch6\(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[0]_i_2_n_4\,
+      Q => \^ch6\(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[4]_i_1_n_7\,
+      Q => \^ch6\(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[0]_i_2_n_0\,
+      CO(3) => \CH6_latch_reg[4]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[4]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[4]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[4]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[4]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[4]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[4]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(7 downto 4)
+    );
+\CH6_latch_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[4]_i_1_n_6\,
+      Q => \^ch6\(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[4]_i_1_n_5\,
+      Q => \^ch6\(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[4]_i_1_n_4\,
+      Q => \^ch6\(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[8]_i_1_n_7\,
+      Q => \^ch6\(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\CH6_latch_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \CH6_latch_reg[4]_i_1_n_0\,
+      CO(3) => \CH6_latch_reg[8]_i_1_n_0\,
+      CO(2) => \CH6_latch_reg[8]_i_1_n_1\,
+      CO(1) => \CH6_latch_reg[8]_i_1_n_2\,
+      CO(0) => \CH6_latch_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \CH6_latch_reg[8]_i_1_n_4\,
+      O(2) => \CH6_latch_reg[8]_i_1_n_5\,
+      O(1) => \CH6_latch_reg[8]_i_1_n_6\,
+      O(0) => \CH6_latch_reg[8]_i_1_n_7\,
+      S(3 downto 0) => \^ch6\(11 downto 8)
+    );
+\CH6_latch_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => CH6_latch,
+      D => \CH6_latch_reg[8]_i_1_n_6\,
+      Q => \^ch6\(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\FSM_sequential_curr_state[0]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00000000FFFFFFFE"
+    )
+        port map (
+      I0 => curr_state(3),
+      I1 => curr_state(2),
+      I2 => curr_state(1),
+      I3 => curr_state(0),
+      I4 => sync,
+      I5 => ppm_filtered,
+      O => \nxt_state__0\(0)
+    );
+\FSM_sequential_curr_state[1]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"07707070"
+    )
+        port map (
+      I0 => curr_state(2),
+      I1 => curr_state(3),
+      I2 => curr_state(1),
+      I3 => ppm_filtered,
+      I4 => curr_state(0),
+      O => \nxt_state__0\(1)
+    );
+\FSM_sequential_curr_state[2]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"34CCCCCC"
+    )
+        port map (
+      I0 => curr_state(3),
+      I1 => curr_state(2),
+      I2 => curr_state(1),
+      I3 => ppm_filtered,
+      I4 => curr_state(0),
+      O => \nxt_state__0\(2)
+    );
+\FSM_sequential_curr_state[3]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"6AAA2AAA"
+    )
+        port map (
+      I0 => curr_state(3),
+      I1 => curr_state(2),
+      I2 => curr_state(0),
+      I3 => ppm_filtered,
+      I4 => curr_state(1),
+      O => \nxt_state__0\(3)
+    );
+\FSM_sequential_curr_state_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \nxt_state__0\(0),
+      Q => curr_state(0),
+      R => \^clear\
+    );
+\FSM_sequential_curr_state_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \nxt_state__0\(1),
+      Q => curr_state(1),
+      R => \^clear\
+    );
+\FSM_sequential_curr_state_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \nxt_state__0\(2),
+      Q => curr_state(2),
+      R => \^clear\
+    );
+\FSM_sequential_curr_state_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \nxt_state__0\(3),
+      Q => curr_state(3),
+      R => \^clear\
+    );
+axi_awready_i_1: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => s00_axi_aresetn,
+      O => \^clear\
+    );
+filter_reg: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => ppm_input,
+      Q => filter,
+      R => \^clear\
+    );
+ppm_filtered_reg: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => filter,
+      Q => ppm_filtered,
+      R => \^clear\
+    );
+\slv_reg10[31]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00100000"
+    )
+        port map (
+      I0 => curr_state(1),
+      I1 => ppm_filtered,
+      I2 => curr_state(2),
+      I3 => curr_state(0),
+      I4 => curr_state(3),
+      O => cap_done
+    );
+sync_i_1: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"0E"
+    )
+        port map (
+      I0 => sync,
+      I1 => eqOp,
+      I2 => \sync_reg[0]_i_1_n_0\,
+      O => sync_i_1_n_0
+    );
+sync_i_10: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(15),
+      I1 => Q(15),
+      I2 => Q(17),
+      I3 => sync_reg_reg(17),
+      I4 => Q(16),
+      I5 => sync_reg_reg(16),
+      O => sync_i_10_n_0
+    );
+sync_i_11: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(12),
+      I1 => Q(12),
+      I2 => Q(14),
+      I3 => sync_reg_reg(14),
+      I4 => Q(13),
+      I5 => sync_reg_reg(13),
+      O => sync_i_11_n_0
+    );
+sync_i_12: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(9),
+      I1 => Q(9),
+      I2 => Q(11),
+      I3 => sync_reg_reg(11),
+      I4 => Q(10),
+      I5 => sync_reg_reg(10),
+      O => sync_i_12_n_0
+    );
+sync_i_13: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(6),
+      I1 => Q(6),
+      I2 => Q(8),
+      I3 => sync_reg_reg(8),
+      I4 => Q(7),
+      I5 => sync_reg_reg(7),
+      O => sync_i_13_n_0
+    );
+sync_i_14: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(3),
+      I1 => Q(3),
+      I2 => Q(5),
+      I3 => sync_reg_reg(5),
+      I4 => Q(4),
+      I5 => sync_reg_reg(4),
+      O => sync_i_14_n_0
+    );
+sync_i_15: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(0),
+      I1 => Q(0),
+      I2 => Q(2),
+      I3 => sync_reg_reg(2),
+      I4 => Q(1),
+      I5 => sync_reg_reg(1),
+      O => sync_i_15_n_0
+    );
+sync_i_4: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => sync_reg_reg(30),
+      I1 => Q(30),
+      I2 => sync_reg_reg(31),
+      I3 => Q(31),
+      O => sync_i_4_n_0
+    );
+sync_i_5: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(27),
+      I1 => Q(27),
+      I2 => Q(29),
+      I3 => sync_reg_reg(29),
+      I4 => Q(28),
+      I5 => sync_reg_reg(28),
+      O => sync_i_5_n_0
+    );
+sync_i_6: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(24),
+      I1 => Q(24),
+      I2 => Q(26),
+      I3 => sync_reg_reg(26),
+      I4 => Q(25),
+      I5 => sync_reg_reg(25),
+      O => sync_i_6_n_0
+    );
+sync_i_8: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(21),
+      I1 => Q(21),
+      I2 => Q(23),
+      I3 => sync_reg_reg(23),
+      I4 => Q(22),
+      I5 => sync_reg_reg(22),
+      O => sync_i_8_n_0
+    );
+sync_i_9: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => sync_reg_reg(18),
+      I1 => Q(18),
+      I2 => Q(20),
+      I3 => sync_reg_reg(20),
+      I4 => Q(19),
+      I5 => sync_reg_reg(19),
+      O => sync_i_9_n_0
+    );
+sync_reg: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => sync_i_1_n_0,
+      Q => sync,
+      R => '0'
+    );
+\sync_reg[0]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00000001FFFFFFFF"
+    )
+        port map (
+      I0 => ppm_filtered,
+      I1 => curr_state(0),
+      I2 => curr_state(3),
+      I3 => curr_state(1),
+      I4 => curr_state(2),
+      I5 => s00_axi_aresetn,
+      O => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg[0]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"88000100"
+    )
+        port map (
+      I0 => curr_state(3),
+      I1 => curr_state(2),
+      I2 => curr_state(1),
+      I3 => ppm_filtered,
+      I4 => curr_state(0),
+      O => \sync_reg__0\
+    );
+\sync_reg[0]_i_4\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => sync_reg_reg(0),
+      O => \sync_reg[0]_i_4_n_0\
+    );
+sync_reg_i_2: unisim.vcomponents.CARRY4
+     port map (
+      CI => sync_reg_i_3_n_0,
+      CO(3) => NLW_sync_reg_i_2_CO_UNCONNECTED(3),
+      CO(2) => eqOp,
+      CO(1) => sync_reg_i_2_n_2,
+      CO(0) => sync_reg_i_2_n_3,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => NLW_sync_reg_i_2_O_UNCONNECTED(3 downto 0),
+      S(3) => '0',
+      S(2) => sync_i_4_n_0,
+      S(1) => sync_i_5_n_0,
+      S(0) => sync_i_6_n_0
+    );
+sync_reg_i_3: unisim.vcomponents.CARRY4
+     port map (
+      CI => sync_reg_i_7_n_0,
+      CO(3) => sync_reg_i_3_n_0,
+      CO(2) => sync_reg_i_3_n_1,
+      CO(1) => sync_reg_i_3_n_2,
+      CO(0) => sync_reg_i_3_n_3,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => NLW_sync_reg_i_3_O_UNCONNECTED(3 downto 0),
+      S(3) => sync_i_8_n_0,
+      S(2) => sync_i_9_n_0,
+      S(1) => sync_i_10_n_0,
+      S(0) => sync_i_11_n_0
+    );
+sync_reg_i_7: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => sync_reg_i_7_n_0,
+      CO(2) => sync_reg_i_7_n_1,
+      CO(1) => sync_reg_i_7_n_2,
+      CO(0) => sync_reg_i_7_n_3,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => NLW_sync_reg_i_7_O_UNCONNECTED(3 downto 0),
+      S(3) => sync_i_12_n_0,
+      S(2) => sync_i_13_n_0,
+      S(1) => sync_i_14_n_0,
+      S(0) => sync_i_15_n_0
+    );
+\sync_reg_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[0]_i_3_n_7\,
+      Q => sync_reg_reg(0),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[0]_i_3\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \sync_reg_reg[0]_i_3_n_0\,
+      CO(2) => \sync_reg_reg[0]_i_3_n_1\,
+      CO(1) => \sync_reg_reg[0]_i_3_n_2\,
+      CO(0) => \sync_reg_reg[0]_i_3_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \sync_reg_reg[0]_i_3_n_4\,
+      O(2) => \sync_reg_reg[0]_i_3_n_5\,
+      O(1) => \sync_reg_reg[0]_i_3_n_6\,
+      O(0) => \sync_reg_reg[0]_i_3_n_7\,
+      S(3 downto 1) => sync_reg_reg(3 downto 1),
+      S(0) => \sync_reg[0]_i_4_n_0\
+    );
+\sync_reg_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[8]_i_1_n_5\,
+      Q => sync_reg_reg(10),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[8]_i_1_n_4\,
+      Q => sync_reg_reg(11),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[12]_i_1_n_7\,
+      Q => sync_reg_reg(12),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[8]_i_1_n_0\,
+      CO(3) => \sync_reg_reg[12]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[12]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[12]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[12]_i_1_n_4\,
+      O(2) => \sync_reg_reg[12]_i_1_n_5\,
+      O(1) => \sync_reg_reg[12]_i_1_n_6\,
+      O(0) => \sync_reg_reg[12]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(15 downto 12)
+    );
+\sync_reg_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[12]_i_1_n_6\,
+      Q => sync_reg_reg(13),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[12]_i_1_n_5\,
+      Q => sync_reg_reg(14),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[12]_i_1_n_4\,
+      Q => sync_reg_reg(15),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[16]_i_1_n_7\,
+      Q => sync_reg_reg(16),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[12]_i_1_n_0\,
+      CO(3) => \sync_reg_reg[16]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[16]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[16]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[16]_i_1_n_4\,
+      O(2) => \sync_reg_reg[16]_i_1_n_5\,
+      O(1) => \sync_reg_reg[16]_i_1_n_6\,
+      O(0) => \sync_reg_reg[16]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(19 downto 16)
+    );
+\sync_reg_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[16]_i_1_n_6\,
+      Q => sync_reg_reg(17),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[16]_i_1_n_5\,
+      Q => sync_reg_reg(18),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[16]_i_1_n_4\,
+      Q => sync_reg_reg(19),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[0]_i_3_n_6\,
+      Q => sync_reg_reg(1),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[20]_i_1_n_7\,
+      Q => sync_reg_reg(20),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[16]_i_1_n_0\,
+      CO(3) => \sync_reg_reg[20]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[20]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[20]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[20]_i_1_n_4\,
+      O(2) => \sync_reg_reg[20]_i_1_n_5\,
+      O(1) => \sync_reg_reg[20]_i_1_n_6\,
+      O(0) => \sync_reg_reg[20]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(23 downto 20)
+    );
+\sync_reg_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[20]_i_1_n_6\,
+      Q => sync_reg_reg(21),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[20]_i_1_n_5\,
+      Q => sync_reg_reg(22),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[20]_i_1_n_4\,
+      Q => sync_reg_reg(23),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[24]_i_1_n_7\,
+      Q => sync_reg_reg(24),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[20]_i_1_n_0\,
+      CO(3) => \sync_reg_reg[24]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[24]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[24]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[24]_i_1_n_4\,
+      O(2) => \sync_reg_reg[24]_i_1_n_5\,
+      O(1) => \sync_reg_reg[24]_i_1_n_6\,
+      O(0) => \sync_reg_reg[24]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(27 downto 24)
+    );
+\sync_reg_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[24]_i_1_n_6\,
+      Q => sync_reg_reg(25),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[24]_i_1_n_5\,
+      Q => sync_reg_reg(26),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[24]_i_1_n_4\,
+      Q => sync_reg_reg(27),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[28]_i_1_n_7\,
+      Q => sync_reg_reg(28),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_sync_reg_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \sync_reg_reg[28]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[28]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[28]_i_1_n_4\,
+      O(2) => \sync_reg_reg[28]_i_1_n_5\,
+      O(1) => \sync_reg_reg[28]_i_1_n_6\,
+      O(0) => \sync_reg_reg[28]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(31 downto 28)
+    );
+\sync_reg_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[28]_i_1_n_6\,
+      Q => sync_reg_reg(29),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[0]_i_3_n_5\,
+      Q => sync_reg_reg(2),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[28]_i_1_n_5\,
+      Q => sync_reg_reg(30),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[28]_i_1_n_4\,
+      Q => sync_reg_reg(31),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[0]_i_3_n_4\,
+      Q => sync_reg_reg(3),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[4]_i_1_n_7\,
+      Q => sync_reg_reg(4),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[0]_i_3_n_0\,
+      CO(3) => \sync_reg_reg[4]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[4]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[4]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[4]_i_1_n_4\,
+      O(2) => \sync_reg_reg[4]_i_1_n_5\,
+      O(1) => \sync_reg_reg[4]_i_1_n_6\,
+      O(0) => \sync_reg_reg[4]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(7 downto 4)
+    );
+\sync_reg_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[4]_i_1_n_6\,
+      Q => sync_reg_reg(5),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[4]_i_1_n_5\,
+      Q => sync_reg_reg(6),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[4]_i_1_n_4\,
+      Q => sync_reg_reg(7),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[8]_i_1_n_7\,
+      Q => sync_reg_reg(8),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+\sync_reg_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \sync_reg_reg[4]_i_1_n_0\,
+      CO(3) => \sync_reg_reg[8]_i_1_n_0\,
+      CO(2) => \sync_reg_reg[8]_i_1_n_1\,
+      CO(1) => \sync_reg_reg[8]_i_1_n_2\,
+      CO(0) => \sync_reg_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \sync_reg_reg[8]_i_1_n_4\,
+      O(2) => \sync_reg_reg[8]_i_1_n_5\,
+      O(1) => \sync_reg_reg[8]_i_1_n_6\,
+      O(0) => \sync_reg_reg[8]_i_1_n_7\,
+      S(3 downto 0) => sync_reg_reg(11 downto 8)
+    );
+\sync_reg_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => \sync_reg__0\,
+      D => \sync_reg_reg[8]_i_1_n_6\,
+      Q => sync_reg_reg(9),
+      R => \sync_reg[0]_i_1_n_0\
+    );
+end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
@@ -30,26 +3746,25 @@ entity MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
     axi_rvalid_reg_0 : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    cap_done : in STD_LOGIC;
-    CH1_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH2_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH3_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH4_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH5_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH6_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_araddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
     s00_axi_awvalid : in STD_LOGIC;
     s00_axi_wvalid : in STD_LOGIC;
     s00_axi_arvalid : in STD_LOGIC;
-    s00_axi_aresetn : in STD_LOGIC;
-    ppm_input : in STD_LOGIC
+    ppm_input : in STD_LOGIC;
+    s00_axi_aresetn : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI : entity is "axi_ppm_v1_0_S00_AXI";
 end MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI;
 
 architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
+  signal CH1_in : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH2_in : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH3_in : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH4_in : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH5_in : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CH6_in : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \FSM_sequential_counter[0]_i_1_n_0\ : STD_LOGIC;
   signal \FSM_sequential_counter[1]_i_10_n_0\ : STD_LOGIC;
   signal \FSM_sequential_counter[1]_i_11_n_0\ : STD_LOGIC;
@@ -576,6 +4291,7 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \axi_rdata_reg[9]_i_5_n_0\ : STD_LOGIC;
   signal axi_wready0 : STD_LOGIC;
   signal \^axi_wready_reg_0\ : STD_LOGIC;
+  signal cap_done : STD_LOGIC;
   signal clear : STD_LOGIC;
   signal counter : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \counter__0\ : STD_LOGIC_VECTOR ( 3 downto 1 );
@@ -1519,12 +5235,12 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \slv_reg8[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg8[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg8[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg8[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg8[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg9 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg9[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg9[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg9[31]_i_1_n_0\ : STD_LOGIC;
+  signal \slv_reg9[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg9[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg_rden : STD_LOGIC;
   signal slv_reg_wren : STD_LOGIC;
@@ -1547,58 +5263,58 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \NLW_slv_reg25_reg[31]_i_2_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 2 );
   signal \NLW_slv_reg25_reg[31]_i_2_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[0]_i_1\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_10\ : label is "soft_lutpair22";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_11\ : label is "soft_lutpair23";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_4\ : label is "soft_lutpair12";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_8\ : label is "soft_lutpair24";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_9\ : label is "soft_lutpair25";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_10\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_11\ : label is "soft_lutpair11";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_12\ : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_15\ : label is "soft_lutpair43";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_19\ : label is "soft_lutpair42";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_3\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_5\ : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_6\ : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_7\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_8\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_9\ : label is "soft_lutpair9";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_16\ : label is "soft_lutpair44";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_6\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_8\ : label is "soft_lutpair21";
-  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_9\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[0]_i_1\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_10\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_11\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_4\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_8\ : label is "soft_lutpair26";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[1]_i_9\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_10\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_11\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_12\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_15\ : label is "soft_lutpair45";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_19\ : label is "soft_lutpair44";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_3\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_5\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_6\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_7\ : label is "soft_lutpair22";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_8\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[2]_i_9\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_16\ : label is "soft_lutpair46";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_6\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_8\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \FSM_sequential_counter[3]_i_9\ : label is "soft_lutpair3";
   attribute FSM_ENCODED_STATES : string;
   attribute FSM_ENCODED_STATES of \FSM_sequential_counter_reg[0]\ : label is "iSTATE:0011,iSTATE0:0100,iSTATE1:0010,iSTATE2:1101,iSTATE3:1100,iSTATE4:1011,iSTATE5:1010,iSTATE6:0001,iSTATE7:0000,iSTATE8:1001,iSTATE9:0111,iSTATE10:0110,iSTATE11:1000,iSTATE12:0101";
   attribute FSM_ENCODED_STATES of \FSM_sequential_counter_reg[1]\ : label is "iSTATE:0011,iSTATE0:0100,iSTATE1:0010,iSTATE2:1101,iSTATE3:1100,iSTATE4:1011,iSTATE5:1010,iSTATE6:0001,iSTATE7:0000,iSTATE8:1001,iSTATE9:0111,iSTATE10:0110,iSTATE11:1000,iSTATE12:0101";
   attribute FSM_ENCODED_STATES of \FSM_sequential_counter_reg[2]\ : label is "iSTATE:0011,iSTATE0:0100,iSTATE1:0010,iSTATE2:1101,iSTATE3:1100,iSTATE4:1011,iSTATE5:1010,iSTATE6:0001,iSTATE7:0000,iSTATE8:1001,iSTATE9:0111,iSTATE10:0110,iSTATE11:1000,iSTATE12:0101";
   attribute FSM_ENCODED_STATES of \FSM_sequential_counter_reg[3]\ : label is "iSTATE:0011,iSTATE0:0100,iSTATE1:0010,iSTATE2:1101,iSTATE3:1100,iSTATE4:1011,iSTATE5:1010,iSTATE6:0001,iSTATE7:0000,iSTATE8:1001,iSTATE9:0111,iSTATE10:0110,iSTATE11:1000,iSTATE12:0101";
-  attribute SOFT_HLUTNM of \active_time[0]_i_1\ : label is "soft_lutpair26";
-  attribute SOFT_HLUTNM of \active_time[10]_i_1\ : label is "soft_lutpair31";
-  attribute SOFT_HLUTNM of \active_time[11]_i_1\ : label is "soft_lutpair31";
-  attribute SOFT_HLUTNM of \active_time[12]_i_1\ : label is "soft_lutpair32";
-  attribute SOFT_HLUTNM of \active_time[13]_i_1\ : label is "soft_lutpair32";
-  attribute SOFT_HLUTNM of \active_time[14]_i_1\ : label is "soft_lutpair33";
-  attribute SOFT_HLUTNM of \active_time[15]_i_1\ : label is "soft_lutpair33";
-  attribute SOFT_HLUTNM of \active_time[16]_i_1\ : label is "soft_lutpair34";
-  attribute SOFT_HLUTNM of \active_time[17]_i_1\ : label is "soft_lutpair34";
-  attribute SOFT_HLUTNM of \active_time[18]_i_1\ : label is "soft_lutpair35";
-  attribute SOFT_HLUTNM of \active_time[19]_i_1\ : label is "soft_lutpair35";
-  attribute SOFT_HLUTNM of \active_time[1]_i_1\ : label is "soft_lutpair26";
-  attribute SOFT_HLUTNM of \active_time[20]_i_1\ : label is "soft_lutpair36";
-  attribute SOFT_HLUTNM of \active_time[21]_i_1\ : label is "soft_lutpair36";
-  attribute SOFT_HLUTNM of \active_time[22]_i_1\ : label is "soft_lutpair37";
-  attribute SOFT_HLUTNM of \active_time[23]_i_3\ : label is "soft_lutpair37";
-  attribute SOFT_HLUTNM of \active_time[23]_i_4\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \active_time[23]_i_5\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \active_time[2]_i_1\ : label is "soft_lutpair27";
-  attribute SOFT_HLUTNM of \active_time[3]_i_1\ : label is "soft_lutpair27";
-  attribute SOFT_HLUTNM of \active_time[4]_i_1\ : label is "soft_lutpair28";
-  attribute SOFT_HLUTNM of \active_time[5]_i_1\ : label is "soft_lutpair28";
-  attribute SOFT_HLUTNM of \active_time[6]_i_1\ : label is "soft_lutpair29";
-  attribute SOFT_HLUTNM of \active_time[7]_i_1\ : label is "soft_lutpair29";
-  attribute SOFT_HLUTNM of \active_time[8]_i_1\ : label is "soft_lutpair30";
-  attribute SOFT_HLUTNM of \active_time[9]_i_1\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \active_time[0]_i_1\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \active_time[10]_i_1\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \active_time[11]_i_1\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \active_time[12]_i_1\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \active_time[13]_i_1\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \active_time[14]_i_1\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \active_time[15]_i_1\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \active_time[16]_i_1\ : label is "soft_lutpair36";
+  attribute SOFT_HLUTNM of \active_time[17]_i_1\ : label is "soft_lutpair36";
+  attribute SOFT_HLUTNM of \active_time[18]_i_1\ : label is "soft_lutpair37";
+  attribute SOFT_HLUTNM of \active_time[19]_i_1\ : label is "soft_lutpair37";
+  attribute SOFT_HLUTNM of \active_time[1]_i_1\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \active_time[20]_i_1\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \active_time[21]_i_1\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \active_time[22]_i_1\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \active_time[23]_i_3\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \active_time[23]_i_4\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \active_time[23]_i_5\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \active_time[2]_i_1\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \active_time[3]_i_1\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \active_time[4]_i_1\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \active_time[5]_i_1\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \active_time[6]_i_1\ : label is "soft_lutpair31";
+  attribute SOFT_HLUTNM of \active_time[7]_i_1\ : label is "soft_lutpair31";
+  attribute SOFT_HLUTNM of \active_time[8]_i_1\ : label is "soft_lutpair32";
+  attribute SOFT_HLUTNM of \active_time[9]_i_1\ : label is "soft_lutpair32";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of \active_time_reg[12]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \active_time_reg[16]_i_2\ : label is 35;
@@ -1611,8 +5327,8 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute ORIG_CELL_NAME of \axi_araddr_reg[2]_rep\ : label is "axi_araddr_reg[2]";
   attribute ORIG_CELL_NAME of \axi_araddr_reg[3]\ : label is "axi_araddr_reg[3]";
   attribute ORIG_CELL_NAME of \axi_araddr_reg[3]_rep\ : label is "axi_araddr_reg[3]";
-  attribute SOFT_HLUTNM of axi_wready_i_1 : label is "soft_lutpair41";
-  attribute SOFT_HLUTNM of \idle_time[23]_i_3\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of axi_wready_i_1 : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \idle_time[23]_i_3\ : label is "soft_lutpair2";
   attribute ADDER_THRESHOLD of \idle_time_reg[11]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS : string;
   attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[11]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
@@ -1626,38 +5342,38 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[3]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \idle_time_reg[7]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[7]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \low_time[10]_i_1\ : label is "soft_lutpair7";
-  attribute SOFT_HLUTNM of \low_time[11]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \low_time[12]_i_1\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \low_time[15]_i_11\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \low_time[15]_i_14\ : label is "soft_lutpair7";
-  attribute SOFT_HLUTNM of \low_time[15]_i_19\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \low_time[15]_i_2\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \low_time[15]_i_20\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \low_time[15]_i_21\ : label is "soft_lutpair25";
-  attribute SOFT_HLUTNM of \low_time[15]_i_22\ : label is "soft_lutpair24";
-  attribute SOFT_HLUTNM of \low_time[15]_i_23\ : label is "soft_lutpair23";
-  attribute SOFT_HLUTNM of \low_time[15]_i_24\ : label is "soft_lutpair22";
-  attribute SOFT_HLUTNM of \low_time[15]_i_25\ : label is "soft_lutpair16";
-  attribute SOFT_HLUTNM of \low_time[15]_i_26\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \low_time[15]_i_27\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \low_time[15]_i_28\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \low_time[15]_i_29\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \low_time[15]_i_30\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \low_time[15]_i_31\ : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of \low_time[15]_i_32\ : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of \low_time[15]_i_33\ : label is "soft_lutpair9";
-  attribute SOFT_HLUTNM of \low_time[15]_i_34\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \low_time[15]_i_35\ : label is "soft_lutpair11";
-  attribute SOFT_HLUTNM of \low_time[15]_i_36\ : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of \low_time[15]_i_8\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \low_time[10]_i_1\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \low_time[11]_i_1\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \low_time[12]_i_1\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \low_time[15]_i_11\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \low_time[15]_i_14\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \low_time[15]_i_19\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \low_time[15]_i_2\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \low_time[15]_i_20\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \low_time[15]_i_21\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \low_time[15]_i_22\ : label is "soft_lutpair26";
+  attribute SOFT_HLUTNM of \low_time[15]_i_23\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \low_time[15]_i_24\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \low_time[15]_i_25\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \low_time[15]_i_26\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \low_time[15]_i_27\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \low_time[15]_i_28\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \low_time[15]_i_29\ : label is "soft_lutpair22";
+  attribute SOFT_HLUTNM of \low_time[15]_i_30\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \low_time[15]_i_31\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \low_time[15]_i_32\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \low_time[15]_i_33\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \low_time[15]_i_34\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \low_time[15]_i_35\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \low_time[15]_i_36\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \low_time[15]_i_8\ : label is "soft_lutpair4";
   attribute ADDER_THRESHOLD of \low_time_reg[14]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \low_time_reg[4]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \low_time_reg[8]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \low_time_reg[9]_i_1\ : label is 35;
-  attribute SOFT_HLUTNM of \slv_reg0[31]_i_3\ : label is "soft_lutpair41";
-  attribute SOFT_HLUTNM of \slv_reg16[31]_i_2\ : label is "soft_lutpair40";
-  attribute SOFT_HLUTNM of \slv_reg18[31]_i_2\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \slv_reg0[31]_i_3\ : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \slv_reg16[31]_i_2\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \slv_reg18[31]_i_2\ : label is "soft_lutpair41";
   attribute ADDER_THRESHOLD of \slv_reg1_reg[0]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[12]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[16]_i_1\ : label is 11;
@@ -1666,10 +5382,10 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute ADDER_THRESHOLD of \slv_reg1_reg[28]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[4]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of \slv_reg20[31]_i_10\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \slv_reg20[31]_i_7\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \slv_reg20[31]_i_8\ : label is "soft_lutpair16";
-  attribute SOFT_HLUTNM of \slv_reg20[31]_i_9\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \slv_reg20[31]_i_10\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \slv_reg20[31]_i_7\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \slv_reg20[31]_i_8\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \slv_reg20[31]_i_9\ : label is "soft_lutpair15";
   attribute ADDER_THRESHOLD of \slv_reg20_reg[12]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \slv_reg20_reg[16]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \slv_reg20_reg[20]_i_1\ : label is 35;
@@ -1678,7 +5394,7 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute ADDER_THRESHOLD of \slv_reg20_reg[31]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \slv_reg20_reg[4]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \slv_reg20_reg[8]_i_1\ : label is 35;
-  attribute SOFT_HLUTNM of \slv_reg21[0]_i_1\ : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \slv_reg21[0]_i_1\ : label is "soft_lutpair45";
   attribute ADDER_THRESHOLD of \slv_reg21_reg[12]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg21_reg[12]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg21_reg[16]_i_1\ : label is 35;
@@ -1711,8 +5427,8 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute METHODOLOGY_DRC_VIOS of \slv_reg22_reg[4]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg22_reg[8]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg22_reg[8]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \slv_reg23[0]_i_1\ : label is "soft_lutpair44";
-  attribute SOFT_HLUTNM of \slv_reg23[31]_i_3\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \slv_reg23[0]_i_1\ : label is "soft_lutpair46";
+  attribute SOFT_HLUTNM of \slv_reg23[31]_i_3\ : label is "soft_lutpair23";
   attribute ADDER_THRESHOLD of \slv_reg23_reg[12]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg23_reg[12]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg23_reg[16]_i_1\ : label is 35;
@@ -1729,7 +5445,7 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute METHODOLOGY_DRC_VIOS of \slv_reg23_reg[4]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg23_reg[8]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg23_reg[8]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \slv_reg24[0]_i_1\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \slv_reg24[0]_i_1\ : label is "soft_lutpair14";
   attribute ADDER_THRESHOLD of \slv_reg24_reg[12]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg24_reg[12]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg24_reg[16]_i_1\ : label is 35;
@@ -1746,7 +5462,7 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute METHODOLOGY_DRC_VIOS of \slv_reg24_reg[4]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg24_reg[8]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg24_reg[8]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \slv_reg25[0]_i_1\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \slv_reg25[0]_i_1\ : label is "soft_lutpair44";
   attribute ADDER_THRESHOLD of \slv_reg25_reg[12]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg25_reg[12]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg25_reg[16]_i_1\ : label is 35;
@@ -1763,10 +5479,10 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute METHODOLOGY_DRC_VIOS of \slv_reg25_reg[4]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
   attribute ADDER_THRESHOLD of \slv_reg25_reg[8]_i_1\ : label is 35;
   attribute METHODOLOGY_DRC_VIOS of \slv_reg25_reg[8]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \slv_reg26[31]_i_2\ : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of \slv_reg28[31]_i_2\ : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of \slv_reg2[31]_i_2\ : label is "soft_lutpair40";
-  attribute SOFT_HLUTNM of \slv_reg8[31]_i_2\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \slv_reg26[31]_i_2\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \slv_reg28[31]_i_2\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \slv_reg2[31]_i_2\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \slv_reg9[31]_i_2\ : label is "soft_lutpair41";
 begin
   aw_en_reg_0 <= \^aw_en_reg_0\;
   axi_arready_reg_0 <= \^axi_arready_reg_0\;
@@ -3239,14 +6955,6 @@ axi_arready_reg: unisim.vcomponents.FDRE
       D => s00_axi_awaddr(4),
       Q => p_0_in(4),
       R => clear
-    );
-axi_awready_i_1: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => s00_axi_aresetn,
-      O => clear
     );
 axi_awready_i_2: unisim.vcomponents.LUT4
     generic map(
@@ -8207,6 +11915,21 @@ axi_wready_reg: unisim.vcomponents.FDRE
       D => axi_wready0,
       Q => \^axi_wready_reg_0\,
       R => clear
+    );
+capture_channel: entity work.MP1_axi_ppm_0_1_ppm_capture
+     port map (
+      CH1(31 downto 0) => CH1_in(31 downto 0),
+      CH2(31 downto 0) => CH2_in(31 downto 0),
+      CH3(31 downto 0) => CH3_in(31 downto 0),
+      CH4(31 downto 0) => CH4_in(31 downto 0),
+      CH5(31 downto 0) => CH5_in(31 downto 0),
+      CH6(31 downto 0) => CH6_in(31 downto 0),
+      Q(31 downto 0) => slv_reg9(31 downto 0),
+      cap_done => cap_done,
+      clear => clear,
+      ppm_input => ppm_input,
+      s00_axi_aclk => s00_axi_aclk,
+      s00_axi_aresetn => s00_axi_aresetn
     );
 \idle_time[11]_i_2\: unisim.vcomponents.LUT4
     generic map(
@@ -21159,7 +24882,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(1),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg8[15]_i_1_n_0\
     );
 \slv_reg8[23]_i_1\: unisim.vcomponents.LUT4
@@ -21170,7 +24893,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(2),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg8[23]_i_1_n_0\
     );
 \slv_reg8[31]_i_1\: unisim.vcomponents.LUT4
@@ -21181,19 +24904,8 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(3),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg8[31]_i_1_n_0\
-    );
-\slv_reg8[31]_i_2\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"1000"
-    )
-        port map (
-      I0 => p_0_in(1),
-      I1 => p_0_in(4),
-      I2 => slv_reg_wren,
-      I3 => p_0_in(3),
-      O => \slv_reg8[31]_i_2_n_0\
     );
 \slv_reg8[7]_i_1\: unisim.vcomponents.LUT4
     generic map(
@@ -21203,7 +24915,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(0),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg8[7]_i_1_n_0\
     );
 \slv_reg8_reg[0]\: unisim.vcomponents.FDRE
@@ -21470,7 +25182,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(1),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg9[15]_i_1_n_0\
     );
 \slv_reg9[23]_i_1\: unisim.vcomponents.LUT4
@@ -21481,7 +25193,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(2),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg9[23]_i_1_n_0\
     );
 \slv_reg9[31]_i_1\: unisim.vcomponents.LUT4
@@ -21492,8 +25204,19 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(3),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg9[31]_i_1_n_0\
+    );
+\slv_reg9[31]_i_2\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"1000"
+    )
+        port map (
+      I0 => p_0_in(1),
+      I1 => p_0_in(4),
+      I2 => slv_reg_wren,
+      I3 => p_0_in(3),
+      O => \slv_reg9[31]_i_2_n_0\
     );
 \slv_reg9[7]_i_1\: unisim.vcomponents.LUT4
     generic map(
@@ -21503,7 +25226,7 @@ ppm_output_INST_0: unisim.vcomponents.LUT2
       I0 => s00_axi_wstrb(0),
       I1 => p_0_in(0),
       I2 => p_0_in(2),
-      I3 => \slv_reg8[31]_i_2_n_0\,
+      I3 => \slv_reg9[31]_i_2_n_0\,
       O => \slv_reg9[7]_i_1_n_0\
     );
 \slv_reg9_reg[0]\: unisim.vcomponents.FDRE
@@ -21777,21 +25500,14 @@ entity MP1_axi_ppm_0_1_axi_ppm_v1_0 is
     s00_axi_rvalid : out STD_LOGIC;
     s00_axi_bvalid : out STD_LOGIC;
     s00_axi_aclk : in STD_LOGIC;
+    ppm_input : in STD_LOGIC;
+    s00_axi_aresetn : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    cap_done : in STD_LOGIC;
-    CH1_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH2_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH3_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH4_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH5_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH6_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_araddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
     s00_axi_awvalid : in STD_LOGIC;
     s00_axi_wvalid : in STD_LOGIC;
-    s00_axi_aresetn : in STD_LOGIC;
-    ppm_input : in STD_LOGIC;
     s00_axi_arvalid : in STD_LOGIC;
     s00_axi_bready : in STD_LOGIC;
     s00_axi_rready : in STD_LOGIC
@@ -21844,12 +25560,6 @@ axi_bvalid_i_1: unisim.vcomponents.LUT6
     );
 axi_ppm_v1_0_S00_AXI_inst: entity work.MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI
      port map (
-      CH1_in(31 downto 0) => CH1_in(31 downto 0),
-      CH2_in(31 downto 0) => CH2_in(31 downto 0),
-      CH3_in(31 downto 0) => CH3_in(31 downto 0),
-      CH4_in(31 downto 0) => CH4_in(31 downto 0),
-      CH5_in(31 downto 0) => CH5_in(31 downto 0),
-      CH6_in(31 downto 0) => CH6_in(31 downto 0),
       aw_en_reg_0 => axi_ppm_v1_0_S00_AXI_inst_n_4,
       aw_en_reg_1 => aw_en_i_1_n_0,
       axi_arready_reg_0 => \^s_axi_arready\,
@@ -21857,7 +25567,6 @@ axi_ppm_v1_0_S00_AXI_inst: entity work.MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI
       axi_bvalid_reg_0 => axi_bvalid_i_1_n_0,
       axi_rvalid_reg_0 => axi_rvalid_i_1_n_0,
       axi_wready_reg_0 => \^s_axi_wready\,
-      cap_done => cap_done,
       ppm_input => ppm_input,
       ppm_output => ppm_output,
       s00_axi_aclk => s00_axi_aclk,
@@ -21893,13 +25602,6 @@ entity MP1_axi_ppm_0_1 is
   port (
     ppm_input : in STD_LOGIC;
     ppm_output : out STD_LOGIC;
-    cap_done : in STD_LOGIC;
-    CH1_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH2_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH3_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH4_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH5_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    CH6_in : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_aclk : in STD_LOGIC;
     s00_axi_aresetn : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 6 downto 0 );
@@ -21971,16 +25673,9 @@ GND: unisim.vcomponents.GND
     );
 U0: entity work.MP1_axi_ppm_0_1_axi_ppm_v1_0
      port map (
-      CH1_in(31 downto 0) => CH1_in(31 downto 0),
-      CH2_in(31 downto 0) => CH2_in(31 downto 0),
-      CH3_in(31 downto 0) => CH3_in(31 downto 0),
-      CH4_in(31 downto 0) => CH4_in(31 downto 0),
-      CH5_in(31 downto 0) => CH5_in(31 downto 0),
-      CH6_in(31 downto 0) => CH6_in(31 downto 0),
       S_AXI_ARREADY => s00_axi_arready,
       S_AXI_AWREADY => s00_axi_awready,
       S_AXI_WREADY => s00_axi_wready,
-      cap_done => cap_done,
       ppm_input => ppm_input,
       ppm_output => ppm_output,
       s00_axi_aclk => s00_axi_aclk,

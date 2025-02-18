@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
-// Date        : Sat Feb 15 15:05:28 2025
+// Date        : Sat Feb 15 15:05:27 2025
 // Host        : CO2041-15 running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim
-//               u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_xbar_0/MP1_xbar_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top MP1_xbar_0 -prefix
+//               MP1_xbar_0_ MP1_xbar_0_sim_netlist.v
 // Design      : MP1_xbar_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -305,7 +305,6 @@ module MP1_xbar_0
         .s_axi_wvalid(s_axi_wvalid));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_22_addr_arbiter_sasd" *) 
 module MP1_xbar_0_axi_crossbar_v2_1_22_addr_arbiter_sasd
    (m_valid_i,
     SR,
@@ -1492,13 +1491,13 @@ endmodule
 (* C_NUM_MASTER_SLOTS = "3" *) (* C_NUM_SLAVE_SLOTS = "1" *) (* C_R_REGISTER = "1" *) 
 (* C_S_AXI_ARB_PRIORITY = "0" *) (* C_S_AXI_BASE_ID = "0" *) (* C_S_AXI_READ_ACCEPTANCE = "1" *) 
 (* C_S_AXI_SINGLE_THREAD = "1" *) (* C_S_AXI_THREAD_ID_WIDTH = "0" *) (* C_S_AXI_WRITE_ACCEPTANCE = "1" *) 
-(* DowngradeIPIdentifiedWarnings = "yes" *) (* ORIG_REF_NAME = "axi_crossbar_v2_1_22_axi_crossbar" *) (* P_ADDR_DECODE = "1" *) 
-(* P_AXI3 = "1" *) (* P_AXI4 = "0" *) (* P_AXILITE = "2" *) 
-(* P_AXILITE_SIZE = "3'b010" *) (* P_FAMILY = "zynq" *) (* P_INCR = "2'b01" *) 
-(* P_LEN = "8" *) (* P_LOCK = "1" *) (* P_M_AXI_ERR_MODE = "96'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" *) 
-(* P_M_AXI_SUPPORTS_READ = "3'b111" *) (* P_M_AXI_SUPPORTS_WRITE = "3'b111" *) (* P_ONES = "65'b11111111111111111111111111111111111111111111111111111111111111111" *) 
-(* P_RANGE_CHECK = "1" *) (* P_S_AXI_BASE_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_HIGH_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) 
-(* P_S_AXI_SUPPORTS_READ = "1'b1" *) (* P_S_AXI_SUPPORTS_WRITE = "1'b1" *) 
+(* DowngradeIPIdentifiedWarnings = "yes" *) (* P_ADDR_DECODE = "1" *) (* P_AXI3 = "1" *) 
+(* P_AXI4 = "0" *) (* P_AXILITE = "2" *) (* P_AXILITE_SIZE = "3'b010" *) 
+(* P_FAMILY = "zynq" *) (* P_INCR = "2'b01" *) (* P_LEN = "8" *) 
+(* P_LOCK = "1" *) (* P_M_AXI_ERR_MODE = "96'b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" *) (* P_M_AXI_SUPPORTS_READ = "3'b111" *) 
+(* P_M_AXI_SUPPORTS_WRITE = "3'b111" *) (* P_ONES = "65'b11111111111111111111111111111111111111111111111111111111111111111" *) (* P_RANGE_CHECK = "1" *) 
+(* P_S_AXI_BASE_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_HIGH_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_SUPPORTS_READ = "1'b1" *) 
+(* P_S_AXI_SUPPORTS_WRITE = "1'b1" *) 
 module MP1_xbar_0_axi_crossbar_v2_1_22_axi_crossbar
    (aclk,
     aresetn,
@@ -1963,7 +1962,6 @@ module MP1_xbar_0_axi_crossbar_v2_1_22_axi_crossbar
         .s_axi_wvalid(s_axi_wvalid));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_22_crossbar_sasd" *) 
 module MP1_xbar_0_axi_crossbar_v2_1_22_crossbar_sasd
    (Q,
     \m_payload_i_reg[34] ,
@@ -2321,7 +2319,6 @@ module MP1_xbar_0_axi_crossbar_v2_1_22_crossbar_sasd
         .s_axi_wvalid_0_sp_1(splitter_aw_n_0));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_22_decerr_slave" *) 
 module MP1_xbar_0_axi_crossbar_v2_1_22_decerr_slave
    (mi_bvalid,
     mi_wready,
@@ -2535,7 +2532,6 @@ module MP1_xbar_0_axi_crossbar_v2_1_22_decerr_slave
         .O(m_axi_wready_1_sn_1));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_22_splitter" *) 
 module MP1_xbar_0_axi_crossbar_v2_1_22_splitter
    (s_axi_wvalid_0_sp_1,
     m_ready_d,
@@ -2703,7 +2699,6 @@ module MP1_xbar_0_axi_crossbar_v2_1_22_splitter__parameterized0
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "axi_register_slice_v2_1_21_axic_register_slice" *) 
 module MP1_xbar_0_axi_register_slice_v2_1_21_axic_register_slice
    (sr_rvalid,
     aa_rready,

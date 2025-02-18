@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: iastate.edu:user:axi_ppm:1.0
--- IP Revision: 15
+-- IP Revision: 16
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -57,13 +57,6 @@ ENTITY MP1_axi_ppm_0_1 IS
   PORT (
     ppm_input : IN STD_LOGIC;
     ppm_output : OUT STD_LOGIC;
-    cap_done : IN STD_LOGIC;
-    CH1_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-    CH2_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-    CH3_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-    CH4_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-    CH5_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-    CH6_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
     s00_axi_aclk : IN STD_LOGIC;
     s00_axi_aresetn : IN STD_LOGIC;
     s00_axi_awaddr : IN STD_LOGIC_VECTOR(6 DOWNTO 0);
@@ -99,13 +92,6 @@ ARCHITECTURE MP1_axi_ppm_0_1_arch OF MP1_axi_ppm_0_1 IS
     PORT (
       ppm_input : IN STD_LOGIC;
       ppm_output : OUT STD_LOGIC;
-      cap_done : IN STD_LOGIC;
-      CH1_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-      CH2_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-      CH3_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-      CH4_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-      CH5_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
-      CH6_in : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
       s00_axi_aclk : IN STD_LOGIC;
       s00_axi_aresetn : IN STD_LOGIC;
       s00_axi_awaddr : IN STD_LOGIC_VECTOR(6 DOWNTO 0);
@@ -169,13 +155,6 @@ BEGIN
     PORT MAP (
       ppm_input => ppm_input,
       ppm_output => ppm_output,
-      cap_done => cap_done,
-      CH1_in => CH1_in,
-      CH2_in => CH2_in,
-      CH3_in => CH3_in,
-      CH4_in => CH4_in,
-      CH5_in => CH5_in,
-      CH6_in => CH6_in,
       s00_axi_aclk => s00_axi_aclk,
       s00_axi_aresetn => s00_axi_aresetn,
       s00_axi_awaddr => s00_axi_awaddr,

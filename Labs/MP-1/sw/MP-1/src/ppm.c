@@ -11,7 +11,7 @@
 
 void ppm_init(){
 	ppm_cr = 0x00000000;
-	ppm_match = 1000000;
+	ppm_match = 300000;
 }
 
 void ppm_setMode(uint32_t mode){
