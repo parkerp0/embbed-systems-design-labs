@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1739560362">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1739915336">
   <File Type="PA-TCL" Name="MP1_wrapper.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="MP1_wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="MP1_wrapper_reports.tcl"/>
@@ -20,6 +20,13 @@
     </File>
     <File Path="$PSRCDIR/sources_1/bd/MP1/hdl/MP1_wrapper.vhd">
       <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../ip_repo/axi_ppm_1.0/hdl/ppm_capture.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
@@ -52,7 +59,5 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="MP1_processing_system7_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="MP1_rst_ps7_0_50M_0"/>
   <BlockFileSet Type="BlockSrcs" Name="MP1_axi_ppm_0_1"/>
 </GenRun>
