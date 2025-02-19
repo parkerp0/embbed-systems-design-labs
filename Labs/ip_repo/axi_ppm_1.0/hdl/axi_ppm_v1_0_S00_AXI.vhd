@@ -149,13 +149,6 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 	signal channel_number : std_logic_vector(2 downto 0);
 	signal sw_PPM_Output  : std_logic;
 
-	--input for the output
-	signal slv_reg20_mux:	std_logic_vector(31 downto 0);
-	signal slv_reg21_mux:	std_logic_vector(31 downto 0);
-	signal slv_reg22_mux:	std_logic_vector(31 downto 0);
-	signal slv_reg23_mux:	std_logic_vector(31 downto 0);
-	signal slv_reg24_mux:	std_logic_vector(31 downto 0);
-	signal slv_reg25_mux:	std_logic_vector(31 downto 0);
 
 
 	
@@ -519,7 +512,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 20
-	                slv_reg20_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg20(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10101" =>
@@ -527,7 +520,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 21
-	                slv_reg21_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg21(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10110" =>
@@ -535,7 +528,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 22
-	                slv_reg22_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg22(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"10111" =>
@@ -543,7 +536,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 23
-	                slv_reg23_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg23(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11000" =>
@@ -551,7 +544,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 24
-	                slv_reg24_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg24(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11001" =>
@@ -559,7 +552,7 @@ begin
 	              if ( S_AXI_WSTRB(byte_index) = '1' ) then
 	                -- Respective byte enables are asserted as per write strobes                   
 	                -- slave registor 25
-	                slv_reg25_mux(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
+	                slv_reg25(byte_index*8+7 downto byte_index*8) <= S_AXI_WDATA(byte_index*8+7 downto byte_index*8);
 	              end if;
 	            end loop;
 	          when b"11010" =>
@@ -904,7 +897,7 @@ begin
 	begin
 
 		--check of channel one has data
-		if(channel_number = "001") then
+		if(channel_number = "000") then
 			--If not then do not start frame
  			if(slv_reg20 = x"00000000") then
 				start_of_frame <= '0';
@@ -915,7 +908,7 @@ begin
 		end if;
 
 		--check of channel two has data
-		if(channel_number = "010") then
+		if(channel_number = "001") then
 			if(slv_reg21 = x"00000000") then
 				validated_data <= '0';
 			else 
@@ -924,7 +917,7 @@ begin
 		end if;
 		
 		--check of channel three has data
-		if(channel_number = "011") then
+		if(channel_number = "010") then
 			if(slv_reg22 = x"00000000") then
 				validated_data <= '0';
 			else 
@@ -933,7 +926,7 @@ begin
 		end if;
 
 		--check of channel four has data
-		if(channel_number = "100") then
+		if(channel_number = "011") then
 			if(slv_reg23 = x"00000000") then
 				validated_data <= '0';
 			else 
@@ -942,7 +935,7 @@ begin
 		end if;
 
 		--check of channel five has data
-		if(channel_number = "101") then
+		if(channel_number = "100") then
 			if(slv_reg24 = x"00000000") then
 				validated_data <= '0';
 			else 
@@ -951,7 +944,7 @@ begin
 		end if;
 
 		--check of channel six has data
-		if(channel_number = "110") then
+		if(channel_number = "101") then
 			if(slv_reg25 = x"00000000") then
 				validated_data <= '0';
 			else 
@@ -959,16 +952,7 @@ begin
 			end if;
 		end if;
 
-	end process;
-
-
-	-- software relay mux
-	-- mux 20-25 to make a software relay
-	-- software_relay: process( slv_reg0,slv_reg20_mux,slv_reg21_mux,slv_reg22_mux,slv_reg23_mux,slv_reg24_mux,slv_reg25_mux, )
-	-- begin
-	-- 	if(slv_reg0(0) = '1')
-	-- 		slv_reg20
-			
+	end process;			
 
 	--final mux for the output of ppm
 	--sets up hardware relay

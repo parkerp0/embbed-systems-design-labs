@@ -85,7 +85,7 @@ begin
 UPDATE_state : process(clk)
 begin
     if (rising_edge(clk)) then
-        if (rst = '1') then
+        if (rst = '0') then
             curr_state <= START;
         else 
             curr_state <= next_state;
@@ -280,7 +280,7 @@ end process state_machine;
 Generate_frame : process (clk)
 begin
     if (rising_edge(clk)) then
-        if (rst = '1') then
+        if (rst = '0') then
             chan1 <= x"00000000";
             chan2 <= x"00000000";
             chan3 <= x"00000000";

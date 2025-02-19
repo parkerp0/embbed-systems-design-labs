@@ -266,7 +266,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>6687d10c</spirit:value>
+            <spirit:value>32c7828e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -282,7 +282,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>6687d10c</spirit:value>
+            <spirit:value>32c7828e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -695,6 +695,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/ppm_generate.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/axi_ppm_v1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>CHECKSUM_ee5c4895</spirit:userFileType>
@@ -708,6 +712,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/ppm_capture.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/ppm_generate.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -798,8 +806,8 @@
         <xilinx:taxonomy>AXI_Peripheral</xilinx:taxonomy>
       </xilinx:taxonomies>
       <xilinx:displayName>axi_ppm_v1.0</xilinx:displayName>
-      <xilinx:coreRevision>16</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2025-02-18T21:43:05Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>18</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2025-02-18T23:55:58Z</xilinx:coreCreationDateTime>
       <xilinx:tags>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@5f919879_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@197867ff_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
@@ -999,13 +1007,35 @@
         <xilinx:tag xilinx:name="ui.data.coregen.dd@30d52c38_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@37846eb1_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@1ea8e99e_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@639e72d4_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@42bbb298_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1200a1d7_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@33549501_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5fd0cdef_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@78f78bb1_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1263f869_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@791b7f37_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@890c3e2_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@529ba4ed_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4b86f132_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1172e07d_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2322dd9b_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@587158ca_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@52da5bd4_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4de0ee9a_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@484f899b_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@332eb820_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@6444a399_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1dffa163_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@237feaaa_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@48484b80_ARCHIVE_LOCATION">u:/cpre488/Labs/ip_repo/axi_ppm_1.0</xilinx:tag>
       </xilinx:tags>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2020.1</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="0312d308"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="ed1368d5"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="7bdbe168"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="831e9ec3"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="1e08b2ab"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="a0a6f17f"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="a7028f1f"/>
