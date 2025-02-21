@@ -56,15 +56,3 @@ void ppm_write(uint32_t* nextIndex){
 	ppm_write[5] = nextIndex[5];
 }
 
-uint32_t* ppm_filter(uint32_t* previous, uint32_t* current)
-{
-	for(int i=0; i<6; i++)
-	{
-		if((current[i] + 10000) < previous[i])
-			current[i] = previous[i] - 10000;
-		else if((previous[i] + 10000) < current[i])
-			current[i] = previous[i] + 10000;
-	}
-	return current;
-}
-

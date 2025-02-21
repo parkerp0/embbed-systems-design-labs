@@ -11,8 +11,6 @@ uint32_t ppm_waitForCount();
 void ppm_capture(uint32_t* nextIndex);
 void ppm_write(uint32_t* nextIndex);
 
-uint32_t* ppm_filter(uint32_t* previous, uint32_t* current);
-
 typedef struct
 {
 	uint32_t*	CHptr;
