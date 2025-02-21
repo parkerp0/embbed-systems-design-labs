@@ -43,23 +43,20 @@ architecture rtl of tb_ppm_generate is
 
 -- Device under test
 
-component ppm_generate 
-port
-(
-  clk        : in  std_logic;
-  rst        : in  std_logic;
-  ch1        : in  std_logic_vector(31 downto 0);  --channel one data
-  ch2        : in  std_logic_vector(31 downto 0);  --channel two data
-  ch3        : in  std_logic_vector(31 downto 0);  --channel three data
-  ch4        : in  std_logic_vector(31 downto 0);  --channel four data
-  ch5        : in  std_logic_vector(31 downto 0);  --channel five data
-  ch6        : in  std_logic_vector(31 downto 0);  --channel six data
-  sof        : in  std_logic;                      --start of frameSS
-  valid_data : in  std_logic;                      --channel has data!
-  num_chan   : out std_logic_vector(2 downto 0);   --channel number
-  ppm_out    : out std_logic                       --output pulse
-);
-end component ppm_generate; 
+component ppm_generate is
+  Port (clk        : in  std_logic;                      --clock
+        rst        : in  std_logic;                      --reset
+        idleTime   : in  std_logic_vector(31 downto 0); --software adjustable idle time
+        frameTime  : in  std_logic_vector(31 downto 0); --software adjustable frame time
+        ch1        : in  std_logic_vector(31 downto 0);  --channel one data
+        ch2        : in  std_logic_vector(31 downto 0);  --channel two data
+        ch3        : in  std_logic_vector(31 downto 0);  --channel three data
+        ch4        : in  std_logic_vector(31 downto 0);  --channel four data
+        ch5        : in  std_logic_vector(31 downto 0);  --channel five data
+        ch6        : in  std_logic_vector(31 downto 0);  --channel six data
+        ppm_out    : out std_logic                       --output pulse
+        );
+end component;
 
 ----------------------------------------------
 --          Signal declarations             --
@@ -69,7 +66,9 @@ end component ppm_generate;
 type my_input_states is (S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, 
                          S12, S13, S14, STOP_TEST);
                          
-signal dut1_inputs : std_logic_vector(1 downto 0);  -- inputs to dut 1
+
+signal dut1_frameTime : std_logic_vector(31 downto 0); 
+signal dut1_lowTime :  std_logic_vector(31 downto 0);                     
 signal dut1_ch1 : std_logic_vector(31 downto 0);  -- inputs to ch1
 signal dut1_ch2 : std_logic_vector(31 downto 0);  -- inputs to ch2
 signal dut1_ch3 : std_logic_vector(31 downto 0);  -- inputs to ch3
@@ -78,7 +77,7 @@ signal dut1_ch5 : std_logic_vector(31 downto 0);  -- inputs to ch5
 signal dut1_ch6 : std_logic_vector(31 downto 0);  -- inputs to ch6
 
 
-signal dut1_outputs : std_logic_vector(3 downto 0); -- outputs from dut 1
+signal ppm_out : std_logic; -- outputs from dut 1
 
 signal input_state    : my_input_states;  -- Direct which input vector to use
 
@@ -145,7 +144,6 @@ begin
     -- Initialize the test
     if(rst = '0') then
       input_state    <= S0;
-      dut1_inputs    <= (others => '0');
     else
 
       -- Cycle thought DUT input stimulus patteren
@@ -153,8 +151,8 @@ begin
 
       --before start
       when S0 =>
-
-        dut1_inputs(1 downto 0) <= "00";       --sof, v_d = 00
+        dut1_frameTime <= 0x"001E8480";
+        dut1_lowTime <= 0x"00009c40";
         dut1_ch1(31 downto 0) <= x"00000000";
         dut1_ch2(31 downto 0) <= x"00000000";
         dut1_ch3(31 downto 0) <= x"00000000";
@@ -169,7 +167,6 @@ begin
       --actual start
       when S1 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -185,7 +182,6 @@ begin
       --ch1 high
       when S2 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -199,7 +195,6 @@ begin
       --ch1 low
       when S3 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -213,7 +208,6 @@ begin
       --ch2 high
       when S4 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -227,7 +221,6 @@ begin
       --ch2 low
       when S5 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -241,7 +234,6 @@ begin
       --ch3 high
       when S6 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -255,7 +247,6 @@ begin
       --ch3 low
       when S7 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -269,7 +260,6 @@ begin
       --ch4 high
       when S8 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -283,7 +273,6 @@ begin
       --ch4 low
       when S9 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -297,7 +286,6 @@ begin
       --ch5 high
       when S10 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -311,7 +299,6 @@ begin
       --ch5 low
       when S11 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -325,7 +312,6 @@ begin
       --ch6 high
       when S12 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -339,7 +325,6 @@ begin
       --ch6 low
       when S13 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -353,7 +338,6 @@ begin
       --idle
       when S14 =>
 
-        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"00000000";
         dut1_ch2(31 downto 0) <= x"00000000";
         dut1_ch3(31 downto 0) <= x"00000000";
@@ -366,7 +350,6 @@ begin
         
       when STOP_TEST =>
 
-        dut1_inputs <= (others => '0');
         dut1_ch1    <= (others => '0');
         dut1_ch2    <= (others => '0');
         dut1_ch3    <= (others => '0');
@@ -398,10 +381,9 @@ port map
   ch4        => dut1_ch4,
   ch5        => dut1_ch5,
   ch6        => dut1_ch6,
-  sof        => dut1_inputs(1),
-  valid_data => dut1_inputs(0),
-  num_chan   => dut1_outputs(3 downto 1),
-  ppm_out    => dut1_outputs(0)
+  idleTime   => dut1_lowTime,
+  frameTime  => dut1_frameTime,
+  ppm_out    => ppm_out
 );
   
 

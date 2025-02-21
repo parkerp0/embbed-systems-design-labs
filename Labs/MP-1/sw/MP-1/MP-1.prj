@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
 <sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="MP-1" location="U:/cpre488/Labs/MP-1/sw/MP-1" platform="U:/cpre488/Labs/MP-1/sw/MP1_wrapper/export/MP1_wrapper/MP1_wrapper.xpfm" platformUID="xilinx:zed::0.0(custom)" systemProject="MP-1_system" sysConfig="MP1_wrapper" runtime="cpp" cpu="domain_ps7_cortexa9_0" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="f949af9c2a2a6b13c2e03e789505e784">
-  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.363583176">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.363583176" dirty="true">
     <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
     <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
   </configuration>
