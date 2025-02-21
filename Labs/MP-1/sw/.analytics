@@ -114,3 +114,8 @@ timestamp=[2025-02-20 18:58:32], mode=BUILD, duration=0:00:01.415, duration_ms=1
 timestamp=[2025-02-20 19:03:17], mode=BUILD, duration=0:00:04.617, duration_ms=4617, data={name=MP-1, configuration=Debug, clean_build=false}
 timestamp=[2025-02-20 19:21:39], mode=BUILD, duration=0:00:01.469, duration_ms=1469, data={name=MP-1, configuration=Debug, clean_build=false}
 timestamp=[2025-02-20 19:22:35], mode=BUILD, duration=0:00:03.288, duration_ms=3288, data={name=MP-1, configuration=Debug, clean_build=false}
+timestamp=[2025-02-20 20:45:50], mode=WORKBENCH_START, duration=0:00:08.533, duration_ms=8533, data={}
+timestamp=[2025-02-20 20:45:51], mode=WORKBENCH_UI_INIT, duration=0:00:00.605, duration_ms=605, data={editors_count=8, platform_editors_count=1, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=MP-1,MP-1_system,MP1_wrapper,RemoteSystemsTempFiles}
+timestamp=[2025-02-20 20:45:51], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.065, duration_ms=65, data={}
+timestamp=[2025-02-20 20:58:04], mode=PLATFORM_GENERATION, duration=0:00:08.694, duration_ms=8694, data={name=MP1_wrapper}
+timestamp=[2025-02-20 20:58:12], mode=BUILD, duration=0:00:04.753, duration_ms=4753, data={name=MP-1, configuration=Debug, clean_build=false}

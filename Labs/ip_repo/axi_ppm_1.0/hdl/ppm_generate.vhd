@@ -75,7 +75,7 @@ begin
 UPDATE_state : process(clk)
 begin
     if (rising_edge(clk)) then
-        if (rst = '0' or (ch1 = 0x"00000000")) then
+        if (rst = '0' or (ch1 = x"00000000")) then
             curr_state <= START;
         else 
             curr_state <= next_state;
@@ -97,7 +97,7 @@ begin
     
         --Wait for channel one
         when START =>
-            if(ch1 /= 0x"00000000")then 
+            if(ch1 /= x"00000000")then 
                 next_state <= idle_low;
                 resetFrame <= '1';
                 resetCount <= '1';
@@ -222,7 +222,7 @@ begin
 chCount <= chCount;
 if(rising_edge(clk)) then
     if(rst = '0' or resetCount = '1') then 
-        chCount <= 0x"00000000";
+        chCount <= x"00000000";
     else
         chCount <= chCount + 1;
     end if;
@@ -234,7 +234,7 @@ begin
     frameCount <= frameCount;
     if(rising_edge(clk)) then
         if(rst = '0' or resetFrame = '1') then 
-        frameCount <= 0x"00000000";
+        frameCount <= x"00000000";
     else
         frameCount <= frameCount + 1;
     end if;
