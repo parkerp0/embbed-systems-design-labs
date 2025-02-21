@@ -18,15 +18,16 @@ int main() {
 
 	uint32_t lastSwts = swts;
 
-	ppm_frame storage[1000];
+	ppm_frame storage[10000];
 	int captureIndex = 0;
 	int replayIndex = 0;
 
 	uint32_t firstCount = ppm_getCount();
 	uint32_t currentCount = 0;
 	uint32_t* newCapture;
+	uint32_t* prevCapture = 0x00000000;
 
-	while((btns & 0x00000004) == 0)//do until center button is pressed
+	while((btns & 0x00000001) == 0)//do until center button is pressed
 	{
 		if(lastSwts != swts)//if a control mode is changed update the state
 		{
@@ -46,44 +47,40 @@ int main() {
 		if(relayMode || debugMode || recordMode || filterMode)
 		{
 			ppm_capture(newCapture);
-
 		}
 		if(recordMode)
 		{
-			if(btns & 0x00000020)//btnD
+			if(lastSwts & 0x00000080)//btnD
 			{
-
-				storage[captureIndex] = (ppm_frame){newCapture,currentCount,(currentCount - firstCount)};
-				captureIndex ++;
-			}else if(btns & 0x00000001)
+				if(captureIndex < 10000){
+					storage[captureIndex] = (ppm_frame){ppm_copy(newCapture),currentCount,(currentCount - firstCount)};
+					captureIndex ++;
+				}
+			}else if(btns & 0x00000010)
 			{
-				while(btns & 0x00000001)
+				while(btns & 0x00000010)
 				{
-					captureIndex --;
-					usleep(1);
+					captureIndex = 0;
 				}
 			}
 		}
 		if(replayMode)
 		{
-			if(btns & 0x00000008)//btnL
+			if(lastSwts & 0x00000040)//btnL
 				{
 					free(newCapture);//free the current capture before loading from index to prevent leaks
 					newCapture = storage[replayIndex].CHptr;
-					replayIndex ++;
-				}else if(btns & 0x00000002)
+					currentCount = replayIndex;
+					if(replayIndex < captureIndex -1)
+						replayIndex ++;
+				}else if(btns & 0x00000008)
 				{
-					while(btns & 0x00000002)
-					{//while btn held down continue decreasing
-						replayIndex --;
-						usleep(1);
-					}
+					replayIndex = 0;
 				}
 		}
 		if(filterMode)
 		{
-			//idk what to do about this exactly
-			//change the current capture before the write back hits
+			ppm_filter(prevCapture, newCapture);
 		}
 		if(debugMode)//debug mode happens after processing to allow post process viewing
 		{
@@ -95,9 +92,10 @@ int main() {
 		{//when replay is on it will passthrough until replay btns turn on
 			ppm_write(newCapture);
 		}
-		free(newCapture);
+		if(prevCapture || !replayMode)free(prevCapture);
+		prevCapture = newCapture;
 	}
-
+	free(prevCapture);
 	cleanup_platform();
 
 	for(int i =0; i<1000; i++)free(storage[i].CHptr);//free everything

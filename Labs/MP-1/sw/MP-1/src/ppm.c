@@ -10,7 +10,7 @@
 #define ppm_lowTime (*(volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x00000004C))
 #define ppm_frameTime (*(volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x000000048))
 
-
+#define filterCutoff 3000
 
 
 void ppm_init(){
@@ -61,5 +61,22 @@ void ppm_write(uint32_t* nextIndex){
 	ppm_write[3] = nextIndex[3];
 	ppm_write[4] = nextIndex[4];
 	ppm_write[5] = nextIndex[5];
+}
+
+void ppm_filter(uint32_t* previous, uint32_t* current){
+	for(int i=0; i < 6; i++){
+		if(previous[i] - filterCutoff > current[i])
+			current[i] = previous[i] - filterCutoff;
+		else if(previous[i] + filterCutoff < current[i])
+			current[i] = previous[i] + filterCutoff;
+	}
+}
+
+uint32_t* ppm_copy(uint32_t* current){
+	uint32_t* final = malloc(sizeof(uint32_t) * 6);
+	for(int i = 0; i < 6; i ++){
+		final[i] = current[i];
+	}
+	return final;
 }
 
