@@ -25,6 +25,8 @@ int main() {
 	uint32_t firstCount = ppm_getCount();
 	uint32_t currentCount = 0;
 	uint32_t* newCapture;
+	uint32_t* debugCapture;
+	uint32_t* prevCapture = 0x00000000;
 
 	while((btns & 0x00000004) == 0)//do until center button is pressed
 	{
@@ -82,22 +84,24 @@ int main() {
 		}
 		if(filterMode)
 		{
-			//idk what to do about this exactly
-			//change the current capture before the write back hits
+			debugCapture = ppm_filter(prevCapture,newCapture);
 		}
 		if(debugMode)//debug mode happens after processing to allow post process viewing
 		{
 			xil_printf("Count:%lu,\t CH1:%lu,\t CH2:%lu,\t CH3:%lu,\t CH4:%lu,\t CH5:%lu,\t CH6:%lu\n\r",
 					currentCount,newCapture[0],newCapture[1],newCapture[2],newCapture[3],newCapture[4],newCapture[5]);
+			xil_printf("Count:%lu,\t CH1:%lu,\t CH2:%lu,\t CH3:%lu,\t CH4:%lu,\t CH5:%lu,\t CH6:%lu\n\r",
+								currentCount,debugCapture[0],debugCapture[1],debugCapture[2],debugCapture[3],debugCapture[4],debugCapture[5]);
 
 		}
 		if(relayMode || replayMode || filterMode)
 		{//when replay is on it will passthrough until replay btns turn on
 			ppm_write(newCapture);
 		}
-		free(newCapture);
+		if(prevCapture)free(prevCapture);
+		prevCapture = newCapture;
 	}
-
+	free(prevCapture);
 	cleanup_platform();
 
 	for(int i =0; i<1000; i++)free(storage[i].CHptr);//free everything
