@@ -6,6 +6,9 @@
 #define ppm_count (*(volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x00000004))
 	//index the channel register like an array
 #define ppm_read ((volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x000000028))
+
+#define ppm_lowTime (*(volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x00000004C))
+#define ppm_frameTime (*(volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x000000048))
 //#define ppm_write ((volatile uint32_t*)(XPAR_AXI_PPM_0_S00_AXI_BASEADDR + 0x000000050))
 
 
@@ -13,6 +16,10 @@
 void ppm_init(){
 	ppm_cr = 0x00000000;
 	ppm_match = 300000;
+
+	//generation side initiation
+	ppm_lowTime = 0x00009c40;
+	ppm_frameTime = 0x001E9280;
 }
 
 void ppm_setMode(uint32_t mode){

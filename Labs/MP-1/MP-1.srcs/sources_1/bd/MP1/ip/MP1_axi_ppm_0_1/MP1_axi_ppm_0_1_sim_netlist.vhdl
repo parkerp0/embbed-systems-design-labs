@@ -1,8 +1,8 @@
 -- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
--- Date        : Tue Feb 18 17:59:00 2025
--- Host        : CO2041-13 running 64-bit major release  (build 9200)
+-- Date        : Thu Feb 20 20:03:07 2025
+-- Host        : CO2041-05 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               u:/cpre488/Labs/MP-1/MP-1.srcs/sources_1/bd/MP1/ip/MP1_axi_ppm_0_1/MP1_axi_ppm_0_1_sim_netlist.vhdl
 -- Design      : MP1_axi_ppm_0_1
@@ -16,6 +16,7 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity MP1_axi_ppm_0_1_ppm_capture is
   port (
+    clear : out STD_LOGIC;
     CH1 : out STD_LOGIC_VECTOR ( 31 downto 0 );
     CH2 : out STD_LOGIC_VECTOR ( 31 downto 0 );
     CH3 : out STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -23,9 +24,8 @@ entity MP1_axi_ppm_0_1_ppm_capture is
     CH5 : out STD_LOGIC_VECTOR ( 31 downto 0 );
     CH6 : out STD_LOGIC_VECTOR ( 31 downto 0 );
     cap_done : out STD_LOGIC;
-    clear : in STD_LOGIC;
-    ppm_input : in STD_LOGIC;
     s00_axi_aclk : in STD_LOGIC;
+    ppm_input : in STD_LOGIC;
     s00_axi_aresetn : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
@@ -430,6 +430,7 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_ppm_capture is
   signal \CH6_latch_reg[8]_i_1_n_5\ : STD_LOGIC;
   signal \CH6_latch_reg[8]_i_1_n_6\ : STD_LOGIC;
   signal \CH6_latch_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal \^clear\ : STD_LOGIC;
   signal curr_state : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal eqOp : STD_LOGIC;
   signal filter : STD_LOGIC;
@@ -610,6 +611,7 @@ begin
   CH4(31 downto 0) <= \^ch4\(31 downto 0);
   CH5(31 downto 0) <= \^ch5\(31 downto 0);
   CH6(31 downto 0) <= \^ch6\(31 downto 0);
+  clear <= \^clear\;
 \CH1_latch[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"00000048"
@@ -3047,7 +3049,7 @@ begin
       CE => '1',
       D => \nxt_state__0\(0),
       Q => curr_state(0),
-      R => clear
+      R => \^clear\
     );
 \FSM_sequential_curr_state_reg[1]\: unisim.vcomponents.FDRE
      port map (
@@ -3055,7 +3057,7 @@ begin
       CE => '1',
       D => \nxt_state__0\(1),
       Q => curr_state(1),
-      R => clear
+      R => \^clear\
     );
 \FSM_sequential_curr_state_reg[2]\: unisim.vcomponents.FDRE
      port map (
@@ -3063,7 +3065,7 @@ begin
       CE => '1',
       D => \nxt_state__0\(2),
       Q => curr_state(2),
-      R => clear
+      R => \^clear\
     );
 \FSM_sequential_curr_state_reg[3]\: unisim.vcomponents.FDRE
      port map (
@@ -3071,7 +3073,15 @@ begin
       CE => '1',
       D => \nxt_state__0\(3),
       Q => curr_state(3),
-      R => clear
+      R => \^clear\
+    );
+axi_awready_i_1: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => s00_axi_aresetn,
+      O => \^clear\
     );
 filter_reg: unisim.vcomponents.FDRE
      port map (
@@ -3079,7 +3089,7 @@ filter_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => ppm_input,
       Q => filter,
-      R => clear
+      R => \^clear\
     );
 ppm_filtered_reg: unisim.vcomponents.FDRE
      port map (
@@ -3087,7 +3097,7 @@ ppm_filtered_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => filter,
       Q => ppm_filtered,
-      R => clear
+      R => \^clear\
     );
 \slv_reg10[31]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -3722,9435 +3732,3208 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity MP1_axi_ppm_0_1_ppm_generate is
   port (
-    \channel_number_reg[0]_0\ : out STD_LOGIC;
-    clear : out STD_LOGIC;
     ppm_output : out STD_LOGIC;
-    \validated_data__0\ : out STD_LOGIC;
-    \slv_reg25_reg[16]\ : out STD_LOGIC;
-    \channel_number_reg[2]_0\ : out STD_LOGIC;
     s00_axi_aresetn : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 0 to 0 );
     ppm_input : in STD_LOGIC;
-    validated_data_reg : in STD_LOGIC;
-    \chan6_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    validated_data_reg_i_3_0 : in STD_LOGIC;
-    validated_data_reg_i_9_0 : in STD_LOGIC;
-    validated_data_reg_i_1_0 : in STD_LOGIC;
-    validated_data_reg_i_1_1 : in STD_LOGIC;
-    validated_data_reg_i_1_2 : in STD_LOGIC;
-    validated_data_reg_i_1_3 : in STD_LOGIC;
-    validated_data_reg_i_1_4 : in STD_LOGIC;
-    validated_data_reg_i_1_5 : in STD_LOGIC;
-    validated_data_reg_i_1_6 : in STD_LOGIC;
-    validated_data_reg_i_1_7 : in STD_LOGIC;
-    \chan5_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    validated_data_reg_i_7_0 : in STD_LOGIC;
-    validated_data_reg_i_1_8 : in STD_LOGIC;
-    \chan4_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    validated_data_reg_i_1_9 : in STD_LOGIC;
-    validated_data_reg_i_1_10 : in STD_LOGIC;
     s00_axi_aclk : in STD_LOGIC;
-    start_of_frame : in STD_LOGIC;
-    validated_data : in STD_LOGIC;
-    \chan1_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    \chan2_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    \chan3_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 )
+    \FSM_onehot_curr_state_reg[14]_i_22_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \frameCount_reg[0]_i_5_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_21_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_17_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_18_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_23_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_24_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    \FSM_onehot_curr_state_reg[14]_i_19_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of MP1_axi_ppm_0_1_ppm_generate : entity is "ppm_generate";
 end MP1_axi_ppm_0_1_ppm_generate;
 
 architecture STRUCTURE of MP1_axi_ppm_0_1_ppm_generate is
-  signal \FSM_sequential_curr_state[3]_i_10_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_11_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_1__0_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_3_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_4_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_5_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_6_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_7_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_8_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state[3]_i_9_n_0\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state_reg_n_0_[1]\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state_reg_n_0_[2]\ : STD_LOGIC;
-  signal \FSM_sequential_curr_state_reg_n_0_[3]\ : STD_LOGIC;
-  signal \active_time[0]_i_10_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_1_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_5_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_6_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_7_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_8_n_0\ : STD_LOGIC;
-  signal \active_time[0]_i_9_n_0\ : STD_LOGIC;
-  signal \active_time[12]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[12]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time[12]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[12]_i_5_n_0\ : STD_LOGIC;
-  signal \active_time[16]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[16]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time[16]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[16]_i_5_n_0\ : STD_LOGIC;
-  signal \active_time[20]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[20]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time[20]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[20]_i_5_n_0\ : STD_LOGIC;
-  signal \active_time[4]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[4]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time[4]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[4]_i_5_n_0\ : STD_LOGIC;
-  signal \active_time[8]_i_2_n_0\ : STD_LOGIC;
-  signal \active_time[8]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time[8]_i_4_n_0\ : STD_LOGIC;
-  signal \active_time[8]_i_5_n_0\ : STD_LOGIC;
-  signal active_time_reg : STD_LOGIC_VECTOR ( 23 downto 0 );
-  signal \active_time_reg[0]_i_11_n_0\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_11_n_1\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_11_n_2\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_11_n_3\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_0\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_1\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_2\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_3\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_4\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_5\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_6\ : STD_LOGIC;
-  signal \active_time_reg[0]_i_3_n_7\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_6_n_0\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_6_n_1\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_6_n_2\ : STD_LOGIC;
-  signal \active_time_reg[12]_i_6_n_3\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_6_n_0\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_6_n_1\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_6_n_2\ : STD_LOGIC;
-  signal \active_time_reg[16]_i_6_n_3\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_6_n_2\ : STD_LOGIC;
-  signal \active_time_reg[20]_i_6_n_3\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_6_n_0\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_6_n_1\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_6_n_2\ : STD_LOGIC;
-  signal \active_time_reg[4]_i_6_n_3\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_6_n_0\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_6_n_1\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_6_n_2\ : STD_LOGIC;
-  signal \active_time_reg[8]_i_6_n_3\ : STD_LOGIC;
-  signal \chan1[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_16_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_17_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan1[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan1[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan1[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan1[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan1[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan1_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan1_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan1_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan1_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan2[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan2[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan2[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan2[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan2[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan2_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan2_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan2_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan2_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_16_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan3[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan3[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan3[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan3[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan3[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan3_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan3_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan3_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan3_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan4[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan4[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan4[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan4[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan4[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan4_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan4_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan4_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan4_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_16_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan5[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan5[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan5[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan5[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan5[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan5_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan5_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan5_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan5_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6[0]_i_10_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_11_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_12_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_13_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_14_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_15_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_6_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_7_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_8_n_0\ : STD_LOGIC;
-  signal \chan6[0]_i_9_n_0\ : STD_LOGIC;
-  signal \chan6[12]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[12]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[12]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[12]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[16]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[16]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[16]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[16]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[20]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[20]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[20]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[20]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[24]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[24]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[24]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[24]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[28]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[28]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[28]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[28]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[4]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[4]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[4]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[4]_i_5_n_0\ : STD_LOGIC;
-  signal \chan6[8]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6[8]_i_3_n_0\ : STD_LOGIC;
-  signal \chan6[8]_i_4_n_0\ : STD_LOGIC;
-  signal \chan6[8]_i_5_n_0\ : STD_LOGIC;
-  signal chan6_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal \chan6_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \chan6_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[20]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[24]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[28]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \chan6_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal channel_number : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal \channel_number[0]_i_1_n_0\ : STD_LOGIC;
-  signal \channel_number[0]_i_2_n_0\ : STD_LOGIC;
-  signal \channel_number[1]_i_1_n_0\ : STD_LOGIC;
-  signal \channel_number[1]_i_2_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_1_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_2_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_3_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_4_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_5_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_6_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_7_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_8_n_0\ : STD_LOGIC;
-  signal \channel_number[2]_i_9_n_0\ : STD_LOGIC;
-  signal \^clear\ : STD_LOGIC;
-  signal curr_state : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal dec_low_i_1_n_0 : STD_LOGIC;
-  signal dec_low_i_2_n_0 : STD_LOGIC;
-  signal dec_low_i_3_n_0 : STD_LOGIC;
-  signal dec_low_i_4_n_0 : STD_LOGIC;
-  signal dec_low_i_5_n_0 : STD_LOGIC;
-  signal dec_low_i_6_n_0 : STD_LOGIC;
-  signal dec_low_reg_n_0 : STD_LOGIC;
-  signal dec_reg_i_1_n_0 : STD_LOGIC;
-  signal dec_reg_i_2_n_0 : STD_LOGIC;
-  signal dec_reg_i_3_n_0 : STD_LOGIC;
-  signal dec_reg_i_4_n_0 : STD_LOGIC;
-  signal dec_reg_i_5_n_0 : STD_LOGIC;
-  signal dec_reg_i_6_n_0 : STD_LOGIC;
-  signal dec_reg_reg_n_0 : STD_LOGIC;
-  signal \dec_reg_reg_rep__0_n_0\ : STD_LOGIC;
-  signal \dec_reg_reg_rep__1_n_0\ : STD_LOGIC;
-  signal \dec_reg_reg_rep__2_n_0\ : STD_LOGIC;
-  signal \dec_reg_reg_rep__3_n_0\ : STD_LOGIC;
-  signal dec_reg_reg_rep_n_0 : STD_LOGIC;
-  signal \dec_reg_rep_i_1__0_n_0\ : STD_LOGIC;
-  signal \dec_reg_rep_i_1__1_n_0\ : STD_LOGIC;
-  signal \dec_reg_rep_i_1__2_n_0\ : STD_LOGIC;
-  signal \dec_reg_rep_i_1__3_n_0\ : STD_LOGIC;
-  signal dec_reg_rep_i_1_n_0 : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_100_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_101_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_102_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_103_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_104_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_105_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_106_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_107_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_108_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_109_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_10_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_110_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_111_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_112_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_113_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_114_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_115_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_11_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_12_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_13_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_14_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_15_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_16_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_1_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_20_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_26_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_27_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_28_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_2_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_30_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_31_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_32_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_34_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_35_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_36_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_38_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_39_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_3_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_40_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_42_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_43_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_44_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_46_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_47_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_48_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_4_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_50_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_51_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_52_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_54_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_55_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_56_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_57_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_59_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_5_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_60_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_61_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_62_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_64_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_65_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_66_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_67_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_69_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_6_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_70_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_71_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_72_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_74_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_75_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_76_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_77_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_79_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_7_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_80_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_81_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_82_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_84_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_85_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_86_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_87_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_88_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_89_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_8_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_90_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_91_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_92_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_93_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_94_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_95_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_96_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_97_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_98_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_99_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[14]_i_9_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state[1]_i_1_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_17_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_17_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_18_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_18_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_19_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_19_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_21_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_21_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_22_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_22_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_23_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_23_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_24_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_24_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_25_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_25_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_25_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_25_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_29_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_29_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_29_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_29_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_33_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_33_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_33_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_33_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_37_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_37_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_37_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_37_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_41_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_41_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_41_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_41_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_45_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_45_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_45_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_45_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_49_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_49_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_49_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_49_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_53_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_53_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_53_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_53_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_58_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_58_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_58_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_58_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_63_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_63_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_63_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_63_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_68_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_68_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_68_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_68_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_73_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_73_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_73_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_73_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_78_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_78_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_78_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_78_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_83_n_0\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_83_n_1\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_83_n_2\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg[14]_i_83_n_3\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[0]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[10]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[11]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[12]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[13]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[14]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[1]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[2]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[3]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[4]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[5]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[6]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[7]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[8]\ : STD_LOGIC;
+  signal \FSM_onehot_curr_state_reg_n_0_[9]\ : STD_LOGIC;
+  signal chCount0 : STD_LOGIC;
+  signal \chCount[0]_i_3_n_0\ : STD_LOGIC;
+  signal chCount_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \chCount_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \chCount_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \chCount_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal data0 : STD_LOGIC;
+  signal data1 : STD_LOGIC;
+  signal data2 : STD_LOGIC;
+  signal data3 : STD_LOGIC;
+  signal data4 : STD_LOGIC;
+  signal data5 : STD_LOGIC;
+  signal data6 : STD_LOGIC;
   signal eqOp : STD_LOGIC;
-  signal \idle_time[11]_i_2_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[11]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_2_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[15]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_2_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[19]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_10_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_11_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_12_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_13_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_14_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_15_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_16_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_17_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_18_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[23]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_2_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[3]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_2_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_3_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_4_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_5_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_6_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_7_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_8_n_0\ : STD_LOGIC;
-  signal \idle_time[7]_i_9_n_0\ : STD_LOGIC;
-  signal \idle_time__0\ : STD_LOGIC_VECTOR ( 23 downto 0 );
-  signal \idle_time_reg[11]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time_reg[11]_i_1_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[11]_i_1_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[11]_i_1_n_3\ : STD_LOGIC;
-  signal \idle_time_reg[15]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time_reg[15]_i_1_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[15]_i_1_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[15]_i_1_n_3\ : STD_LOGIC;
-  signal \idle_time_reg[19]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time_reg[19]_i_1_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[19]_i_1_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[19]_i_1_n_3\ : STD_LOGIC;
-  signal \idle_time_reg[23]_i_2_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[23]_i_2_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[23]_i_2_n_3\ : STD_LOGIC;
-  signal \idle_time_reg[3]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time_reg[3]_i_1_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[3]_i_1_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[3]_i_1_n_3\ : STD_LOGIC;
-  signal \idle_time_reg[7]_i_1_n_0\ : STD_LOGIC;
-  signal \idle_time_reg[7]_i_1_n_1\ : STD_LOGIC;
-  signal \idle_time_reg[7]_i_1_n_2\ : STD_LOGIC;
-  signal \idle_time_reg[7]_i_1_n_3\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[0]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[10]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[11]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[12]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[13]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[14]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[15]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[16]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[17]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[18]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[19]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[1]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[20]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[21]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[22]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[23]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[2]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[3]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[4]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[5]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[6]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[7]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[8]\ : STD_LOGIC;
-  signal \idle_time_reg_n_0_[9]\ : STD_LOGIC;
-  signal \low_time[0]_i_10_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_11_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_12_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_13_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_14_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_15_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_16_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_17_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_18_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_1_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_3_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_4_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_5_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_6_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_7_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_8_n_0\ : STD_LOGIC;
-  signal \low_time[0]_i_9_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_2_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_3_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_4_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_5_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_6_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_7_n_0\ : STD_LOGIC;
-  signal \low_time[12]_i_8_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_2_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_3_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_4_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_5_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_6_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_7_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_8_n_0\ : STD_LOGIC;
-  signal \low_time[4]_i_9_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_2_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_3_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_4_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_5_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_6_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_7_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_8_n_0\ : STD_LOGIC;
-  signal \low_time[8]_i_9_n_0\ : STD_LOGIC;
-  signal low_time_reg : STD_LOGIC_VECTOR ( 15 downto 0 );
-  signal \low_time_reg[0]_i_2_n_0\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_1\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_2\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_3\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_4\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_5\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_6\ : STD_LOGIC;
-  signal \low_time_reg[0]_i_2_n_7\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_1\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_2\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_3\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_4\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_5\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_6\ : STD_LOGIC;
-  signal \low_time_reg[12]_i_1_n_7\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_1\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_2\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_3\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_4\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_5\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_6\ : STD_LOGIC;
-  signal \low_time_reg[4]_i_1_n_7\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \low_time_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal next_state : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal plusOp : STD_LOGIC_VECTOR ( 23 downto 1 );
-  signal ppm_i_1_n_0 : STD_LOGIC;
-  signal sw_PPM_Output : STD_LOGIC;
-  signal validated_data_reg_i_10_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_20_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_25_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_26_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_38_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_4_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_5_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_6_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_7_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_9_n_0 : STD_LOGIC;
-  signal \NLW_active_time_reg[20]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_active_time_reg[20]_i_6_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 2 );
-  signal \NLW_active_time_reg[20]_i_6_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan1_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan2_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan3_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan4_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan5_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_chan6_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_idle_time_reg[23]_i_2_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
-  signal \NLW_low_time_reg[12]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \frameCount[0]_i_10_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_12_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_13_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_14_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_16_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_17_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_18_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_19_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_20_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_21_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_22_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_23_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_3_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_4_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_6_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_7_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_8_n_0\ : STD_LOGIC;
+  signal \frameCount[0]_i_9_n_0\ : STD_LOGIC;
+  signal frameCount_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \frameCount_reg[0]_i_11_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_11_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_11_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_11_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_15_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_15_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_15_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_15_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_2_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_5_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[0]_i_5_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[12]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[16]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[20]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[24]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[28]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[4]_i_1_n_7\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_0\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_1\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_2\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_3\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_4\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_5\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_6\ : STD_LOGIC;
+  signal \frameCount_reg[8]_i_1_n_7\ : STD_LOGIC;
+  signal ppm_output_INST_0_i_1_n_0 : STD_LOGIC;
+  signal ppm_output_INST_0_i_2_n_0 : STD_LOGIC;
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_17_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_17_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_18_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_18_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_19_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_19_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_21_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_21_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_22_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_22_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_23_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_23_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_24_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_24_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_25_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_29_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_33_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_37_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_41_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_45_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_49_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_53_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_58_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_63_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_68_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_73_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_78_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_FSM_onehot_curr_state_reg[14]_i_83_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_chCount_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_frameCount_reg[0]_i_11_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_frameCount_reg[0]_i_15_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_frameCount_reg[0]_i_5_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
+  signal \NLW_frameCount_reg[0]_i_5_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_frameCount_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[0]_i_1__0\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[1]_i_1__0\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[2]_i_1__0\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[3]_i_10\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[3]_i_2\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[3]_i_6\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \FSM_sequential_curr_state[3]_i_8\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_10\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_20\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_3\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_4\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_5\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \FSM_onehot_curr_state[14]_i_6\ : label is "soft_lutpair3";
   attribute FSM_ENCODED_STATES : string;
-  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[0]\ : label is "ch2_low:0100,ch2_high:0011,ch1_low:0010,idle:1101,ch6_high:1011,ch6_low:1100,ch5_low:1010,ch1_high:0001,start:0000,ch4_high:0111,ch5_high:1001,ch4_low:1000,ch3_low:0110,ch3_high:0101";
-  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[1]\ : label is "ch2_low:0100,ch2_high:0011,ch1_low:0010,idle:1101,ch6_high:1011,ch6_low:1100,ch5_low:1010,ch1_high:0001,start:0000,ch4_high:0111,ch5_high:1001,ch4_low:1000,ch3_low:0110,ch3_high:0101";
-  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[2]\ : label is "ch2_low:0100,ch2_high:0011,ch1_low:0010,idle:1101,ch6_high:1011,ch6_low:1100,ch5_low:1010,ch1_high:0001,start:0000,ch4_high:0111,ch5_high:1001,ch4_low:1000,ch3_low:0110,ch3_high:0101";
-  attribute FSM_ENCODED_STATES of \FSM_sequential_curr_state_reg[3]\ : label is "ch2_low:0100,ch2_high:0011,ch1_low:0010,idle:1101,ch6_high:1011,ch6_low:1100,ch5_low:1010,ch1_high:0001,start:0000,ch4_high:0111,ch5_high:1001,ch4_low:1000,ch3_low:0110,ch3_high:0101";
-  attribute SOFT_HLUTNM of \active_time[0]_i_4\ : label is "soft_lutpair9";
-  attribute SOFT_HLUTNM of \active_time[0]_i_5\ : label is "soft_lutpair3";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[0]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[10]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[11]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[12]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[13]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[14]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[1]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[2]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[3]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[4]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[5]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[6]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[7]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[8]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
+  attribute FSM_ENCODED_STATES of \FSM_onehot_curr_state_reg[9]\ : label is "ch2_low:000000000100000,ch2_high:000000000010000,idle:100000000000000,ch1_low:000000000001000,ch6_high:001000000000000,ch6_low:010000000000000,ch5_low:000100000000000,ch1_high:000000000000100,start:000000000000001,ch4_high:000000100000000,ch5_high:000010000000000,ch4_low:000001000000000,ch3_low:000000010000000,idle_low:000000000000010,ch3_high:000000001000000";
   attribute ADDER_THRESHOLD : integer;
-  attribute ADDER_THRESHOLD of \active_time_reg[0]_i_11\ : label is 35;
-  attribute ADDER_THRESHOLD of \active_time_reg[0]_i_3\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[12]_i_6\ : label is 35;
-  attribute ADDER_THRESHOLD of \active_time_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[16]_i_6\ : label is 35;
-  attribute ADDER_THRESHOLD of \active_time_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[20]_i_6\ : label is 35;
-  attribute ADDER_THRESHOLD of \active_time_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[4]_i_6\ : label is 35;
-  attribute ADDER_THRESHOLD of \active_time_reg[8]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \active_time_reg[8]_i_6\ : label is 35;
-  attribute SOFT_HLUTNM of \chan1[0]_i_4\ : label is "soft_lutpair11";
-  attribute ADDER_THRESHOLD of \chan1_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan1_reg[8]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan2_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of \chan3[0]_i_4\ : label is "soft_lutpair16";
-  attribute ADDER_THRESHOLD of \chan3_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan3_reg[8]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan4_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of \chan5[0]_i_4\ : label is "soft_lutpair16";
-  attribute ADDER_THRESHOLD of \chan5_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan5_reg[8]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[16]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[20]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[24]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[28]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \chan6_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of \channel_number[1]_i_2\ : label is "soft_lutpair12";
-  attribute SOFT_HLUTNM of \channel_number[2]_i_3\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \channel_number[2]_i_5\ : label is "soft_lutpair12";
-  attribute SOFT_HLUTNM of \channel_number[2]_i_9\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of dec_low_i_3 : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of dec_low_i_6 : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of dec_reg_i_2 : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of dec_reg_i_4 : label is "soft_lutpair9";
-  attribute ORIG_CELL_NAME : string;
-  attribute ORIG_CELL_NAME of dec_reg_reg : label is "dec_reg_reg";
-  attribute ORIG_CELL_NAME of dec_reg_reg_rep : label is "dec_reg_reg";
-  attribute ORIG_CELL_NAME of \dec_reg_reg_rep__0\ : label is "dec_reg_reg";
-  attribute ORIG_CELL_NAME of \dec_reg_reg_rep__1\ : label is "dec_reg_reg";
-  attribute ORIG_CELL_NAME of \dec_reg_reg_rep__2\ : label is "dec_reg_reg";
-  attribute ORIG_CELL_NAME of \dec_reg_reg_rep__3\ : label is "dec_reg_reg";
-  attribute SOFT_HLUTNM of \idle_time[23]_i_5\ : label is "soft_lutpair14";
-  attribute ADDER_THRESHOLD of \idle_time_reg[11]_i_1\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS : string;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[11]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute ADDER_THRESHOLD of \idle_time_reg[15]_i_1\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[15]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute ADDER_THRESHOLD of \idle_time_reg[19]_i_1\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[19]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute ADDER_THRESHOLD of \idle_time_reg[23]_i_2\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[23]_i_2\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute ADDER_THRESHOLD of \idle_time_reg[3]_i_1\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[3]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute ADDER_THRESHOLD of \idle_time_reg[7]_i_1\ : label is 35;
-  attribute METHODOLOGY_DRC_VIOS of \idle_time_reg[7]_i_1\ : label is "{SYNTH-8 {cell *THIS*}}";
-  attribute SOFT_HLUTNM of \low_time[0]_i_16\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \low_time[0]_i_17\ : label is "soft_lutpair7";
-  attribute SOFT_HLUTNM of \low_time[0]_i_18\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \low_time[0]_i_4\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \low_time[0]_i_5\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \low_time[0]_i_6\ : label is "soft_lutpair11";
-  attribute SOFT_HLUTNM of \low_time[0]_i_7\ : label is "soft_lutpair15";
-  attribute ADDER_THRESHOLD of \low_time_reg[0]_i_2\ : label is 11;
-  attribute ADDER_THRESHOLD of \low_time_reg[12]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \low_time_reg[4]_i_1\ : label is 11;
-  attribute ADDER_THRESHOLD of \low_time_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of start_of_frame_reg_i_2 : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of validated_data_reg_i_2 : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of validated_data_reg_i_26 : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of validated_data_reg_i_4 : label is "soft_lutpair2";
+  attribute ADDER_THRESHOLD of \chCount_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \chCount_reg[8]_i_1\ : label is 11;
+  attribute SOFT_HLUTNM of \frameCount[0]_i_10\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \frameCount[0]_i_7\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \frameCount[0]_i_8\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \frameCount[0]_i_9\ : label is "soft_lutpair5";
+  attribute ADDER_THRESHOLD of \frameCount_reg[0]_i_2\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[12]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[16]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[20]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[24]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[28]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[4]_i_1\ : label is 11;
+  attribute ADDER_THRESHOLD of \frameCount_reg[8]_i_1\ : label is 11;
+  attribute SOFT_HLUTNM of ppm_output_INST_0_i_1 : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of ppm_output_INST_0_i_2 : label is "soft_lutpair6";
 begin
-  clear <= \^clear\;
-\FSM_sequential_curr_state[0]_i_1__0\: unisim.vcomponents.LUT5
+\FSM_onehot_curr_state[14]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000CCCD"
+      INIT => X"0004FFFF"
     )
         port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => validated_data,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I4 => curr_state(0),
-      O => next_state(0)
-    );
-\FSM_sequential_curr_state[1]_i_1__0\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"07700070"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => curr_state(0),
-      I3 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I4 => validated_data,
-      O => next_state(1)
-    );
-\FSM_sequential_curr_state[2]_i_1__0\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2626CC00"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I3 => validated_data,
-      I4 => curr_state(0),
-      O => next_state(2)
-    );
-\FSM_sequential_curr_state[3]_i_10\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => low_time_reg(1),
-      I1 => low_time_reg(0),
-      I2 => low_time_reg(3),
-      I3 => low_time_reg(2),
-      O => \FSM_sequential_curr_state[3]_i_10_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_11\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => low_time_reg(7),
-      I1 => low_time_reg(6),
-      I2 => low_time_reg(5),
-      I3 => low_time_reg(4),
-      O => \FSM_sequential_curr_state[3]_i_11_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_1__0\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFE4FFE4FFE400E4"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state[3]_i_3_n_0\,
-      I2 => \FSM_sequential_curr_state[3]_i_4_n_0\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I4 => \FSM_sequential_curr_state[3]_i_5_n_0\,
-      I5 => \FSM_sequential_curr_state[3]_i_6_n_0\,
-      O => \FSM_sequential_curr_state[3]_i_1__0_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"22EEC000"
-    )
-        port map (
-      I0 => validated_data,
-      I1 => curr_state(0),
-      I2 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I4 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => next_state(3)
-    );
-\FSM_sequential_curr_state[3]_i_3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFAFA0C0C0AFA0"
-    )
-        port map (
-      I0 => eqOp,
-      I1 => \chan2[0]_i_3_n_0\,
-      I2 => curr_state(0),
-      I3 => start_of_frame,
-      I4 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I5 => \FSM_sequential_curr_state[3]_i_7_n_0\,
-      O => \FSM_sequential_curr_state[3]_i_3_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FAAAEEAA"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state[3]_i_7_n_0\,
-      I1 => \chan3[0]_i_3_n_0\,
-      I2 => \chan4[0]_i_3_n_0\,
-      I3 => curr_state(0),
-      I4 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \FSM_sequential_curr_state[3]_i_4_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_5\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"DDCCCCCCDCDCCCCC"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state[3]_i_7_n_0\,
-      I2 => \chan5[0]_i_3_n_0\,
-      I3 => \chan6[0]_i_3_n_0\,
-      I4 => curr_state(0),
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \FSM_sequential_curr_state[3]_i_5_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"80"
-    )
-        port map (
-      I0 => curr_state(0),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \idle_time[23]_i_3_n_0\,
-      O => \FSM_sequential_curr_state[3]_i_6_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00008000"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state[3]_i_8_n_0\,
-      I1 => \FSM_sequential_curr_state[3]_i_9_n_0\,
-      I2 => \FSM_sequential_curr_state[3]_i_10_n_0\,
-      I3 => \FSM_sequential_curr_state[3]_i_11_n_0\,
-      I4 => curr_state(0),
-      O => \FSM_sequential_curr_state[3]_i_7_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_8\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => low_time_reg(15),
-      I1 => low_time_reg(14),
-      I2 => low_time_reg(13),
-      I3 => low_time_reg(12),
-      O => \FSM_sequential_curr_state[3]_i_8_n_0\
-    );
-\FSM_sequential_curr_state[3]_i_9\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => low_time_reg(11),
-      I1 => low_time_reg(10),
-      I2 => low_time_reg(9),
-      I3 => low_time_reg(8),
-      O => \FSM_sequential_curr_state[3]_i_9_n_0\
-    );
-\FSM_sequential_curr_state_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \FSM_sequential_curr_state[3]_i_1__0_n_0\,
-      D => next_state(0),
-      Q => curr_state(0),
-      R => \^clear\
-    );
-\FSM_sequential_curr_state_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \FSM_sequential_curr_state[3]_i_1__0_n_0\,
-      D => next_state(1),
-      Q => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      R => \^clear\
-    );
-\FSM_sequential_curr_state_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \FSM_sequential_curr_state[3]_i_1__0_n_0\,
-      D => next_state(2),
-      Q => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      R => \^clear\
-    );
-\FSM_sequential_curr_state_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \FSM_sequential_curr_state[3]_i_1__0_n_0\,
-      D => next_state(3),
-      Q => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      R => \^clear\
-    );
-\active_time[0]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"0008FFFF"
-    )
-        port map (
-      I0 => start_of_frame,
-      I1 => \active_time[0]_i_4_n_0\,
-      I2 => dec_reg_reg_rep_n_0,
-      I3 => dec_low_reg_n_0,
+      I0 => \FSM_onehot_curr_state[14]_i_3_n_0\,
+      I1 => \FSM_onehot_curr_state[14]_i_4_n_0\,
+      I2 => \FSM_onehot_curr_state[14]_i_5_n_0\,
+      I3 => \FSM_onehot_curr_state[14]_i_6_n_0\,
       I4 => s00_axi_aresetn,
-      O => \active_time[0]_i_1_n_0\
+      O => \FSM_onehot_curr_state[14]_i_1_n_0\
     );
-\active_time[0]_i_10\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"070F"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => active_time_reg(0),
-      I3 => dec_reg_reg_rep_n_0,
-      O => \active_time[0]_i_10_n_0\
-    );
-\active_time[0]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFF800000"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \idle_time[23]_i_3_n_0\,
-      I3 => \active_time[0]_i_5_n_0\,
-      I4 => \channel_number[2]_i_3_n_0\,
-      I5 => \channel_number[2]_i_2_n_0\,
-      O => \active_time[0]_i_2_n_0\
-    );
-\active_time[0]_i_4\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => curr_state(0),
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      O => \active_time[0]_i_4_n_0\
-    );
-\active_time[0]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"03440377"
-    )
-        port map (
-      I0 => \chan3[0]_i_3_n_0\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \chan5[0]_i_3_n_0\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I4 => eqOp,
-      O => \active_time[0]_i_5_n_0\
-    );
-\active_time[0]_i_6\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"15AA"
-    )
-        port map (
-      I0 => active_time_reg(0),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      O => \active_time[0]_i_6_n_0\
-    );
-\active_time[0]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(3),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(3),
-      O => \active_time[0]_i_7_n_0\
-    );
-\active_time[0]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(2),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(2),
-      O => \active_time[0]_i_8_n_0\
-    );
-\active_time[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(1),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(1),
-      O => \active_time[0]_i_9_n_0\
-    );
-\active_time[12]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(15),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(15),
-      O => \active_time[12]_i_2_n_0\
-    );
-\active_time[12]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(14),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(14),
-      O => \active_time[12]_i_3_n_0\
-    );
-\active_time[12]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(13),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(13),
-      O => \active_time[12]_i_4_n_0\
-    );
-\active_time[12]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(12),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(12),
-      O => \active_time[12]_i_5_n_0\
-    );
-\active_time[16]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(19),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(19),
-      O => \active_time[16]_i_2_n_0\
-    );
-\active_time[16]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(18),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(18),
-      O => \active_time[16]_i_3_n_0\
-    );
-\active_time[16]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(17),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(17),
-      O => \active_time[16]_i_4_n_0\
-    );
-\active_time[16]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(16),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(16),
-      O => \active_time[16]_i_5_n_0\
-    );
-\active_time[20]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(23),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(23),
-      O => \active_time[20]_i_2_n_0\
-    );
-\active_time[20]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(22),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(22),
-      O => \active_time[20]_i_3_n_0\
-    );
-\active_time[20]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(21),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(21),
-      O => \active_time[20]_i_4_n_0\
-    );
-\active_time[20]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(20),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(20),
-      O => \active_time[20]_i_5_n_0\
-    );
-\active_time[4]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(7),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(7),
-      O => \active_time[4]_i_2_n_0\
-    );
-\active_time[4]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(6),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(6),
-      O => \active_time[4]_i_3_n_0\
-    );
-\active_time[4]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(5),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(5),
-      O => \active_time[4]_i_4_n_0\
-    );
-\active_time[4]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(4),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(4),
-      O => \active_time[4]_i_5_n_0\
-    );
-\active_time[8]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(11),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(11),
-      O => \active_time[8]_i_2_n_0\
-    );
-\active_time[8]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(10),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(10),
-      O => \active_time[8]_i_3_n_0\
-    );
-\active_time[8]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(9),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(9),
-      O => \active_time[8]_i_4_n_0\
-    );
-\active_time[8]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"2AFF2A00"
-    )
-        port map (
-      I0 => plusOp(8),
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => dec_reg_reg_rep_n_0,
-      I4 => active_time_reg(8),
-      O => \active_time[8]_i_5_n_0\
-    );
-\active_time_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[0]_i_3_n_7\,
-      Q => active_time_reg(0),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[0]_i_11\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \active_time_reg[0]_i_11_n_0\,
-      CO(2) => \active_time_reg[0]_i_11_n_1\,
-      CO(1) => \active_time_reg[0]_i_11_n_2\,
-      CO(0) => \active_time_reg[0]_i_11_n_3\,
-      CYINIT => active_time_reg(0),
-      DI(3 downto 0) => B"0000",
-      O(3 downto 0) => plusOp(4 downto 1),
-      S(3 downto 0) => active_time_reg(4 downto 1)
-    );
-\active_time_reg[0]_i_3\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \active_time_reg[0]_i_3_n_0\,
-      CO(2) => \active_time_reg[0]_i_3_n_1\,
-      CO(1) => \active_time_reg[0]_i_3_n_2\,
-      CO(0) => \active_time_reg[0]_i_3_n_3\,
-      CYINIT => '0',
-      DI(3 downto 1) => B"000",
-      DI(0) => \active_time[0]_i_6_n_0\,
-      O(3) => \active_time_reg[0]_i_3_n_4\,
-      O(2) => \active_time_reg[0]_i_3_n_5\,
-      O(1) => \active_time_reg[0]_i_3_n_6\,
-      O(0) => \active_time_reg[0]_i_3_n_7\,
-      S(3) => \active_time[0]_i_7_n_0\,
-      S(2) => \active_time[0]_i_8_n_0\,
-      S(1) => \active_time[0]_i_9_n_0\,
-      S(0) => \active_time[0]_i_10_n_0\
-    );
-\active_time_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[8]_i_1_n_5\,
-      Q => active_time_reg(10),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[8]_i_1_n_4\,
-      Q => active_time_reg(11),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[12]_i_1_n_7\,
-      Q => active_time_reg(12),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[8]_i_1_n_0\,
-      CO(3) => \active_time_reg[12]_i_1_n_0\,
-      CO(2) => \active_time_reg[12]_i_1_n_1\,
-      CO(1) => \active_time_reg[12]_i_1_n_2\,
-      CO(0) => \active_time_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \active_time_reg[12]_i_1_n_4\,
-      O(2) => \active_time_reg[12]_i_1_n_5\,
-      O(1) => \active_time_reg[12]_i_1_n_6\,
-      O(0) => \active_time_reg[12]_i_1_n_7\,
-      S(3) => \active_time[12]_i_2_n_0\,
-      S(2) => \active_time[12]_i_3_n_0\,
-      S(1) => \active_time[12]_i_4_n_0\,
-      S(0) => \active_time[12]_i_5_n_0\
-    );
-\active_time_reg[12]_i_6\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[8]_i_6_n_0\,
-      CO(3) => \active_time_reg[12]_i_6_n_0\,
-      CO(2) => \active_time_reg[12]_i_6_n_1\,
-      CO(1) => \active_time_reg[12]_i_6_n_2\,
-      CO(0) => \active_time_reg[12]_i_6_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3 downto 0) => plusOp(16 downto 13),
-      S(3 downto 0) => active_time_reg(16 downto 13)
-    );
-\active_time_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[12]_i_1_n_6\,
-      Q => active_time_reg(13),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[12]_i_1_n_5\,
-      Q => active_time_reg(14),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[12]_i_1_n_4\,
-      Q => active_time_reg(15),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[16]_i_1_n_7\,
-      Q => active_time_reg(16),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[12]_i_1_n_0\,
-      CO(3) => \active_time_reg[16]_i_1_n_0\,
-      CO(2) => \active_time_reg[16]_i_1_n_1\,
-      CO(1) => \active_time_reg[16]_i_1_n_2\,
-      CO(0) => \active_time_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \active_time_reg[16]_i_1_n_4\,
-      O(2) => \active_time_reg[16]_i_1_n_5\,
-      O(1) => \active_time_reg[16]_i_1_n_6\,
-      O(0) => \active_time_reg[16]_i_1_n_7\,
-      S(3) => \active_time[16]_i_2_n_0\,
-      S(2) => \active_time[16]_i_3_n_0\,
-      S(1) => \active_time[16]_i_4_n_0\,
-      S(0) => \active_time[16]_i_5_n_0\
-    );
-\active_time_reg[16]_i_6\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[12]_i_6_n_0\,
-      CO(3) => \active_time_reg[16]_i_6_n_0\,
-      CO(2) => \active_time_reg[16]_i_6_n_1\,
-      CO(1) => \active_time_reg[16]_i_6_n_2\,
-      CO(0) => \active_time_reg[16]_i_6_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3 downto 0) => plusOp(20 downto 17),
-      S(3 downto 0) => active_time_reg(20 downto 17)
-    );
-\active_time_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[16]_i_1_n_6\,
-      Q => active_time_reg(17),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[16]_i_1_n_5\,
-      Q => active_time_reg(18),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[16]_i_1_n_4\,
-      Q => active_time_reg(19),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[0]_i_3_n_6\,
-      Q => active_time_reg(1),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[20]_i_1_n_7\,
-      Q => active_time_reg(20),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[16]_i_1_n_0\,
-      CO(3) => \NLW_active_time_reg[20]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \active_time_reg[20]_i_1_n_1\,
-      CO(1) => \active_time_reg[20]_i_1_n_2\,
-      CO(0) => \active_time_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \active_time_reg[20]_i_1_n_4\,
-      O(2) => \active_time_reg[20]_i_1_n_5\,
-      O(1) => \active_time_reg[20]_i_1_n_6\,
-      O(0) => \active_time_reg[20]_i_1_n_7\,
-      S(3) => \active_time[20]_i_2_n_0\,
-      S(2) => \active_time[20]_i_3_n_0\,
-      S(1) => \active_time[20]_i_4_n_0\,
-      S(0) => \active_time[20]_i_5_n_0\
-    );
-\active_time_reg[20]_i_6\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[16]_i_6_n_0\,
-      CO(3 downto 2) => \NLW_active_time_reg[20]_i_6_CO_UNCONNECTED\(3 downto 2),
-      CO(1) => \active_time_reg[20]_i_6_n_2\,
-      CO(0) => \active_time_reg[20]_i_6_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \NLW_active_time_reg[20]_i_6_O_UNCONNECTED\(3),
-      O(2 downto 0) => plusOp(23 downto 21),
-      S(3) => '0',
-      S(2 downto 0) => active_time_reg(23 downto 21)
-    );
-\active_time_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[20]_i_1_n_6\,
-      Q => active_time_reg(21),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[20]_i_1_n_5\,
-      Q => active_time_reg(22),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[20]_i_1_n_4\,
-      Q => active_time_reg(23),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[0]_i_3_n_5\,
-      Q => active_time_reg(2),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[0]_i_3_n_4\,
-      Q => active_time_reg(3),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[4]_i_1_n_7\,
-      Q => active_time_reg(4),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[0]_i_3_n_0\,
-      CO(3) => \active_time_reg[4]_i_1_n_0\,
-      CO(2) => \active_time_reg[4]_i_1_n_1\,
-      CO(1) => \active_time_reg[4]_i_1_n_2\,
-      CO(0) => \active_time_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \active_time_reg[4]_i_1_n_4\,
-      O(2) => \active_time_reg[4]_i_1_n_5\,
-      O(1) => \active_time_reg[4]_i_1_n_6\,
-      O(0) => \active_time_reg[4]_i_1_n_7\,
-      S(3) => \active_time[4]_i_2_n_0\,
-      S(2) => \active_time[4]_i_3_n_0\,
-      S(1) => \active_time[4]_i_4_n_0\,
-      S(0) => \active_time[4]_i_5_n_0\
-    );
-\active_time_reg[4]_i_6\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[0]_i_11_n_0\,
-      CO(3) => \active_time_reg[4]_i_6_n_0\,
-      CO(2) => \active_time_reg[4]_i_6_n_1\,
-      CO(1) => \active_time_reg[4]_i_6_n_2\,
-      CO(0) => \active_time_reg[4]_i_6_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3 downto 0) => plusOp(8 downto 5),
-      S(3 downto 0) => active_time_reg(8 downto 5)
-    );
-\active_time_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[4]_i_1_n_6\,
-      Q => active_time_reg(5),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[4]_i_1_n_5\,
-      Q => active_time_reg(6),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[4]_i_1_n_4\,
-      Q => active_time_reg(7),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[8]_i_1_n_7\,
-      Q => active_time_reg(8),
-      R => \active_time[0]_i_1_n_0\
-    );
-\active_time_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[4]_i_1_n_0\,
-      CO(3) => \active_time_reg[8]_i_1_n_0\,
-      CO(2) => \active_time_reg[8]_i_1_n_1\,
-      CO(1) => \active_time_reg[8]_i_1_n_2\,
-      CO(0) => \active_time_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3) => \active_time_reg[8]_i_1_n_4\,
-      O(2) => \active_time_reg[8]_i_1_n_5\,
-      O(1) => \active_time_reg[8]_i_1_n_6\,
-      O(0) => \active_time_reg[8]_i_1_n_7\,
-      S(3) => \active_time[8]_i_2_n_0\,
-      S(2) => \active_time[8]_i_3_n_0\,
-      S(1) => \active_time[8]_i_4_n_0\,
-      S(0) => \active_time[8]_i_5_n_0\
-    );
-\active_time_reg[8]_i_6\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \active_time_reg[4]_i_6_n_0\,
-      CO(3) => \active_time_reg[8]_i_6_n_0\,
-      CO(2) => \active_time_reg[8]_i_6_n_1\,
-      CO(1) => \active_time_reg[8]_i_6_n_2\,
-      CO(0) => \active_time_reg[8]_i_6_n_3\,
-      CYINIT => '0',
-      DI(3 downto 0) => B"0000",
-      O(3 downto 0) => plusOp(12 downto 9),
-      S(3 downto 0) => active_time_reg(12 downto 9)
-    );
-\active_time_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \active_time[0]_i_2_n_0\,
-      D => \active_time_reg[8]_i_1_n_6\,
-      Q => active_time_reg(9),
-      R => \active_time[0]_i_1_n_0\
-    );
-axi_awready_i_1: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => s00_axi_aresetn,
-      O => \^clear\
-    );
-\chan1[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFF10000000"
-    )
-        port map (
-      I0 => eqOp,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I2 => dec_reg_reg_n_0,
-      I3 => curr_state(0),
-      I4 => \chan1[0]_i_4_n_0\,
-      I5 => \chan1[0]_i_5_n_0\,
-      O => \chan1[0]_i_1_n_0\
-    );
-\chan1[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan1_reg(12),
-      I1 => chan1_reg(13),
-      I2 => chan1_reg(14),
-      I3 => chan1_reg(15),
-      I4 => \chan1[0]_i_14_n_0\,
-      O => \chan1[0]_i_10_n_0\
-    );
-\chan1[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan1_reg(2),
-      I1 => chan1_reg(3),
-      I2 => chan1_reg(0),
-      I3 => chan1_reg(1),
-      I4 => \chan1[0]_i_15_n_0\,
-      O => \chan1[0]_i_11_n_0\
-    );
-\chan1[0]_i_12\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan1_reg(28),
-      I1 => chan1_reg(29),
-      I2 => chan1_reg(30),
-      I3 => chan1_reg(31),
-      I4 => \chan1[0]_i_16_n_0\,
-      O => \chan1[0]_i_12_n_0\
-    );
-\chan1[0]_i_13\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan1_reg(18),
-      I1 => chan1_reg(19),
-      I2 => chan1_reg(16),
-      I3 => chan1_reg(17),
-      I4 => \chan1[0]_i_17_n_0\,
-      O => \chan1[0]_i_13_n_0\
-    );
-\chan1[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan1_reg(11),
-      I1 => chan1_reg(10),
-      I2 => chan1_reg(9),
-      I3 => chan1_reg(8),
-      O => \chan1[0]_i_14_n_0\
-    );
-\chan1[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan1_reg(7),
-      I1 => chan1_reg(6),
-      I2 => chan1_reg(5),
-      I3 => chan1_reg(4),
-      O => \chan1[0]_i_15_n_0\
-    );
-\chan1[0]_i_16\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan1_reg(27),
-      I1 => chan1_reg(26),
-      I2 => chan1_reg(25),
-      I3 => chan1_reg(24),
-      O => \chan1[0]_i_16_n_0\
-    );
-\chan1[0]_i_17\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan1_reg(23),
-      I1 => chan1_reg(22),
-      I2 => chan1_reg(21),
-      I3 => chan1_reg(20),
-      O => \chan1[0]_i_17_n_0\
-    );
-\chan1[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan1[0]_i_10_n_0\,
-      I1 => \chan1[0]_i_11_n_0\,
-      I2 => \chan1[0]_i_12_n_0\,
-      I3 => \chan1[0]_i_13_n_0\,
-      O => eqOp
-    );
-\chan1[0]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \chan1[0]_i_4_n_0\
-    );
-\chan1[0]_i_5\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0001000000000000"
-    )
-        port map (
-      I0 => dec_low_reg_n_0,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I3 => curr_state(0),
-      I4 => \chan1[0]_i_4_n_0\,
-      I5 => start_of_frame,
-      O => \chan1[0]_i_5_n_0\
-    );
-\chan1[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(3),
-      I1 => chan1_reg(3),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[0]_i_6_n_0\
-    );
-\chan1[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(2),
-      I1 => chan1_reg(2),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[0]_i_7_n_0\
-    );
-\chan1[0]_i_8\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(1),
-      I1 => chan1_reg(1),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[0]_i_8_n_0\
-    );
-\chan1[0]_i_9\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(0),
-      I1 => chan1_reg(0),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[0]_i_9_n_0\
-    );
-\chan1[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(15),
-      I1 => chan1_reg(15),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[12]_i_2_n_0\
-    );
-\chan1[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(14),
-      I1 => chan1_reg(14),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[12]_i_3_n_0\
-    );
-\chan1[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(13),
-      I1 => chan1_reg(13),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[12]_i_4_n_0\
-    );
-\chan1[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(12),
-      I1 => chan1_reg(12),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[12]_i_5_n_0\
-    );
-\chan1[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(19),
-      I1 => chan1_reg(19),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[16]_i_2_n_0\
-    );
-\chan1[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(18),
-      I1 => chan1_reg(18),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[16]_i_3_n_0\
-    );
-\chan1[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(17),
-      I1 => chan1_reg(17),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[16]_i_4_n_0\
-    );
-\chan1[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(16),
-      I1 => chan1_reg(16),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[16]_i_5_n_0\
-    );
-\chan1[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(23),
-      I1 => chan1_reg(23),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[20]_i_2_n_0\
-    );
-\chan1[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(22),
-      I1 => chan1_reg(22),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[20]_i_3_n_0\
-    );
-\chan1[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(21),
-      I1 => chan1_reg(21),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[20]_i_4_n_0\
-    );
-\chan1[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(20),
-      I1 => chan1_reg(20),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[20]_i_5_n_0\
-    );
-\chan1[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(27),
-      I1 => chan1_reg(27),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[24]_i_2_n_0\
-    );
-\chan1[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(26),
-      I1 => chan1_reg(26),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[24]_i_3_n_0\
-    );
-\chan1[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(25),
-      I1 => chan1_reg(25),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[24]_i_4_n_0\
-    );
-\chan1[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(24),
-      I1 => chan1_reg(24),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[24]_i_5_n_0\
-    );
-\chan1[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(31),
-      I1 => chan1_reg(31),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[28]_i_2_n_0\
-    );
-\chan1[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(30),
-      I1 => chan1_reg(30),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[28]_i_3_n_0\
-    );
-\chan1[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(29),
-      I1 => chan1_reg(29),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[28]_i_4_n_0\
-    );
-\chan1[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(28),
-      I1 => chan1_reg(28),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[28]_i_5_n_0\
-    );
-\chan1[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(7),
-      I1 => chan1_reg(7),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[4]_i_2_n_0\
-    );
-\chan1[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(6),
-      I1 => chan1_reg(6),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[4]_i_3_n_0\
-    );
-\chan1[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(5),
-      I1 => chan1_reg(5),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[4]_i_4_n_0\
-    );
-\chan1[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(4),
-      I1 => chan1_reg(4),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[4]_i_5_n_0\
-    );
-\chan1[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(11),
-      I1 => chan1_reg(11),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[8]_i_2_n_0\
-    );
-\chan1[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(10),
-      I1 => chan1_reg(10),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[8]_i_3_n_0\
-    );
-\chan1[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(9),
-      I1 => chan1_reg(9),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[8]_i_4_n_0\
-    );
-\chan1[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan1_reg[31]_0\(8),
-      I1 => chan1_reg(8),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan1[8]_i_5_n_0\
-    );
-\chan1_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[0]_i_2_n_7\,
-      Q => chan1_reg(0),
-      R => \^clear\
-    );
-\chan1_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan1_reg[0]_i_2_n_0\,
-      CO(2) => \chan1_reg[0]_i_2_n_1\,
-      CO(1) => \chan1_reg[0]_i_2_n_2\,
-      CO(0) => \chan1_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[0]_i_2_n_4\,
-      O(2) => \chan1_reg[0]_i_2_n_5\,
-      O(1) => \chan1_reg[0]_i_2_n_6\,
-      O(0) => \chan1_reg[0]_i_2_n_7\,
-      S(3) => \chan1[0]_i_6_n_0\,
-      S(2) => \chan1[0]_i_7_n_0\,
-      S(1) => \chan1[0]_i_8_n_0\,
-      S(0) => \chan1[0]_i_9_n_0\
-    );
-\chan1_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[8]_i_1_n_5\,
-      Q => chan1_reg(10),
-      R => \^clear\
-    );
-\chan1_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[8]_i_1_n_4\,
-      Q => chan1_reg(11),
-      R => \^clear\
-    );
-\chan1_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[12]_i_1_n_7\,
-      Q => chan1_reg(12),
-      R => \^clear\
-    );
-\chan1_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[8]_i_1_n_0\,
-      CO(3) => \chan1_reg[12]_i_1_n_0\,
-      CO(2) => \chan1_reg[12]_i_1_n_1\,
-      CO(1) => \chan1_reg[12]_i_1_n_2\,
-      CO(0) => \chan1_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[12]_i_1_n_4\,
-      O(2) => \chan1_reg[12]_i_1_n_5\,
-      O(1) => \chan1_reg[12]_i_1_n_6\,
-      O(0) => \chan1_reg[12]_i_1_n_7\,
-      S(3) => \chan1[12]_i_2_n_0\,
-      S(2) => \chan1[12]_i_3_n_0\,
-      S(1) => \chan1[12]_i_4_n_0\,
-      S(0) => \chan1[12]_i_5_n_0\
-    );
-\chan1_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[12]_i_1_n_6\,
-      Q => chan1_reg(13),
-      R => \^clear\
-    );
-\chan1_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[12]_i_1_n_5\,
-      Q => chan1_reg(14),
-      R => \^clear\
-    );
-\chan1_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[12]_i_1_n_4\,
-      Q => chan1_reg(15),
-      R => \^clear\
-    );
-\chan1_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[16]_i_1_n_7\,
-      Q => chan1_reg(16),
-      R => \^clear\
-    );
-\chan1_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[12]_i_1_n_0\,
-      CO(3) => \chan1_reg[16]_i_1_n_0\,
-      CO(2) => \chan1_reg[16]_i_1_n_1\,
-      CO(1) => \chan1_reg[16]_i_1_n_2\,
-      CO(0) => \chan1_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[16]_i_1_n_4\,
-      O(2) => \chan1_reg[16]_i_1_n_5\,
-      O(1) => \chan1_reg[16]_i_1_n_6\,
-      O(0) => \chan1_reg[16]_i_1_n_7\,
-      S(3) => \chan1[16]_i_2_n_0\,
-      S(2) => \chan1[16]_i_3_n_0\,
-      S(1) => \chan1[16]_i_4_n_0\,
-      S(0) => \chan1[16]_i_5_n_0\
-    );
-\chan1_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[16]_i_1_n_6\,
-      Q => chan1_reg(17),
-      R => \^clear\
-    );
-\chan1_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[16]_i_1_n_5\,
-      Q => chan1_reg(18),
-      R => \^clear\
-    );
-\chan1_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[16]_i_1_n_4\,
-      Q => chan1_reg(19),
-      R => \^clear\
-    );
-\chan1_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[0]_i_2_n_6\,
-      Q => chan1_reg(1),
-      R => \^clear\
-    );
-\chan1_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[20]_i_1_n_7\,
-      Q => chan1_reg(20),
-      R => \^clear\
-    );
-\chan1_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[16]_i_1_n_0\,
-      CO(3) => \chan1_reg[20]_i_1_n_0\,
-      CO(2) => \chan1_reg[20]_i_1_n_1\,
-      CO(1) => \chan1_reg[20]_i_1_n_2\,
-      CO(0) => \chan1_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[20]_i_1_n_4\,
-      O(2) => \chan1_reg[20]_i_1_n_5\,
-      O(1) => \chan1_reg[20]_i_1_n_6\,
-      O(0) => \chan1_reg[20]_i_1_n_7\,
-      S(3) => \chan1[20]_i_2_n_0\,
-      S(2) => \chan1[20]_i_3_n_0\,
-      S(1) => \chan1[20]_i_4_n_0\,
-      S(0) => \chan1[20]_i_5_n_0\
-    );
-\chan1_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[20]_i_1_n_6\,
-      Q => chan1_reg(21),
-      R => \^clear\
-    );
-\chan1_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[20]_i_1_n_5\,
-      Q => chan1_reg(22),
-      R => \^clear\
-    );
-\chan1_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[20]_i_1_n_4\,
-      Q => chan1_reg(23),
-      R => \^clear\
-    );
-\chan1_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[24]_i_1_n_7\,
-      Q => chan1_reg(24),
-      R => \^clear\
-    );
-\chan1_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[20]_i_1_n_0\,
-      CO(3) => \chan1_reg[24]_i_1_n_0\,
-      CO(2) => \chan1_reg[24]_i_1_n_1\,
-      CO(1) => \chan1_reg[24]_i_1_n_2\,
-      CO(0) => \chan1_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[24]_i_1_n_4\,
-      O(2) => \chan1_reg[24]_i_1_n_5\,
-      O(1) => \chan1_reg[24]_i_1_n_6\,
-      O(0) => \chan1_reg[24]_i_1_n_7\,
-      S(3) => \chan1[24]_i_2_n_0\,
-      S(2) => \chan1[24]_i_3_n_0\,
-      S(1) => \chan1[24]_i_4_n_0\,
-      S(0) => \chan1[24]_i_5_n_0\
-    );
-\chan1_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[24]_i_1_n_6\,
-      Q => chan1_reg(25),
-      R => \^clear\
-    );
-\chan1_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[24]_i_1_n_5\,
-      Q => chan1_reg(26),
-      R => \^clear\
-    );
-\chan1_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[24]_i_1_n_4\,
-      Q => chan1_reg(27),
-      R => \^clear\
-    );
-\chan1_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[28]_i_1_n_7\,
-      Q => chan1_reg(28),
-      R => \^clear\
-    );
-\chan1_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan1_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan1_reg[28]_i_1_n_1\,
-      CO(1) => \chan1_reg[28]_i_1_n_2\,
-      CO(0) => \chan1_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[28]_i_1_n_4\,
-      O(2) => \chan1_reg[28]_i_1_n_5\,
-      O(1) => \chan1_reg[28]_i_1_n_6\,
-      O(0) => \chan1_reg[28]_i_1_n_7\,
-      S(3) => \chan1[28]_i_2_n_0\,
-      S(2) => \chan1[28]_i_3_n_0\,
-      S(1) => \chan1[28]_i_4_n_0\,
-      S(0) => \chan1[28]_i_5_n_0\
-    );
-\chan1_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[28]_i_1_n_6\,
-      Q => chan1_reg(29),
-      R => \^clear\
-    );
-\chan1_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[0]_i_2_n_5\,
-      Q => chan1_reg(2),
-      R => \^clear\
-    );
-\chan1_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[28]_i_1_n_5\,
-      Q => chan1_reg(30),
-      R => \^clear\
-    );
-\chan1_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[28]_i_1_n_4\,
-      Q => chan1_reg(31),
-      R => \^clear\
-    );
-\chan1_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[0]_i_2_n_4\,
-      Q => chan1_reg(3),
-      R => \^clear\
-    );
-\chan1_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[4]_i_1_n_7\,
-      Q => chan1_reg(4),
-      R => \^clear\
-    );
-\chan1_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[0]_i_2_n_0\,
-      CO(3) => \chan1_reg[4]_i_1_n_0\,
-      CO(2) => \chan1_reg[4]_i_1_n_1\,
-      CO(1) => \chan1_reg[4]_i_1_n_2\,
-      CO(0) => \chan1_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[4]_i_1_n_4\,
-      O(2) => \chan1_reg[4]_i_1_n_5\,
-      O(1) => \chan1_reg[4]_i_1_n_6\,
-      O(0) => \chan1_reg[4]_i_1_n_7\,
-      S(3) => \chan1[4]_i_2_n_0\,
-      S(2) => \chan1[4]_i_3_n_0\,
-      S(1) => \chan1[4]_i_4_n_0\,
-      S(0) => \chan1[4]_i_5_n_0\
-    );
-\chan1_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[4]_i_1_n_6\,
-      Q => chan1_reg(5),
-      R => \^clear\
-    );
-\chan1_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[4]_i_1_n_5\,
-      Q => chan1_reg(6),
-      R => \^clear\
-    );
-\chan1_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[4]_i_1_n_4\,
-      Q => chan1_reg(7),
-      R => \^clear\
-    );
-\chan1_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[8]_i_1_n_7\,
-      Q => chan1_reg(8),
-      R => \^clear\
-    );
-\chan1_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan1_reg[4]_i_1_n_0\,
-      CO(3) => \chan1_reg[8]_i_1_n_0\,
-      CO(2) => \chan1_reg[8]_i_1_n_1\,
-      CO(1) => \chan1_reg[8]_i_1_n_2\,
-      CO(0) => \chan1_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan1_reg[8]_i_1_n_4\,
-      O(2) => \chan1_reg[8]_i_1_n_5\,
-      O(1) => \chan1_reg[8]_i_1_n_6\,
-      O(0) => \chan1_reg[8]_i_1_n_7\,
-      S(3) => \chan1[8]_i_2_n_0\,
-      S(2) => \chan1[8]_i_3_n_0\,
-      S(1) => \chan1[8]_i_4_n_0\,
-      S(0) => \chan1[8]_i_5_n_0\
-    );
-\chan1_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan1[0]_i_1_n_0\,
-      D => \chan1_reg[8]_i_1_n_6\,
-      Q => chan1_reg(9),
-      R => \^clear\
-    );
-\chan2[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FF40000000000000"
-    )
-        port map (
-      I0 => \chan2[0]_i_3_n_0\,
-      I1 => dec_reg_reg_n_0,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan1[0]_i_4_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \chan2[0]_i_1_n_0\
-    );
-\chan2[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan2_reg(28),
-      I1 => chan2_reg(29),
-      I2 => chan2_reg(30),
-      I3 => chan2_reg(31),
-      I4 => \chan2[0]_i_14_n_0\,
-      O => \chan2[0]_i_10_n_0\
-    );
-\chan2[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan2_reg(18),
-      I1 => chan2_reg(19),
-      I2 => chan2_reg(16),
-      I3 => chan2_reg(17),
-      I4 => \chan2[0]_i_15_n_0\,
-      O => \chan2[0]_i_11_n_0\
-    );
-\chan2[0]_i_12\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan2_reg(11),
-      I1 => chan2_reg(10),
-      I2 => chan2_reg(9),
-      I3 => chan2_reg(8),
-      O => \chan2[0]_i_12_n_0\
-    );
-\chan2[0]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan2_reg(7),
-      I1 => chan2_reg(6),
-      I2 => chan2_reg(5),
-      I3 => chan2_reg(4),
-      O => \chan2[0]_i_13_n_0\
-    );
-\chan2[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan2_reg(27),
-      I1 => chan2_reg(26),
-      I2 => chan2_reg(25),
-      I3 => chan2_reg(24),
-      O => \chan2[0]_i_14_n_0\
-    );
-\chan2[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan2_reg(23),
-      I1 => chan2_reg(22),
-      I2 => chan2_reg(21),
-      I3 => chan2_reg(20),
-      O => \chan2[0]_i_15_n_0\
-    );
-\chan2[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan2[0]_i_8_n_0\,
-      I1 => \chan2[0]_i_9_n_0\,
-      I2 => \chan2[0]_i_10_n_0\,
-      I3 => \chan2[0]_i_11_n_0\,
-      O => \chan2[0]_i_3_n_0\
-    );
-\chan2[0]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(3),
-      I1 => chan2_reg(3),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[0]_i_4_n_0\
-    );
-\chan2[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(2),
-      I1 => chan2_reg(2),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[0]_i_5_n_0\
-    );
-\chan2[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(1),
-      I1 => chan2_reg(1),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[0]_i_6_n_0\
-    );
-\chan2[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(0),
-      I1 => chan2_reg(0),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[0]_i_7_n_0\
-    );
-\chan2[0]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan2_reg(12),
-      I1 => chan2_reg(13),
-      I2 => chan2_reg(14),
-      I3 => chan2_reg(15),
-      I4 => \chan2[0]_i_12_n_0\,
-      O => \chan2[0]_i_8_n_0\
-    );
-\chan2[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan2_reg(2),
-      I1 => chan2_reg(3),
-      I2 => chan2_reg(0),
-      I3 => chan2_reg(1),
-      I4 => \chan2[0]_i_13_n_0\,
-      O => \chan2[0]_i_9_n_0\
-    );
-\chan2[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(15),
-      I1 => chan2_reg(15),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[12]_i_2_n_0\
-    );
-\chan2[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(14),
-      I1 => chan2_reg(14),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[12]_i_3_n_0\
-    );
-\chan2[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(13),
-      I1 => chan2_reg(13),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[12]_i_4_n_0\
-    );
-\chan2[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(12),
-      I1 => chan2_reg(12),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[12]_i_5_n_0\
-    );
-\chan2[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(19),
-      I1 => chan2_reg(19),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[16]_i_2_n_0\
-    );
-\chan2[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(18),
-      I1 => chan2_reg(18),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[16]_i_3_n_0\
-    );
-\chan2[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(17),
-      I1 => chan2_reg(17),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[16]_i_4_n_0\
-    );
-\chan2[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(16),
-      I1 => chan2_reg(16),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[16]_i_5_n_0\
-    );
-\chan2[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(23),
-      I1 => chan2_reg(23),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[20]_i_2_n_0\
-    );
-\chan2[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(22),
-      I1 => chan2_reg(22),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[20]_i_3_n_0\
-    );
-\chan2[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(21),
-      I1 => chan2_reg(21),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[20]_i_4_n_0\
-    );
-\chan2[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(20),
-      I1 => chan2_reg(20),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[20]_i_5_n_0\
-    );
-\chan2[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(27),
-      I1 => chan2_reg(27),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[24]_i_2_n_0\
-    );
-\chan2[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(26),
-      I1 => chan2_reg(26),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[24]_i_3_n_0\
-    );
-\chan2[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(25),
-      I1 => chan2_reg(25),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[24]_i_4_n_0\
-    );
-\chan2[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(24),
-      I1 => chan2_reg(24),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[24]_i_5_n_0\
-    );
-\chan2[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(31),
-      I1 => chan2_reg(31),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[28]_i_2_n_0\
-    );
-\chan2[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(30),
-      I1 => chan2_reg(30),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[28]_i_3_n_0\
-    );
-\chan2[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(29),
-      I1 => chan2_reg(29),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[28]_i_4_n_0\
-    );
-\chan2[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(28),
-      I1 => chan2_reg(28),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan2[28]_i_5_n_0\
-    );
-\chan2[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(7),
-      I1 => chan2_reg(7),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[4]_i_2_n_0\
-    );
-\chan2[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(6),
-      I1 => chan2_reg(6),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[4]_i_3_n_0\
-    );
-\chan2[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(5),
-      I1 => chan2_reg(5),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[4]_i_4_n_0\
-    );
-\chan2[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(4),
-      I1 => chan2_reg(4),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[4]_i_5_n_0\
-    );
-\chan2[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(11),
-      I1 => chan2_reg(11),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[8]_i_2_n_0\
-    );
-\chan2[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(10),
-      I1 => chan2_reg(10),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[8]_i_3_n_0\
-    );
-\chan2[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(9),
-      I1 => chan2_reg(9),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[8]_i_4_n_0\
-    );
-\chan2[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan2_reg[31]_0\(8),
-      I1 => chan2_reg(8),
-      I2 => \dec_reg_reg_rep__0_n_0\,
-      O => \chan2[8]_i_5_n_0\
-    );
-\chan2_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[0]_i_2_n_7\,
-      Q => chan2_reg(0),
-      R => \^clear\
-    );
-\chan2_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan2_reg[0]_i_2_n_0\,
-      CO(2) => \chan2_reg[0]_i_2_n_1\,
-      CO(1) => \chan2_reg[0]_i_2_n_2\,
-      CO(0) => \chan2_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan2_reg[0]_i_2_n_4\,
-      O(2) => \chan2_reg[0]_i_2_n_5\,
-      O(1) => \chan2_reg[0]_i_2_n_6\,
-      O(0) => \chan2_reg[0]_i_2_n_7\,
-      S(3) => \chan2[0]_i_4_n_0\,
-      S(2) => \chan2[0]_i_5_n_0\,
-      S(1) => \chan2[0]_i_6_n_0\,
-      S(0) => \chan2[0]_i_7_n_0\
-    );
-\chan2_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[8]_i_1_n_5\,
-      Q => chan2_reg(10),
-      R => \^clear\
-    );
-\chan2_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[8]_i_1_n_4\,
-      Q => chan2_reg(11),
-      R => \^clear\
-    );
-\chan2_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[12]_i_1_n_7\,
-      Q => chan2_reg(12),
-      R => \^clear\
-    );
-\chan2_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[8]_i_1_n_0\,
-      CO(3) => \chan2_reg[12]_i_1_n_0\,
-      CO(2) => \chan2_reg[12]_i_1_n_1\,
-      CO(1) => \chan2_reg[12]_i_1_n_2\,
-      CO(0) => \chan2_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan2_reg[12]_i_1_n_4\,
-      O(2) => \chan2_reg[12]_i_1_n_5\,
-      O(1) => \chan2_reg[12]_i_1_n_6\,
-      O(0) => \chan2_reg[12]_i_1_n_7\,
-      S(3) => \chan2[12]_i_2_n_0\,
-      S(2) => \chan2[12]_i_3_n_0\,
-      S(1) => \chan2[12]_i_4_n_0\,
-      S(0) => \chan2[12]_i_5_n_0\
-    );
-\chan2_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[12]_i_1_n_6\,
-      Q => chan2_reg(13),
-      R => \^clear\
-    );
-\chan2_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[12]_i_1_n_5\,
-      Q => chan2_reg(14),
-      R => \^clear\
-    );
-\chan2_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[12]_i_1_n_4\,
-      Q => chan2_reg(15),
-      R => \^clear\
-    );
-\chan2_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[16]_i_1_n_7\,
-      Q => chan2_reg(16),
-      R => \^clear\
-    );
-\chan2_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[12]_i_1_n_0\,
-      CO(3) => \chan2_reg[16]_i_1_n_0\,
-      CO(2) => \chan2_reg[16]_i_1_n_1\,
-      CO(1) => \chan2_reg[16]_i_1_n_2\,
-      CO(0) => \chan2_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan2_reg[16]_i_1_n_4\,
-      O(2) => \chan2_reg[16]_i_1_n_5\,
-      O(1) => \chan2_reg[16]_i_1_n_6\,
-      O(0) => \chan2_reg[16]_i_1_n_7\,
-      S(3) => \chan2[16]_i_2_n_0\,
-      S(2) => \chan2[16]_i_3_n_0\,
-      S(1) => \chan2[16]_i_4_n_0\,
-      S(0) => \chan2[16]_i_5_n_0\
-    );
-\chan2_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[16]_i_1_n_6\,
-      Q => chan2_reg(17),
-      R => \^clear\
-    );
-\chan2_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[16]_i_1_n_5\,
-      Q => chan2_reg(18),
-      R => \^clear\
-    );
-\chan2_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[16]_i_1_n_4\,
-      Q => chan2_reg(19),
-      R => \^clear\
-    );
-\chan2_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[0]_i_2_n_6\,
-      Q => chan2_reg(1),
-      R => \^clear\
-    );
-\chan2_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[20]_i_1_n_7\,
-      Q => chan2_reg(20),
-      R => \^clear\
-    );
-\chan2_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[16]_i_1_n_0\,
-      CO(3) => \chan2_reg[20]_i_1_n_0\,
-      CO(2) => \chan2_reg[20]_i_1_n_1\,
-      CO(1) => \chan2_reg[20]_i_1_n_2\,
-      CO(0) => \chan2_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan2_reg[20]_i_1_n_4\,
-      O(2) => \chan2_reg[20]_i_1_n_5\,
-      O(1) => \chan2_reg[20]_i_1_n_6\,
-      O(0) => \chan2_reg[20]_i_1_n_7\,
-      S(3) => \chan2[20]_i_2_n_0\,
-      S(2) => \chan2[20]_i_3_n_0\,
-      S(1) => \chan2[20]_i_4_n_0\,
-      S(0) => \chan2[20]_i_5_n_0\
-    );
-\chan2_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[20]_i_1_n_6\,
-      Q => chan2_reg(21),
-      R => \^clear\
-    );
-\chan2_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[20]_i_1_n_5\,
-      Q => chan2_reg(22),
-      R => \^clear\
-    );
-\chan2_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[20]_i_1_n_4\,
-      Q => chan2_reg(23),
-      R => \^clear\
-    );
-\chan2_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[24]_i_1_n_7\,
-      Q => chan2_reg(24),
-      R => \^clear\
-    );
-\chan2_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[20]_i_1_n_0\,
-      CO(3) => \chan2_reg[24]_i_1_n_0\,
-      CO(2) => \chan2_reg[24]_i_1_n_1\,
-      CO(1) => \chan2_reg[24]_i_1_n_2\,
-      CO(0) => \chan2_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan2_reg[24]_i_1_n_4\,
-      O(2) => \chan2_reg[24]_i_1_n_5\,
-      O(1) => \chan2_reg[24]_i_1_n_6\,
-      O(0) => \chan2_reg[24]_i_1_n_7\,
-      S(3) => \chan2[24]_i_2_n_0\,
-      S(2) => \chan2[24]_i_3_n_0\,
-      S(1) => \chan2[24]_i_4_n_0\,
-      S(0) => \chan2[24]_i_5_n_0\
-    );
-\chan2_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[24]_i_1_n_6\,
-      Q => chan2_reg(25),
-      R => \^clear\
-    );
-\chan2_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[24]_i_1_n_5\,
-      Q => chan2_reg(26),
-      R => \^clear\
-    );
-\chan2_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[24]_i_1_n_4\,
-      Q => chan2_reg(27),
-      R => \^clear\
-    );
-\chan2_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[28]_i_1_n_7\,
-      Q => chan2_reg(28),
-      R => \^clear\
-    );
-\chan2_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan2_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan2_reg[28]_i_1_n_1\,
-      CO(1) => \chan2_reg[28]_i_1_n_2\,
-      CO(0) => \chan2_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan2_reg[28]_i_1_n_4\,
-      O(2) => \chan2_reg[28]_i_1_n_5\,
-      O(1) => \chan2_reg[28]_i_1_n_6\,
-      O(0) => \chan2_reg[28]_i_1_n_7\,
-      S(3) => \chan2[28]_i_2_n_0\,
-      S(2) => \chan2[28]_i_3_n_0\,
-      S(1) => \chan2[28]_i_4_n_0\,
-      S(0) => \chan2[28]_i_5_n_0\
-    );
-\chan2_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[28]_i_1_n_6\,
-      Q => chan2_reg(29),
-      R => \^clear\
-    );
-\chan2_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[0]_i_2_n_5\,
-      Q => chan2_reg(2),
-      R => \^clear\
-    );
-\chan2_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[28]_i_1_n_5\,
-      Q => chan2_reg(30),
-      R => \^clear\
-    );
-\chan2_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[28]_i_1_n_4\,
-      Q => chan2_reg(31),
-      R => \^clear\
-    );
-\chan2_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[0]_i_2_n_4\,
-      Q => chan2_reg(3),
-      R => \^clear\
-    );
-\chan2_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[4]_i_1_n_7\,
-      Q => chan2_reg(4),
-      R => \^clear\
-    );
-\chan2_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[0]_i_2_n_0\,
-      CO(3) => \chan2_reg[4]_i_1_n_0\,
-      CO(2) => \chan2_reg[4]_i_1_n_1\,
-      CO(1) => \chan2_reg[4]_i_1_n_2\,
-      CO(0) => \chan2_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan2_reg[4]_i_1_n_4\,
-      O(2) => \chan2_reg[4]_i_1_n_5\,
-      O(1) => \chan2_reg[4]_i_1_n_6\,
-      O(0) => \chan2_reg[4]_i_1_n_7\,
-      S(3) => \chan2[4]_i_2_n_0\,
-      S(2) => \chan2[4]_i_3_n_0\,
-      S(1) => \chan2[4]_i_4_n_0\,
-      S(0) => \chan2[4]_i_5_n_0\
-    );
-\chan2_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[4]_i_1_n_6\,
-      Q => chan2_reg(5),
-      R => \^clear\
-    );
-\chan2_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[4]_i_1_n_5\,
-      Q => chan2_reg(6),
-      R => \^clear\
-    );
-\chan2_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[4]_i_1_n_4\,
-      Q => chan2_reg(7),
-      R => \^clear\
-    );
-\chan2_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[8]_i_1_n_7\,
-      Q => chan2_reg(8),
-      R => \^clear\
-    );
-\chan2_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan2_reg[4]_i_1_n_0\,
-      CO(3) => \chan2_reg[8]_i_1_n_0\,
-      CO(2) => \chan2_reg[8]_i_1_n_1\,
-      CO(1) => \chan2_reg[8]_i_1_n_2\,
-      CO(0) => \chan2_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__0_n_0\,
-      DI(2) => \dec_reg_reg_rep__0_n_0\,
-      DI(1) => \dec_reg_reg_rep__0_n_0\,
-      DI(0) => \dec_reg_reg_rep__0_n_0\,
-      O(3) => \chan2_reg[8]_i_1_n_4\,
-      O(2) => \chan2_reg[8]_i_1_n_5\,
-      O(1) => \chan2_reg[8]_i_1_n_6\,
-      O(0) => \chan2_reg[8]_i_1_n_7\,
-      S(3) => \chan2[8]_i_2_n_0\,
-      S(2) => \chan2[8]_i_3_n_0\,
-      S(1) => \chan2[8]_i_4_n_0\,
-      S(0) => \chan2[8]_i_5_n_0\
-    );
-\chan2_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan2[0]_i_1_n_0\,
-      D => \chan2_reg[8]_i_1_n_6\,
-      Q => chan2_reg(9),
-      R => \^clear\
-    );
-\chan3[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FF400000"
-    )
-        port map (
-      I0 => \chan3[0]_i_3_n_0\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan3[0]_i_4_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \chan3[0]_i_1_n_0\
-    );
-\chan3[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan3_reg(2),
-      I1 => chan3_reg(3),
-      I2 => chan3_reg(0),
-      I3 => chan3_reg(1),
-      I4 => \chan3[0]_i_14_n_0\,
-      O => \chan3[0]_i_10_n_0\
-    );
-\chan3[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan3_reg(28),
-      I1 => chan3_reg(29),
-      I2 => chan3_reg(30),
-      I3 => chan3_reg(31),
-      I4 => \chan3[0]_i_15_n_0\,
-      O => \chan3[0]_i_11_n_0\
-    );
-\chan3[0]_i_12\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan3_reg(18),
-      I1 => chan3_reg(19),
-      I2 => chan3_reg(16),
-      I3 => chan3_reg(17),
-      I4 => \chan3[0]_i_16_n_0\,
-      O => \chan3[0]_i_12_n_0\
-    );
-\chan3[0]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan3_reg(11),
-      I1 => chan3_reg(10),
-      I2 => chan3_reg(9),
-      I3 => chan3_reg(8),
-      O => \chan3[0]_i_13_n_0\
-    );
-\chan3[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan3_reg(7),
-      I1 => chan3_reg(6),
-      I2 => chan3_reg(5),
-      I3 => chan3_reg(4),
-      O => \chan3[0]_i_14_n_0\
-    );
-\chan3[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan3_reg(27),
-      I1 => chan3_reg(26),
-      I2 => chan3_reg(25),
-      I3 => chan3_reg(24),
-      O => \chan3[0]_i_15_n_0\
-    );
-\chan3[0]_i_16\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan3_reg(23),
-      I1 => chan3_reg(22),
-      I2 => chan3_reg(21),
-      I3 => chan3_reg(20),
-      O => \chan3[0]_i_16_n_0\
-    );
-\chan3[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan3[0]_i_9_n_0\,
-      I1 => \chan3[0]_i_10_n_0\,
-      I2 => \chan3[0]_i_11_n_0\,
-      I3 => \chan3[0]_i_12_n_0\,
-      O => \chan3[0]_i_3_n_0\
-    );
-\chan3[0]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \chan3[0]_i_4_n_0\
-    );
-\chan3[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(3),
-      I1 => chan3_reg(3),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[0]_i_5_n_0\
-    );
-\chan3[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(2),
-      I1 => chan3_reg(2),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[0]_i_6_n_0\
-    );
-\chan3[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(1),
-      I1 => chan3_reg(1),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[0]_i_7_n_0\
-    );
-\chan3[0]_i_8\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(0),
-      I1 => chan3_reg(0),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[0]_i_8_n_0\
-    );
-\chan3[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan3_reg(12),
-      I1 => chan3_reg(13),
-      I2 => chan3_reg(14),
-      I3 => chan3_reg(15),
-      I4 => \chan3[0]_i_13_n_0\,
-      O => \chan3[0]_i_9_n_0\
-    );
-\chan3[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(15),
-      I1 => chan3_reg(15),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[12]_i_2_n_0\
-    );
-\chan3[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(14),
-      I1 => chan3_reg(14),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[12]_i_3_n_0\
-    );
-\chan3[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(13),
-      I1 => chan3_reg(13),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[12]_i_4_n_0\
-    );
-\chan3[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(12),
-      I1 => chan3_reg(12),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[12]_i_5_n_0\
-    );
-\chan3[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(19),
-      I1 => chan3_reg(19),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[16]_i_2_n_0\
-    );
-\chan3[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(18),
-      I1 => chan3_reg(18),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[16]_i_3_n_0\
-    );
-\chan3[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(17),
-      I1 => chan3_reg(17),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[16]_i_4_n_0\
-    );
-\chan3[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(16),
-      I1 => chan3_reg(16),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[16]_i_5_n_0\
-    );
-\chan3[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(23),
-      I1 => chan3_reg(23),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[20]_i_2_n_0\
-    );
-\chan3[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(22),
-      I1 => chan3_reg(22),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[20]_i_3_n_0\
-    );
-\chan3[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(21),
-      I1 => chan3_reg(21),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[20]_i_4_n_0\
-    );
-\chan3[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(20),
-      I1 => chan3_reg(20),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[20]_i_5_n_0\
-    );
-\chan3[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(27),
-      I1 => chan3_reg(27),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[24]_i_2_n_0\
-    );
-\chan3[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(26),
-      I1 => chan3_reg(26),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[24]_i_3_n_0\
-    );
-\chan3[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(25),
-      I1 => chan3_reg(25),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[24]_i_4_n_0\
-    );
-\chan3[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(24),
-      I1 => chan3_reg(24),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[24]_i_5_n_0\
-    );
-\chan3[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(31),
-      I1 => chan3_reg(31),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[28]_i_2_n_0\
-    );
-\chan3[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(30),
-      I1 => chan3_reg(30),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[28]_i_3_n_0\
-    );
-\chan3[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(29),
-      I1 => chan3_reg(29),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[28]_i_4_n_0\
-    );
-\chan3[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(28),
-      I1 => chan3_reg(28),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[28]_i_5_n_0\
-    );
-\chan3[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(7),
-      I1 => chan3_reg(7),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[4]_i_2_n_0\
-    );
-\chan3[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(6),
-      I1 => chan3_reg(6),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[4]_i_3_n_0\
-    );
-\chan3[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(5),
-      I1 => chan3_reg(5),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[4]_i_4_n_0\
-    );
-\chan3[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(4),
-      I1 => chan3_reg(4),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[4]_i_5_n_0\
-    );
-\chan3[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(11),
-      I1 => chan3_reg(11),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[8]_i_2_n_0\
-    );
-\chan3[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(10),
-      I1 => chan3_reg(10),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[8]_i_3_n_0\
-    );
-\chan3[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(9),
-      I1 => chan3_reg(9),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[8]_i_4_n_0\
-    );
-\chan3[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan3_reg[31]_0\(8),
-      I1 => chan3_reg(8),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan3[8]_i_5_n_0\
-    );
-\chan3_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[0]_i_2_n_7\,
-      Q => chan3_reg(0),
-      R => \^clear\
-    );
-\chan3_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan3_reg[0]_i_2_n_0\,
-      CO(2) => \chan3_reg[0]_i_2_n_1\,
-      CO(1) => \chan3_reg[0]_i_2_n_2\,
-      CO(0) => \chan3_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[0]_i_2_n_4\,
-      O(2) => \chan3_reg[0]_i_2_n_5\,
-      O(1) => \chan3_reg[0]_i_2_n_6\,
-      O(0) => \chan3_reg[0]_i_2_n_7\,
-      S(3) => \chan3[0]_i_5_n_0\,
-      S(2) => \chan3[0]_i_6_n_0\,
-      S(1) => \chan3[0]_i_7_n_0\,
-      S(0) => \chan3[0]_i_8_n_0\
-    );
-\chan3_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[8]_i_1_n_5\,
-      Q => chan3_reg(10),
-      R => \^clear\
-    );
-\chan3_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[8]_i_1_n_4\,
-      Q => chan3_reg(11),
-      R => \^clear\
-    );
-\chan3_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[12]_i_1_n_7\,
-      Q => chan3_reg(12),
-      R => \^clear\
-    );
-\chan3_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[8]_i_1_n_0\,
-      CO(3) => \chan3_reg[12]_i_1_n_0\,
-      CO(2) => \chan3_reg[12]_i_1_n_1\,
-      CO(1) => \chan3_reg[12]_i_1_n_2\,
-      CO(0) => \chan3_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[12]_i_1_n_4\,
-      O(2) => \chan3_reg[12]_i_1_n_5\,
-      O(1) => \chan3_reg[12]_i_1_n_6\,
-      O(0) => \chan3_reg[12]_i_1_n_7\,
-      S(3) => \chan3[12]_i_2_n_0\,
-      S(2) => \chan3[12]_i_3_n_0\,
-      S(1) => \chan3[12]_i_4_n_0\,
-      S(0) => \chan3[12]_i_5_n_0\
-    );
-\chan3_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[12]_i_1_n_6\,
-      Q => chan3_reg(13),
-      R => \^clear\
-    );
-\chan3_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[12]_i_1_n_5\,
-      Q => chan3_reg(14),
-      R => \^clear\
-    );
-\chan3_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[12]_i_1_n_4\,
-      Q => chan3_reg(15),
-      R => \^clear\
-    );
-\chan3_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[16]_i_1_n_7\,
-      Q => chan3_reg(16),
-      R => \^clear\
-    );
-\chan3_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[12]_i_1_n_0\,
-      CO(3) => \chan3_reg[16]_i_1_n_0\,
-      CO(2) => \chan3_reg[16]_i_1_n_1\,
-      CO(1) => \chan3_reg[16]_i_1_n_2\,
-      CO(0) => \chan3_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[16]_i_1_n_4\,
-      O(2) => \chan3_reg[16]_i_1_n_5\,
-      O(1) => \chan3_reg[16]_i_1_n_6\,
-      O(0) => \chan3_reg[16]_i_1_n_7\,
-      S(3) => \chan3[16]_i_2_n_0\,
-      S(2) => \chan3[16]_i_3_n_0\,
-      S(1) => \chan3[16]_i_4_n_0\,
-      S(0) => \chan3[16]_i_5_n_0\
-    );
-\chan3_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[16]_i_1_n_6\,
-      Q => chan3_reg(17),
-      R => \^clear\
-    );
-\chan3_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[16]_i_1_n_5\,
-      Q => chan3_reg(18),
-      R => \^clear\
-    );
-\chan3_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[16]_i_1_n_4\,
-      Q => chan3_reg(19),
-      R => \^clear\
-    );
-\chan3_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[0]_i_2_n_6\,
-      Q => chan3_reg(1),
-      R => \^clear\
-    );
-\chan3_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[20]_i_1_n_7\,
-      Q => chan3_reg(20),
-      R => \^clear\
-    );
-\chan3_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[16]_i_1_n_0\,
-      CO(3) => \chan3_reg[20]_i_1_n_0\,
-      CO(2) => \chan3_reg[20]_i_1_n_1\,
-      CO(1) => \chan3_reg[20]_i_1_n_2\,
-      CO(0) => \chan3_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[20]_i_1_n_4\,
-      O(2) => \chan3_reg[20]_i_1_n_5\,
-      O(1) => \chan3_reg[20]_i_1_n_6\,
-      O(0) => \chan3_reg[20]_i_1_n_7\,
-      S(3) => \chan3[20]_i_2_n_0\,
-      S(2) => \chan3[20]_i_3_n_0\,
-      S(1) => \chan3[20]_i_4_n_0\,
-      S(0) => \chan3[20]_i_5_n_0\
-    );
-\chan3_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[20]_i_1_n_6\,
-      Q => chan3_reg(21),
-      R => \^clear\
-    );
-\chan3_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[20]_i_1_n_5\,
-      Q => chan3_reg(22),
-      R => \^clear\
-    );
-\chan3_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[20]_i_1_n_4\,
-      Q => chan3_reg(23),
-      R => \^clear\
-    );
-\chan3_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[24]_i_1_n_7\,
-      Q => chan3_reg(24),
-      R => \^clear\
-    );
-\chan3_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[20]_i_1_n_0\,
-      CO(3) => \chan3_reg[24]_i_1_n_0\,
-      CO(2) => \chan3_reg[24]_i_1_n_1\,
-      CO(1) => \chan3_reg[24]_i_1_n_2\,
-      CO(0) => \chan3_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[24]_i_1_n_4\,
-      O(2) => \chan3_reg[24]_i_1_n_5\,
-      O(1) => \chan3_reg[24]_i_1_n_6\,
-      O(0) => \chan3_reg[24]_i_1_n_7\,
-      S(3) => \chan3[24]_i_2_n_0\,
-      S(2) => \chan3[24]_i_3_n_0\,
-      S(1) => \chan3[24]_i_4_n_0\,
-      S(0) => \chan3[24]_i_5_n_0\
-    );
-\chan3_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[24]_i_1_n_6\,
-      Q => chan3_reg(25),
-      R => \^clear\
-    );
-\chan3_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[24]_i_1_n_5\,
-      Q => chan3_reg(26),
-      R => \^clear\
-    );
-\chan3_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[24]_i_1_n_4\,
-      Q => chan3_reg(27),
-      R => \^clear\
-    );
-\chan3_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[28]_i_1_n_7\,
-      Q => chan3_reg(28),
-      R => \^clear\
-    );
-\chan3_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan3_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan3_reg[28]_i_1_n_1\,
-      CO(1) => \chan3_reg[28]_i_1_n_2\,
-      CO(0) => \chan3_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[28]_i_1_n_4\,
-      O(2) => \chan3_reg[28]_i_1_n_5\,
-      O(1) => \chan3_reg[28]_i_1_n_6\,
-      O(0) => \chan3_reg[28]_i_1_n_7\,
-      S(3) => \chan3[28]_i_2_n_0\,
-      S(2) => \chan3[28]_i_3_n_0\,
-      S(1) => \chan3[28]_i_4_n_0\,
-      S(0) => \chan3[28]_i_5_n_0\
-    );
-\chan3_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[28]_i_1_n_6\,
-      Q => chan3_reg(29),
-      R => \^clear\
-    );
-\chan3_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[0]_i_2_n_5\,
-      Q => chan3_reg(2),
-      R => \^clear\
-    );
-\chan3_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[28]_i_1_n_5\,
-      Q => chan3_reg(30),
-      R => \^clear\
-    );
-\chan3_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[28]_i_1_n_4\,
-      Q => chan3_reg(31),
-      R => \^clear\
-    );
-\chan3_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[0]_i_2_n_4\,
-      Q => chan3_reg(3),
-      R => \^clear\
-    );
-\chan3_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[4]_i_1_n_7\,
-      Q => chan3_reg(4),
-      R => \^clear\
-    );
-\chan3_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[0]_i_2_n_0\,
-      CO(3) => \chan3_reg[4]_i_1_n_0\,
-      CO(2) => \chan3_reg[4]_i_1_n_1\,
-      CO(1) => \chan3_reg[4]_i_1_n_2\,
-      CO(0) => \chan3_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[4]_i_1_n_4\,
-      O(2) => \chan3_reg[4]_i_1_n_5\,
-      O(1) => \chan3_reg[4]_i_1_n_6\,
-      O(0) => \chan3_reg[4]_i_1_n_7\,
-      S(3) => \chan3[4]_i_2_n_0\,
-      S(2) => \chan3[4]_i_3_n_0\,
-      S(1) => \chan3[4]_i_4_n_0\,
-      S(0) => \chan3[4]_i_5_n_0\
-    );
-\chan3_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[4]_i_1_n_6\,
-      Q => chan3_reg(5),
-      R => \^clear\
-    );
-\chan3_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[4]_i_1_n_5\,
-      Q => chan3_reg(6),
-      R => \^clear\
-    );
-\chan3_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[4]_i_1_n_4\,
-      Q => chan3_reg(7),
-      R => \^clear\
-    );
-\chan3_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[8]_i_1_n_7\,
-      Q => chan3_reg(8),
-      R => \^clear\
-    );
-\chan3_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan3_reg[4]_i_1_n_0\,
-      CO(3) => \chan3_reg[8]_i_1_n_0\,
-      CO(2) => \chan3_reg[8]_i_1_n_1\,
-      CO(1) => \chan3_reg[8]_i_1_n_2\,
-      CO(0) => \chan3_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan3_reg[8]_i_1_n_4\,
-      O(2) => \chan3_reg[8]_i_1_n_5\,
-      O(1) => \chan3_reg[8]_i_1_n_6\,
-      O(0) => \chan3_reg[8]_i_1_n_7\,
-      S(3) => \chan3[8]_i_2_n_0\,
-      S(2) => \chan3[8]_i_3_n_0\,
-      S(1) => \chan3[8]_i_4_n_0\,
-      S(0) => \chan3[8]_i_5_n_0\
-    );
-\chan3_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan3[0]_i_1_n_0\,
-      D => \chan3_reg[8]_i_1_n_6\,
-      Q => chan3_reg(9),
-      R => \^clear\
-    );
-\chan4[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FF40000000000000"
-    )
-        port map (
-      I0 => \chan4[0]_i_3_n_0\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan3[0]_i_4_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \chan4[0]_i_1_n_0\
-    );
-\chan4[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan4_reg(28),
-      I1 => chan4_reg(29),
-      I2 => chan4_reg(30),
-      I3 => chan4_reg(31),
-      I4 => \chan4[0]_i_14_n_0\,
-      O => \chan4[0]_i_10_n_0\
-    );
-\chan4[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan4_reg(18),
-      I1 => chan4_reg(19),
-      I2 => chan4_reg(16),
-      I3 => chan4_reg(17),
-      I4 => \chan4[0]_i_15_n_0\,
-      O => \chan4[0]_i_11_n_0\
-    );
-\chan4[0]_i_12\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan4_reg(11),
-      I1 => chan4_reg(10),
-      I2 => chan4_reg(9),
-      I3 => chan4_reg(8),
-      O => \chan4[0]_i_12_n_0\
-    );
-\chan4[0]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan4_reg(7),
-      I1 => chan4_reg(6),
-      I2 => chan4_reg(5),
-      I3 => chan4_reg(4),
-      O => \chan4[0]_i_13_n_0\
-    );
-\chan4[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan4_reg(27),
-      I1 => chan4_reg(26),
-      I2 => chan4_reg(25),
-      I3 => chan4_reg(24),
-      O => \chan4[0]_i_14_n_0\
-    );
-\chan4[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan4_reg(23),
-      I1 => chan4_reg(22),
-      I2 => chan4_reg(21),
-      I3 => chan4_reg(20),
-      O => \chan4[0]_i_15_n_0\
-    );
-\chan4[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan4[0]_i_8_n_0\,
-      I1 => \chan4[0]_i_9_n_0\,
-      I2 => \chan4[0]_i_10_n_0\,
-      I3 => \chan4[0]_i_11_n_0\,
-      O => \chan4[0]_i_3_n_0\
-    );
-\chan4[0]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(3),
-      I1 => chan4_reg(3),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[0]_i_4_n_0\
-    );
-\chan4[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(2),
-      I1 => chan4_reg(2),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[0]_i_5_n_0\
-    );
-\chan4[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(1),
-      I1 => chan4_reg(1),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[0]_i_6_n_0\
-    );
-\chan4[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(0),
-      I1 => chan4_reg(0),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[0]_i_7_n_0\
-    );
-\chan4[0]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan4_reg(12),
-      I1 => chan4_reg(13),
-      I2 => chan4_reg(14),
-      I3 => chan4_reg(15),
-      I4 => \chan4[0]_i_12_n_0\,
-      O => \chan4[0]_i_8_n_0\
-    );
-\chan4[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan4_reg(2),
-      I1 => chan4_reg(3),
-      I2 => chan4_reg(0),
-      I3 => chan4_reg(1),
-      I4 => \chan4[0]_i_13_n_0\,
-      O => \chan4[0]_i_9_n_0\
-    );
-\chan4[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(15),
-      I1 => chan4_reg(15),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[12]_i_2_n_0\
-    );
-\chan4[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(14),
-      I1 => chan4_reg(14),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[12]_i_3_n_0\
-    );
-\chan4[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(13),
-      I1 => chan4_reg(13),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[12]_i_4_n_0\
-    );
-\chan4[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(12),
-      I1 => chan4_reg(12),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[12]_i_5_n_0\
-    );
-\chan4[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(19),
-      I1 => chan4_reg(19),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[16]_i_2_n_0\
-    );
-\chan4[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(18),
-      I1 => chan4_reg(18),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[16]_i_3_n_0\
-    );
-\chan4[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(17),
-      I1 => chan4_reg(17),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[16]_i_4_n_0\
-    );
-\chan4[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(16),
-      I1 => chan4_reg(16),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[16]_i_5_n_0\
-    );
-\chan4[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(23),
-      I1 => chan4_reg(23),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[20]_i_2_n_0\
-    );
-\chan4[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(22),
-      I1 => chan4_reg(22),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[20]_i_3_n_0\
-    );
-\chan4[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(21),
-      I1 => chan4_reg(21),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[20]_i_4_n_0\
-    );
-\chan4[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(20),
-      I1 => chan4_reg(20),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[20]_i_5_n_0\
-    );
-\chan4[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(27),
-      I1 => chan4_reg(27),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[24]_i_2_n_0\
-    );
-\chan4[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(26),
-      I1 => chan4_reg(26),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[24]_i_3_n_0\
-    );
-\chan4[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(25),
-      I1 => chan4_reg(25),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[24]_i_4_n_0\
-    );
-\chan4[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(24),
-      I1 => chan4_reg(24),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[24]_i_5_n_0\
-    );
-\chan4[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(31),
-      I1 => chan4_reg(31),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[28]_i_2_n_0\
-    );
-\chan4[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(30),
-      I1 => chan4_reg(30),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[28]_i_3_n_0\
-    );
-\chan4[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(29),
-      I1 => chan4_reg(29),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[28]_i_4_n_0\
-    );
-\chan4[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(28),
-      I1 => chan4_reg(28),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan4[28]_i_5_n_0\
-    );
-\chan4[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(7),
-      I1 => chan4_reg(7),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[4]_i_2_n_0\
-    );
-\chan4[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(6),
-      I1 => chan4_reg(6),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[4]_i_3_n_0\
-    );
-\chan4[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(5),
-      I1 => chan4_reg(5),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[4]_i_4_n_0\
-    );
-\chan4[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(4),
-      I1 => chan4_reg(4),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[4]_i_5_n_0\
-    );
-\chan4[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(11),
-      I1 => chan4_reg(11),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[8]_i_2_n_0\
-    );
-\chan4[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(10),
-      I1 => chan4_reg(10),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[8]_i_3_n_0\
-    );
-\chan4[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(9),
-      I1 => chan4_reg(9),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[8]_i_4_n_0\
-    );
-\chan4[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan4_reg[31]_0\(8),
-      I1 => chan4_reg(8),
-      I2 => \dec_reg_reg_rep__1_n_0\,
-      O => \chan4[8]_i_5_n_0\
-    );
-\chan4_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[0]_i_2_n_7\,
-      Q => chan4_reg(0),
-      R => \^clear\
-    );
-\chan4_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan4_reg[0]_i_2_n_0\,
-      CO(2) => \chan4_reg[0]_i_2_n_1\,
-      CO(1) => \chan4_reg[0]_i_2_n_2\,
-      CO(0) => \chan4_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan4_reg[0]_i_2_n_4\,
-      O(2) => \chan4_reg[0]_i_2_n_5\,
-      O(1) => \chan4_reg[0]_i_2_n_6\,
-      O(0) => \chan4_reg[0]_i_2_n_7\,
-      S(3) => \chan4[0]_i_4_n_0\,
-      S(2) => \chan4[0]_i_5_n_0\,
-      S(1) => \chan4[0]_i_6_n_0\,
-      S(0) => \chan4[0]_i_7_n_0\
-    );
-\chan4_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[8]_i_1_n_5\,
-      Q => chan4_reg(10),
-      R => \^clear\
-    );
-\chan4_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[8]_i_1_n_4\,
-      Q => chan4_reg(11),
-      R => \^clear\
-    );
-\chan4_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[12]_i_1_n_7\,
-      Q => chan4_reg(12),
-      R => \^clear\
-    );
-\chan4_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[8]_i_1_n_0\,
-      CO(3) => \chan4_reg[12]_i_1_n_0\,
-      CO(2) => \chan4_reg[12]_i_1_n_1\,
-      CO(1) => \chan4_reg[12]_i_1_n_2\,
-      CO(0) => \chan4_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan4_reg[12]_i_1_n_4\,
-      O(2) => \chan4_reg[12]_i_1_n_5\,
-      O(1) => \chan4_reg[12]_i_1_n_6\,
-      O(0) => \chan4_reg[12]_i_1_n_7\,
-      S(3) => \chan4[12]_i_2_n_0\,
-      S(2) => \chan4[12]_i_3_n_0\,
-      S(1) => \chan4[12]_i_4_n_0\,
-      S(0) => \chan4[12]_i_5_n_0\
-    );
-\chan4_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[12]_i_1_n_6\,
-      Q => chan4_reg(13),
-      R => \^clear\
-    );
-\chan4_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[12]_i_1_n_5\,
-      Q => chan4_reg(14),
-      R => \^clear\
-    );
-\chan4_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[12]_i_1_n_4\,
-      Q => chan4_reg(15),
-      R => \^clear\
-    );
-\chan4_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[16]_i_1_n_7\,
-      Q => chan4_reg(16),
-      R => \^clear\
-    );
-\chan4_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[12]_i_1_n_0\,
-      CO(3) => \chan4_reg[16]_i_1_n_0\,
-      CO(2) => \chan4_reg[16]_i_1_n_1\,
-      CO(1) => \chan4_reg[16]_i_1_n_2\,
-      CO(0) => \chan4_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan4_reg[16]_i_1_n_4\,
-      O(2) => \chan4_reg[16]_i_1_n_5\,
-      O(1) => \chan4_reg[16]_i_1_n_6\,
-      O(0) => \chan4_reg[16]_i_1_n_7\,
-      S(3) => \chan4[16]_i_2_n_0\,
-      S(2) => \chan4[16]_i_3_n_0\,
-      S(1) => \chan4[16]_i_4_n_0\,
-      S(0) => \chan4[16]_i_5_n_0\
-    );
-\chan4_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[16]_i_1_n_6\,
-      Q => chan4_reg(17),
-      R => \^clear\
-    );
-\chan4_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[16]_i_1_n_5\,
-      Q => chan4_reg(18),
-      R => \^clear\
-    );
-\chan4_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[16]_i_1_n_4\,
-      Q => chan4_reg(19),
-      R => \^clear\
-    );
-\chan4_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[0]_i_2_n_6\,
-      Q => chan4_reg(1),
-      R => \^clear\
-    );
-\chan4_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[20]_i_1_n_7\,
-      Q => chan4_reg(20),
-      R => \^clear\
-    );
-\chan4_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[16]_i_1_n_0\,
-      CO(3) => \chan4_reg[20]_i_1_n_0\,
-      CO(2) => \chan4_reg[20]_i_1_n_1\,
-      CO(1) => \chan4_reg[20]_i_1_n_2\,
-      CO(0) => \chan4_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan4_reg[20]_i_1_n_4\,
-      O(2) => \chan4_reg[20]_i_1_n_5\,
-      O(1) => \chan4_reg[20]_i_1_n_6\,
-      O(0) => \chan4_reg[20]_i_1_n_7\,
-      S(3) => \chan4[20]_i_2_n_0\,
-      S(2) => \chan4[20]_i_3_n_0\,
-      S(1) => \chan4[20]_i_4_n_0\,
-      S(0) => \chan4[20]_i_5_n_0\
-    );
-\chan4_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[20]_i_1_n_6\,
-      Q => chan4_reg(21),
-      R => \^clear\
-    );
-\chan4_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[20]_i_1_n_5\,
-      Q => chan4_reg(22),
-      R => \^clear\
-    );
-\chan4_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[20]_i_1_n_4\,
-      Q => chan4_reg(23),
-      R => \^clear\
-    );
-\chan4_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[24]_i_1_n_7\,
-      Q => chan4_reg(24),
-      R => \^clear\
-    );
-\chan4_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[20]_i_1_n_0\,
-      CO(3) => \chan4_reg[24]_i_1_n_0\,
-      CO(2) => \chan4_reg[24]_i_1_n_1\,
-      CO(1) => \chan4_reg[24]_i_1_n_2\,
-      CO(0) => \chan4_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan4_reg[24]_i_1_n_4\,
-      O(2) => \chan4_reg[24]_i_1_n_5\,
-      O(1) => \chan4_reg[24]_i_1_n_6\,
-      O(0) => \chan4_reg[24]_i_1_n_7\,
-      S(3) => \chan4[24]_i_2_n_0\,
-      S(2) => \chan4[24]_i_3_n_0\,
-      S(1) => \chan4[24]_i_4_n_0\,
-      S(0) => \chan4[24]_i_5_n_0\
-    );
-\chan4_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[24]_i_1_n_6\,
-      Q => chan4_reg(25),
-      R => \^clear\
-    );
-\chan4_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[24]_i_1_n_5\,
-      Q => chan4_reg(26),
-      R => \^clear\
-    );
-\chan4_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[24]_i_1_n_4\,
-      Q => chan4_reg(27),
-      R => \^clear\
-    );
-\chan4_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[28]_i_1_n_7\,
-      Q => chan4_reg(28),
-      R => \^clear\
-    );
-\chan4_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan4_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan4_reg[28]_i_1_n_1\,
-      CO(1) => \chan4_reg[28]_i_1_n_2\,
-      CO(0) => \chan4_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan4_reg[28]_i_1_n_4\,
-      O(2) => \chan4_reg[28]_i_1_n_5\,
-      O(1) => \chan4_reg[28]_i_1_n_6\,
-      O(0) => \chan4_reg[28]_i_1_n_7\,
-      S(3) => \chan4[28]_i_2_n_0\,
-      S(2) => \chan4[28]_i_3_n_0\,
-      S(1) => \chan4[28]_i_4_n_0\,
-      S(0) => \chan4[28]_i_5_n_0\
-    );
-\chan4_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[28]_i_1_n_6\,
-      Q => chan4_reg(29),
-      R => \^clear\
-    );
-\chan4_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[0]_i_2_n_5\,
-      Q => chan4_reg(2),
-      R => \^clear\
-    );
-\chan4_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[28]_i_1_n_5\,
-      Q => chan4_reg(30),
-      R => \^clear\
-    );
-\chan4_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[28]_i_1_n_4\,
-      Q => chan4_reg(31),
-      R => \^clear\
-    );
-\chan4_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[0]_i_2_n_4\,
-      Q => chan4_reg(3),
-      R => \^clear\
-    );
-\chan4_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[4]_i_1_n_7\,
-      Q => chan4_reg(4),
-      R => \^clear\
-    );
-\chan4_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[0]_i_2_n_0\,
-      CO(3) => \chan4_reg[4]_i_1_n_0\,
-      CO(2) => \chan4_reg[4]_i_1_n_1\,
-      CO(1) => \chan4_reg[4]_i_1_n_2\,
-      CO(0) => \chan4_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan4_reg[4]_i_1_n_4\,
-      O(2) => \chan4_reg[4]_i_1_n_5\,
-      O(1) => \chan4_reg[4]_i_1_n_6\,
-      O(0) => \chan4_reg[4]_i_1_n_7\,
-      S(3) => \chan4[4]_i_2_n_0\,
-      S(2) => \chan4[4]_i_3_n_0\,
-      S(1) => \chan4[4]_i_4_n_0\,
-      S(0) => \chan4[4]_i_5_n_0\
-    );
-\chan4_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[4]_i_1_n_6\,
-      Q => chan4_reg(5),
-      R => \^clear\
-    );
-\chan4_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[4]_i_1_n_5\,
-      Q => chan4_reg(6),
-      R => \^clear\
-    );
-\chan4_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[4]_i_1_n_4\,
-      Q => chan4_reg(7),
-      R => \^clear\
-    );
-\chan4_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[8]_i_1_n_7\,
-      Q => chan4_reg(8),
-      R => \^clear\
-    );
-\chan4_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan4_reg[4]_i_1_n_0\,
-      CO(3) => \chan4_reg[8]_i_1_n_0\,
-      CO(2) => \chan4_reg[8]_i_1_n_1\,
-      CO(1) => \chan4_reg[8]_i_1_n_2\,
-      CO(0) => \chan4_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__1_n_0\,
-      DI(2) => \dec_reg_reg_rep__1_n_0\,
-      DI(1) => \dec_reg_reg_rep__1_n_0\,
-      DI(0) => \dec_reg_reg_rep__1_n_0\,
-      O(3) => \chan4_reg[8]_i_1_n_4\,
-      O(2) => \chan4_reg[8]_i_1_n_5\,
-      O(1) => \chan4_reg[8]_i_1_n_6\,
-      O(0) => \chan4_reg[8]_i_1_n_7\,
-      S(3) => \chan4[8]_i_2_n_0\,
-      S(2) => \chan4[8]_i_3_n_0\,
-      S(1) => \chan4[8]_i_4_n_0\,
-      S(0) => \chan4[8]_i_5_n_0\
-    );
-\chan4_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan4[0]_i_1_n_0\,
-      D => \chan4_reg[8]_i_1_n_6\,
-      Q => chan4_reg(9),
-      R => \^clear\
-    );
-\chan5[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FF400000"
-    )
-        port map (
-      I0 => \chan5[0]_i_3_n_0\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan5[0]_i_4_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \chan5[0]_i_1_n_0\
-    );
-\chan5[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan5_reg(2),
-      I1 => chan5_reg(3),
-      I2 => chan5_reg(0),
-      I3 => chan5_reg(1),
-      I4 => \chan5[0]_i_14_n_0\,
-      O => \chan5[0]_i_10_n_0\
-    );
-\chan5[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan5_reg(28),
-      I1 => chan5_reg(29),
-      I2 => chan5_reg(30),
-      I3 => chan5_reg(31),
-      I4 => \chan5[0]_i_15_n_0\,
-      O => \chan5[0]_i_11_n_0\
-    );
-\chan5[0]_i_12\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan5_reg(18),
-      I1 => chan5_reg(19),
-      I2 => chan5_reg(16),
-      I3 => chan5_reg(17),
-      I4 => \chan5[0]_i_16_n_0\,
-      O => \chan5[0]_i_12_n_0\
-    );
-\chan5[0]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan5_reg(11),
-      I1 => chan5_reg(10),
-      I2 => chan5_reg(9),
-      I3 => chan5_reg(8),
-      O => \chan5[0]_i_13_n_0\
-    );
-\chan5[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan5_reg(7),
-      I1 => chan5_reg(6),
-      I2 => chan5_reg(5),
-      I3 => chan5_reg(4),
-      O => \chan5[0]_i_14_n_0\
-    );
-\chan5[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan5_reg(27),
-      I1 => chan5_reg(26),
-      I2 => chan5_reg(25),
-      I3 => chan5_reg(24),
-      O => \chan5[0]_i_15_n_0\
-    );
-\chan5[0]_i_16\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan5_reg(23),
-      I1 => chan5_reg(22),
-      I2 => chan5_reg(21),
-      I3 => chan5_reg(20),
-      O => \chan5[0]_i_16_n_0\
-    );
-\chan5[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan5[0]_i_9_n_0\,
-      I1 => \chan5[0]_i_10_n_0\,
-      I2 => \chan5[0]_i_11_n_0\,
-      I3 => \chan5[0]_i_12_n_0\,
-      O => \chan5[0]_i_3_n_0\
-    );
-\chan5[0]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      O => \chan5[0]_i_4_n_0\
-    );
-\chan5[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(3),
-      I1 => chan5_reg(3),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[0]_i_5_n_0\
-    );
-\chan5[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(2),
-      I1 => chan5_reg(2),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[0]_i_6_n_0\
-    );
-\chan5[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(1),
-      I1 => chan5_reg(1),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[0]_i_7_n_0\
-    );
-\chan5[0]_i_8\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(0),
-      I1 => chan5_reg(0),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[0]_i_8_n_0\
-    );
-\chan5[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan5_reg(12),
-      I1 => chan5_reg(13),
-      I2 => chan5_reg(14),
-      I3 => chan5_reg(15),
-      I4 => \chan5[0]_i_13_n_0\,
-      O => \chan5[0]_i_9_n_0\
-    );
-\chan5[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(15),
-      I1 => chan5_reg(15),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[12]_i_2_n_0\
-    );
-\chan5[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(14),
-      I1 => chan5_reg(14),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[12]_i_3_n_0\
-    );
-\chan5[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(13),
-      I1 => chan5_reg(13),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[12]_i_4_n_0\
-    );
-\chan5[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(12),
-      I1 => chan5_reg(12),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[12]_i_5_n_0\
-    );
-\chan5[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(19),
-      I1 => chan5_reg(19),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[16]_i_2_n_0\
-    );
-\chan5[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(18),
-      I1 => chan5_reg(18),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[16]_i_3_n_0\
-    );
-\chan5[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(17),
-      I1 => chan5_reg(17),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[16]_i_4_n_0\
-    );
-\chan5[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(16),
-      I1 => chan5_reg(16),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[16]_i_5_n_0\
-    );
-\chan5[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(23),
-      I1 => chan5_reg(23),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[20]_i_2_n_0\
-    );
-\chan5[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(22),
-      I1 => chan5_reg(22),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[20]_i_3_n_0\
-    );
-\chan5[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(21),
-      I1 => chan5_reg(21),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[20]_i_4_n_0\
-    );
-\chan5[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(20),
-      I1 => chan5_reg(20),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[20]_i_5_n_0\
-    );
-\chan5[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(27),
-      I1 => chan5_reg(27),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[24]_i_2_n_0\
-    );
-\chan5[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(26),
-      I1 => chan5_reg(26),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[24]_i_3_n_0\
-    );
-\chan5[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(25),
-      I1 => chan5_reg(25),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[24]_i_4_n_0\
-    );
-\chan5[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(24),
-      I1 => chan5_reg(24),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[24]_i_5_n_0\
-    );
-\chan5[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(31),
-      I1 => chan5_reg(31),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[28]_i_2_n_0\
-    );
-\chan5[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(30),
-      I1 => chan5_reg(30),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[28]_i_3_n_0\
-    );
-\chan5[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(29),
-      I1 => chan5_reg(29),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[28]_i_4_n_0\
-    );
-\chan5[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(28),
-      I1 => chan5_reg(28),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[28]_i_5_n_0\
-    );
-\chan5[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(7),
-      I1 => chan5_reg(7),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[4]_i_2_n_0\
-    );
-\chan5[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(6),
-      I1 => chan5_reg(6),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[4]_i_3_n_0\
-    );
-\chan5[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(5),
-      I1 => chan5_reg(5),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[4]_i_4_n_0\
-    );
-\chan5[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(4),
-      I1 => chan5_reg(4),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[4]_i_5_n_0\
-    );
-\chan5[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(11),
-      I1 => chan5_reg(11),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[8]_i_2_n_0\
-    );
-\chan5[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(10),
-      I1 => chan5_reg(10),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[8]_i_3_n_0\
-    );
-\chan5[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(9),
-      I1 => chan5_reg(9),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[8]_i_4_n_0\
-    );
-\chan5[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan5_reg[31]_0\(8),
-      I1 => chan5_reg(8),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan5[8]_i_5_n_0\
-    );
-\chan5_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[0]_i_2_n_7\,
-      Q => chan5_reg(0),
-      R => \^clear\
-    );
-\chan5_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan5_reg[0]_i_2_n_0\,
-      CO(2) => \chan5_reg[0]_i_2_n_1\,
-      CO(1) => \chan5_reg[0]_i_2_n_2\,
-      CO(0) => \chan5_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[0]_i_2_n_4\,
-      O(2) => \chan5_reg[0]_i_2_n_5\,
-      O(1) => \chan5_reg[0]_i_2_n_6\,
-      O(0) => \chan5_reg[0]_i_2_n_7\,
-      S(3) => \chan5[0]_i_5_n_0\,
-      S(2) => \chan5[0]_i_6_n_0\,
-      S(1) => \chan5[0]_i_7_n_0\,
-      S(0) => \chan5[0]_i_8_n_0\
-    );
-\chan5_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[8]_i_1_n_5\,
-      Q => chan5_reg(10),
-      R => \^clear\
-    );
-\chan5_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[8]_i_1_n_4\,
-      Q => chan5_reg(11),
-      R => \^clear\
-    );
-\chan5_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[12]_i_1_n_7\,
-      Q => chan5_reg(12),
-      R => \^clear\
-    );
-\chan5_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[8]_i_1_n_0\,
-      CO(3) => \chan5_reg[12]_i_1_n_0\,
-      CO(2) => \chan5_reg[12]_i_1_n_1\,
-      CO(1) => \chan5_reg[12]_i_1_n_2\,
-      CO(0) => \chan5_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[12]_i_1_n_4\,
-      O(2) => \chan5_reg[12]_i_1_n_5\,
-      O(1) => \chan5_reg[12]_i_1_n_6\,
-      O(0) => \chan5_reg[12]_i_1_n_7\,
-      S(3) => \chan5[12]_i_2_n_0\,
-      S(2) => \chan5[12]_i_3_n_0\,
-      S(1) => \chan5[12]_i_4_n_0\,
-      S(0) => \chan5[12]_i_5_n_0\
-    );
-\chan5_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[12]_i_1_n_6\,
-      Q => chan5_reg(13),
-      R => \^clear\
-    );
-\chan5_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[12]_i_1_n_5\,
-      Q => chan5_reg(14),
-      R => \^clear\
-    );
-\chan5_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[12]_i_1_n_4\,
-      Q => chan5_reg(15),
-      R => \^clear\
-    );
-\chan5_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[16]_i_1_n_7\,
-      Q => chan5_reg(16),
-      R => \^clear\
-    );
-\chan5_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[12]_i_1_n_0\,
-      CO(3) => \chan5_reg[16]_i_1_n_0\,
-      CO(2) => \chan5_reg[16]_i_1_n_1\,
-      CO(1) => \chan5_reg[16]_i_1_n_2\,
-      CO(0) => \chan5_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[16]_i_1_n_4\,
-      O(2) => \chan5_reg[16]_i_1_n_5\,
-      O(1) => \chan5_reg[16]_i_1_n_6\,
-      O(0) => \chan5_reg[16]_i_1_n_7\,
-      S(3) => \chan5[16]_i_2_n_0\,
-      S(2) => \chan5[16]_i_3_n_0\,
-      S(1) => \chan5[16]_i_4_n_0\,
-      S(0) => \chan5[16]_i_5_n_0\
-    );
-\chan5_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[16]_i_1_n_6\,
-      Q => chan5_reg(17),
-      R => \^clear\
-    );
-\chan5_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[16]_i_1_n_5\,
-      Q => chan5_reg(18),
-      R => \^clear\
-    );
-\chan5_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[16]_i_1_n_4\,
-      Q => chan5_reg(19),
-      R => \^clear\
-    );
-\chan5_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[0]_i_2_n_6\,
-      Q => chan5_reg(1),
-      R => \^clear\
-    );
-\chan5_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[20]_i_1_n_7\,
-      Q => chan5_reg(20),
-      R => \^clear\
-    );
-\chan5_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[16]_i_1_n_0\,
-      CO(3) => \chan5_reg[20]_i_1_n_0\,
-      CO(2) => \chan5_reg[20]_i_1_n_1\,
-      CO(1) => \chan5_reg[20]_i_1_n_2\,
-      CO(0) => \chan5_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[20]_i_1_n_4\,
-      O(2) => \chan5_reg[20]_i_1_n_5\,
-      O(1) => \chan5_reg[20]_i_1_n_6\,
-      O(0) => \chan5_reg[20]_i_1_n_7\,
-      S(3) => \chan5[20]_i_2_n_0\,
-      S(2) => \chan5[20]_i_3_n_0\,
-      S(1) => \chan5[20]_i_4_n_0\,
-      S(0) => \chan5[20]_i_5_n_0\
-    );
-\chan5_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[20]_i_1_n_6\,
-      Q => chan5_reg(21),
-      R => \^clear\
-    );
-\chan5_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[20]_i_1_n_5\,
-      Q => chan5_reg(22),
-      R => \^clear\
-    );
-\chan5_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[20]_i_1_n_4\,
-      Q => chan5_reg(23),
-      R => \^clear\
-    );
-\chan5_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[24]_i_1_n_7\,
-      Q => chan5_reg(24),
-      R => \^clear\
-    );
-\chan5_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[20]_i_1_n_0\,
-      CO(3) => \chan5_reg[24]_i_1_n_0\,
-      CO(2) => \chan5_reg[24]_i_1_n_1\,
-      CO(1) => \chan5_reg[24]_i_1_n_2\,
-      CO(0) => \chan5_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[24]_i_1_n_4\,
-      O(2) => \chan5_reg[24]_i_1_n_5\,
-      O(1) => \chan5_reg[24]_i_1_n_6\,
-      O(0) => \chan5_reg[24]_i_1_n_7\,
-      S(3) => \chan5[24]_i_2_n_0\,
-      S(2) => \chan5[24]_i_3_n_0\,
-      S(1) => \chan5[24]_i_4_n_0\,
-      S(0) => \chan5[24]_i_5_n_0\
-    );
-\chan5_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[24]_i_1_n_6\,
-      Q => chan5_reg(25),
-      R => \^clear\
-    );
-\chan5_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[24]_i_1_n_5\,
-      Q => chan5_reg(26),
-      R => \^clear\
-    );
-\chan5_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[24]_i_1_n_4\,
-      Q => chan5_reg(27),
-      R => \^clear\
-    );
-\chan5_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[28]_i_1_n_7\,
-      Q => chan5_reg(28),
-      R => \^clear\
-    );
-\chan5_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan5_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan5_reg[28]_i_1_n_1\,
-      CO(1) => \chan5_reg[28]_i_1_n_2\,
-      CO(0) => \chan5_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[28]_i_1_n_4\,
-      O(2) => \chan5_reg[28]_i_1_n_5\,
-      O(1) => \chan5_reg[28]_i_1_n_6\,
-      O(0) => \chan5_reg[28]_i_1_n_7\,
-      S(3) => \chan5[28]_i_2_n_0\,
-      S(2) => \chan5[28]_i_3_n_0\,
-      S(1) => \chan5[28]_i_4_n_0\,
-      S(0) => \chan5[28]_i_5_n_0\
-    );
-\chan5_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[28]_i_1_n_6\,
-      Q => chan5_reg(29),
-      R => \^clear\
-    );
-\chan5_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[0]_i_2_n_5\,
-      Q => chan5_reg(2),
-      R => \^clear\
-    );
-\chan5_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[28]_i_1_n_5\,
-      Q => chan5_reg(30),
-      R => \^clear\
-    );
-\chan5_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[28]_i_1_n_4\,
-      Q => chan5_reg(31),
-      R => \^clear\
-    );
-\chan5_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[0]_i_2_n_4\,
-      Q => chan5_reg(3),
-      R => \^clear\
-    );
-\chan5_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[4]_i_1_n_7\,
-      Q => chan5_reg(4),
-      R => \^clear\
-    );
-\chan5_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[0]_i_2_n_0\,
-      CO(3) => \chan5_reg[4]_i_1_n_0\,
-      CO(2) => \chan5_reg[4]_i_1_n_1\,
-      CO(1) => \chan5_reg[4]_i_1_n_2\,
-      CO(0) => \chan5_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[4]_i_1_n_4\,
-      O(2) => \chan5_reg[4]_i_1_n_5\,
-      O(1) => \chan5_reg[4]_i_1_n_6\,
-      O(0) => \chan5_reg[4]_i_1_n_7\,
-      S(3) => \chan5[4]_i_2_n_0\,
-      S(2) => \chan5[4]_i_3_n_0\,
-      S(1) => \chan5[4]_i_4_n_0\,
-      S(0) => \chan5[4]_i_5_n_0\
-    );
-\chan5_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[4]_i_1_n_6\,
-      Q => chan5_reg(5),
-      R => \^clear\
-    );
-\chan5_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[4]_i_1_n_5\,
-      Q => chan5_reg(6),
-      R => \^clear\
-    );
-\chan5_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[4]_i_1_n_4\,
-      Q => chan5_reg(7),
-      R => \^clear\
-    );
-\chan5_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[8]_i_1_n_7\,
-      Q => chan5_reg(8),
-      R => \^clear\
-    );
-\chan5_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan5_reg[4]_i_1_n_0\,
-      CO(3) => \chan5_reg[8]_i_1_n_0\,
-      CO(2) => \chan5_reg[8]_i_1_n_1\,
-      CO(1) => \chan5_reg[8]_i_1_n_2\,
-      CO(0) => \chan5_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan5_reg[8]_i_1_n_4\,
-      O(2) => \chan5_reg[8]_i_1_n_5\,
-      O(1) => \chan5_reg[8]_i_1_n_6\,
-      O(0) => \chan5_reg[8]_i_1_n_7\,
-      S(3) => \chan5[8]_i_2_n_0\,
-      S(2) => \chan5[8]_i_3_n_0\,
-      S(1) => \chan5[8]_i_4_n_0\,
-      S(0) => \chan5[8]_i_5_n_0\
-    );
-\chan5_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan5[0]_i_1_n_0\,
-      D => \chan5_reg[8]_i_1_n_6\,
-      Q => chan5_reg(9),
-      R => \^clear\
-    );
-\chan6[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FF40000000000000"
-    )
-        port map (
-      I0 => \chan6[0]_i_3_n_0\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan5[0]_i_4_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \chan6[0]_i_1_n_0\
-    );
-\chan6[0]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan6_reg(28),
-      I1 => chan6_reg(29),
-      I2 => chan6_reg(30),
-      I3 => chan6_reg(31),
-      I4 => \chan6[0]_i_14_n_0\,
-      O => \chan6[0]_i_10_n_0\
-    );
-\chan6[0]_i_11\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan6_reg(18),
-      I1 => chan6_reg(19),
-      I2 => chan6_reg(16),
-      I3 => chan6_reg(17),
-      I4 => \chan6[0]_i_15_n_0\,
-      O => \chan6[0]_i_11_n_0\
-    );
-\chan6[0]_i_12\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan6_reg(11),
-      I1 => chan6_reg(10),
-      I2 => chan6_reg(9),
-      I3 => chan6_reg(8),
-      O => \chan6[0]_i_12_n_0\
-    );
-\chan6[0]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan6_reg(7),
-      I1 => chan6_reg(6),
-      I2 => chan6_reg(5),
-      I3 => chan6_reg(4),
-      O => \chan6[0]_i_13_n_0\
-    );
-\chan6[0]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan6_reg(27),
-      I1 => chan6_reg(26),
-      I2 => chan6_reg(25),
-      I3 => chan6_reg(24),
-      O => \chan6[0]_i_14_n_0\
-    );
-\chan6[0]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => chan6_reg(23),
-      I1 => chan6_reg(22),
-      I2 => chan6_reg(21),
-      I3 => chan6_reg(20),
-      O => \chan6[0]_i_15_n_0\
-    );
-\chan6[0]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8000"
-    )
-        port map (
-      I0 => \chan6[0]_i_8_n_0\,
-      I1 => \chan6[0]_i_9_n_0\,
-      I2 => \chan6[0]_i_10_n_0\,
-      I3 => \chan6[0]_i_11_n_0\,
-      O => \chan6[0]_i_3_n_0\
-    );
-\chan6[0]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(3),
-      I1 => chan6_reg(3),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan6[0]_i_4_n_0\
-    );
-\chan6[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(2),
-      I1 => chan6_reg(2),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan6[0]_i_5_n_0\
-    );
-\chan6[0]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(1),
-      I1 => chan6_reg(1),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan6[0]_i_6_n_0\
-    );
-\chan6[0]_i_7\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(0),
-      I1 => chan6_reg(0),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan6[0]_i_7_n_0\
-    );
-\chan6[0]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan6_reg(12),
-      I1 => chan6_reg(13),
-      I2 => chan6_reg(14),
-      I3 => chan6_reg(15),
-      I4 => \chan6[0]_i_12_n_0\,
-      O => \chan6[0]_i_8_n_0\
-    );
-\chan6[0]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => chan6_reg(2),
-      I1 => chan6_reg(3),
-      I2 => chan6_reg(0),
-      I3 => chan6_reg(1),
-      I4 => \chan6[0]_i_13_n_0\,
-      O => \chan6[0]_i_9_n_0\
-    );
-\chan6[12]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(15),
-      I1 => chan6_reg(15),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[12]_i_2_n_0\
-    );
-\chan6[12]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(14),
-      I1 => chan6_reg(14),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[12]_i_3_n_0\
-    );
-\chan6[12]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(13),
-      I1 => chan6_reg(13),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[12]_i_4_n_0\
-    );
-\chan6[12]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(12),
-      I1 => chan6_reg(12),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[12]_i_5_n_0\
-    );
-\chan6[16]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(19),
-      I1 => chan6_reg(19),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[16]_i_2_n_0\
-    );
-\chan6[16]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(18),
-      I1 => chan6_reg(18),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[16]_i_3_n_0\
-    );
-\chan6[16]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(17),
-      I1 => chan6_reg(17),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[16]_i_4_n_0\
-    );
-\chan6[16]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(16),
-      I1 => chan6_reg(16),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[16]_i_5_n_0\
-    );
-\chan6[20]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(23),
-      I1 => chan6_reg(23),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[20]_i_2_n_0\
-    );
-\chan6[20]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(22),
-      I1 => chan6_reg(22),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[20]_i_3_n_0\
-    );
-\chan6[20]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(21),
-      I1 => chan6_reg(21),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[20]_i_4_n_0\
-    );
-\chan6[20]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(20),
-      I1 => chan6_reg(20),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[20]_i_5_n_0\
-    );
-\chan6[24]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(27),
-      I1 => chan6_reg(27),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[24]_i_2_n_0\
-    );
-\chan6[24]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(26),
-      I1 => chan6_reg(26),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[24]_i_3_n_0\
-    );
-\chan6[24]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(25),
-      I1 => chan6_reg(25),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[24]_i_4_n_0\
-    );
-\chan6[24]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(24),
-      I1 => chan6_reg(24),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[24]_i_5_n_0\
-    );
-\chan6[28]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(31),
-      I1 => chan6_reg(31),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[28]_i_2_n_0\
-    );
-\chan6[28]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(30),
-      I1 => chan6_reg(30),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[28]_i_3_n_0\
-    );
-\chan6[28]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(29),
-      I1 => chan6_reg(29),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[28]_i_4_n_0\
-    );
-\chan6[28]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(28),
-      I1 => chan6_reg(28),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[28]_i_5_n_0\
-    );
-\chan6[4]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(7),
-      I1 => chan6_reg(7),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[4]_i_2_n_0\
-    );
-\chan6[4]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(6),
-      I1 => chan6_reg(6),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[4]_i_3_n_0\
-    );
-\chan6[4]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(5),
-      I1 => chan6_reg(5),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[4]_i_4_n_0\
-    );
-\chan6[4]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(4),
-      I1 => chan6_reg(4),
-      I2 => \dec_reg_reg_rep__2_n_0\,
-      O => \chan6[4]_i_5_n_0\
-    );
-\chan6[8]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(11),
-      I1 => chan6_reg(11),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[8]_i_2_n_0\
-    );
-\chan6[8]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(10),
-      I1 => chan6_reg(10),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[8]_i_3_n_0\
-    );
-\chan6[8]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(9),
-      I1 => chan6_reg(9),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[8]_i_4_n_0\
-    );
-\chan6[8]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"3A"
-    )
-        port map (
-      I0 => \chan6_reg[31]_0\(8),
-      I1 => chan6_reg(8),
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      O => \chan6[8]_i_5_n_0\
-    );
-\chan6_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[0]_i_2_n_7\,
-      Q => chan6_reg(0),
-      R => \^clear\
-    );
-\chan6_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \chan6_reg[0]_i_2_n_0\,
-      CO(2) => \chan6_reg[0]_i_2_n_1\,
-      CO(1) => \chan6_reg[0]_i_2_n_2\,
-      CO(0) => \chan6_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__2_n_0\,
-      DI(2) => \dec_reg_reg_rep__2_n_0\,
-      DI(1) => \dec_reg_reg_rep__2_n_0\,
-      DI(0) => \dec_reg_reg_rep__2_n_0\,
-      O(3) => \chan6_reg[0]_i_2_n_4\,
-      O(2) => \chan6_reg[0]_i_2_n_5\,
-      O(1) => \chan6_reg[0]_i_2_n_6\,
-      O(0) => \chan6_reg[0]_i_2_n_7\,
-      S(3) => \chan6[0]_i_4_n_0\,
-      S(2) => \chan6[0]_i_5_n_0\,
-      S(1) => \chan6[0]_i_6_n_0\,
-      S(0) => \chan6[0]_i_7_n_0\
-    );
-\chan6_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[8]_i_1_n_5\,
-      Q => chan6_reg(10),
-      R => \^clear\
-    );
-\chan6_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[8]_i_1_n_4\,
-      Q => chan6_reg(11),
-      R => \^clear\
-    );
-\chan6_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[12]_i_1_n_7\,
-      Q => chan6_reg(12),
-      R => \^clear\
-    );
-\chan6_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[8]_i_1_n_0\,
-      CO(3) => \chan6_reg[12]_i_1_n_0\,
-      CO(2) => \chan6_reg[12]_i_1_n_1\,
-      CO(1) => \chan6_reg[12]_i_1_n_2\,
-      CO(0) => \chan6_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[12]_i_1_n_4\,
-      O(2) => \chan6_reg[12]_i_1_n_5\,
-      O(1) => \chan6_reg[12]_i_1_n_6\,
-      O(0) => \chan6_reg[12]_i_1_n_7\,
-      S(3) => \chan6[12]_i_2_n_0\,
-      S(2) => \chan6[12]_i_3_n_0\,
-      S(1) => \chan6[12]_i_4_n_0\,
-      S(0) => \chan6[12]_i_5_n_0\
-    );
-\chan6_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[12]_i_1_n_6\,
-      Q => chan6_reg(13),
-      R => \^clear\
-    );
-\chan6_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[12]_i_1_n_5\,
-      Q => chan6_reg(14),
-      R => \^clear\
-    );
-\chan6_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[12]_i_1_n_4\,
-      Q => chan6_reg(15),
-      R => \^clear\
-    );
-\chan6_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[16]_i_1_n_7\,
-      Q => chan6_reg(16),
-      R => \^clear\
-    );
-\chan6_reg[16]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[12]_i_1_n_0\,
-      CO(3) => \chan6_reg[16]_i_1_n_0\,
-      CO(2) => \chan6_reg[16]_i_1_n_1\,
-      CO(1) => \chan6_reg[16]_i_1_n_2\,
-      CO(0) => \chan6_reg[16]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[16]_i_1_n_4\,
-      O(2) => \chan6_reg[16]_i_1_n_5\,
-      O(1) => \chan6_reg[16]_i_1_n_6\,
-      O(0) => \chan6_reg[16]_i_1_n_7\,
-      S(3) => \chan6[16]_i_2_n_0\,
-      S(2) => \chan6[16]_i_3_n_0\,
-      S(1) => \chan6[16]_i_4_n_0\,
-      S(0) => \chan6[16]_i_5_n_0\
-    );
-\chan6_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[16]_i_1_n_6\,
-      Q => chan6_reg(17),
-      R => \^clear\
-    );
-\chan6_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[16]_i_1_n_5\,
-      Q => chan6_reg(18),
-      R => \^clear\
-    );
-\chan6_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[16]_i_1_n_4\,
-      Q => chan6_reg(19),
-      R => \^clear\
-    );
-\chan6_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[0]_i_2_n_6\,
-      Q => chan6_reg(1),
-      R => \^clear\
-    );
-\chan6_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[20]_i_1_n_7\,
-      Q => chan6_reg(20),
-      R => \^clear\
-    );
-\chan6_reg[20]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[16]_i_1_n_0\,
-      CO(3) => \chan6_reg[20]_i_1_n_0\,
-      CO(2) => \chan6_reg[20]_i_1_n_1\,
-      CO(1) => \chan6_reg[20]_i_1_n_2\,
-      CO(0) => \chan6_reg[20]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[20]_i_1_n_4\,
-      O(2) => \chan6_reg[20]_i_1_n_5\,
-      O(1) => \chan6_reg[20]_i_1_n_6\,
-      O(0) => \chan6_reg[20]_i_1_n_7\,
-      S(3) => \chan6[20]_i_2_n_0\,
-      S(2) => \chan6[20]_i_3_n_0\,
-      S(1) => \chan6[20]_i_4_n_0\,
-      S(0) => \chan6[20]_i_5_n_0\
-    );
-\chan6_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[20]_i_1_n_6\,
-      Q => chan6_reg(21),
-      R => \^clear\
-    );
-\chan6_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[20]_i_1_n_5\,
-      Q => chan6_reg(22),
-      R => \^clear\
-    );
-\chan6_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[20]_i_1_n_4\,
-      Q => chan6_reg(23),
-      R => \^clear\
-    );
-\chan6_reg[24]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[24]_i_1_n_7\,
-      Q => chan6_reg(24),
-      R => \^clear\
-    );
-\chan6_reg[24]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[20]_i_1_n_0\,
-      CO(3) => \chan6_reg[24]_i_1_n_0\,
-      CO(2) => \chan6_reg[24]_i_1_n_1\,
-      CO(1) => \chan6_reg[24]_i_1_n_2\,
-      CO(0) => \chan6_reg[24]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[24]_i_1_n_4\,
-      O(2) => \chan6_reg[24]_i_1_n_5\,
-      O(1) => \chan6_reg[24]_i_1_n_6\,
-      O(0) => \chan6_reg[24]_i_1_n_7\,
-      S(3) => \chan6[24]_i_2_n_0\,
-      S(2) => \chan6[24]_i_3_n_0\,
-      S(1) => \chan6[24]_i_4_n_0\,
-      S(0) => \chan6[24]_i_5_n_0\
-    );
-\chan6_reg[25]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[24]_i_1_n_6\,
-      Q => chan6_reg(25),
-      R => \^clear\
-    );
-\chan6_reg[26]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[24]_i_1_n_5\,
-      Q => chan6_reg(26),
-      R => \^clear\
-    );
-\chan6_reg[27]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[24]_i_1_n_4\,
-      Q => chan6_reg(27),
-      R => \^clear\
-    );
-\chan6_reg[28]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[28]_i_1_n_7\,
-      Q => chan6_reg(28),
-      R => \^clear\
-    );
-\chan6_reg[28]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[24]_i_1_n_0\,
-      CO(3) => \NLW_chan6_reg[28]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \chan6_reg[28]_i_1_n_1\,
-      CO(1) => \chan6_reg[28]_i_1_n_2\,
-      CO(0) => \chan6_reg[28]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[28]_i_1_n_4\,
-      O(2) => \chan6_reg[28]_i_1_n_5\,
-      O(1) => \chan6_reg[28]_i_1_n_6\,
-      O(0) => \chan6_reg[28]_i_1_n_7\,
-      S(3) => \chan6[28]_i_2_n_0\,
-      S(2) => \chan6[28]_i_3_n_0\,
-      S(1) => \chan6[28]_i_4_n_0\,
-      S(0) => \chan6[28]_i_5_n_0\
-    );
-\chan6_reg[29]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[28]_i_1_n_6\,
-      Q => chan6_reg(29),
-      R => \^clear\
-    );
-\chan6_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[0]_i_2_n_5\,
-      Q => chan6_reg(2),
-      R => \^clear\
-    );
-\chan6_reg[30]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[28]_i_1_n_5\,
-      Q => chan6_reg(30),
-      R => \^clear\
-    );
-\chan6_reg[31]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[28]_i_1_n_4\,
-      Q => chan6_reg(31),
-      R => \^clear\
-    );
-\chan6_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[0]_i_2_n_4\,
-      Q => chan6_reg(3),
-      R => \^clear\
-    );
-\chan6_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[4]_i_1_n_7\,
-      Q => chan6_reg(4),
-      R => \^clear\
-    );
-\chan6_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[0]_i_2_n_0\,
-      CO(3) => \chan6_reg[4]_i_1_n_0\,
-      CO(2) => \chan6_reg[4]_i_1_n_1\,
-      CO(1) => \chan6_reg[4]_i_1_n_2\,
-      CO(0) => \chan6_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[4]_i_1_n_4\,
-      O(2) => \chan6_reg[4]_i_1_n_5\,
-      O(1) => \chan6_reg[4]_i_1_n_6\,
-      O(0) => \chan6_reg[4]_i_1_n_7\,
-      S(3) => \chan6[4]_i_2_n_0\,
-      S(2) => \chan6[4]_i_3_n_0\,
-      S(1) => \chan6[4]_i_4_n_0\,
-      S(0) => \chan6[4]_i_5_n_0\
-    );
-\chan6_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[4]_i_1_n_6\,
-      Q => chan6_reg(5),
-      R => \^clear\
-    );
-\chan6_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[4]_i_1_n_5\,
-      Q => chan6_reg(6),
-      R => \^clear\
-    );
-\chan6_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[4]_i_1_n_4\,
-      Q => chan6_reg(7),
-      R => \^clear\
-    );
-\chan6_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[8]_i_1_n_7\,
-      Q => chan6_reg(8),
-      R => \^clear\
-    );
-\chan6_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \chan6_reg[4]_i_1_n_0\,
-      CO(3) => \chan6_reg[8]_i_1_n_0\,
-      CO(2) => \chan6_reg[8]_i_1_n_1\,
-      CO(1) => \chan6_reg[8]_i_1_n_2\,
-      CO(0) => \chan6_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \dec_reg_reg_rep__3_n_0\,
-      DI(2) => \dec_reg_reg_rep__3_n_0\,
-      DI(1) => \dec_reg_reg_rep__3_n_0\,
-      DI(0) => \dec_reg_reg_rep__3_n_0\,
-      O(3) => \chan6_reg[8]_i_1_n_4\,
-      O(2) => \chan6_reg[8]_i_1_n_5\,
-      O(1) => \chan6_reg[8]_i_1_n_6\,
-      O(0) => \chan6_reg[8]_i_1_n_7\,
-      S(3) => \chan6[8]_i_2_n_0\,
-      S(2) => \chan6[8]_i_3_n_0\,
-      S(1) => \chan6[8]_i_4_n_0\,
-      S(0) => \chan6[8]_i_5_n_0\
-    );
-\chan6_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \chan6[0]_i_1_n_0\,
-      D => \chan6_reg[8]_i_1_n_6\,
-      Q => chan6_reg(9),
-      R => \^clear\
-    );
-\channel_number[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FEEE0222"
-    )
-        port map (
-      I0 => channel_number(0),
-      I1 => \channel_number[2]_i_2_n_0\,
-      I2 => \channel_number[2]_i_3_n_0\,
-      I3 => \channel_number[2]_i_4_n_0\,
-      I4 => \channel_number[0]_i_2_n_0\,
-      I5 => \channel_number[2]_i_6_n_0\,
-      O => \channel_number[0]_i_1_n_0\
-    );
-\channel_number[0]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"6"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \channel_number[0]_i_2_n_0\
-    );
-\channel_number[1]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FEEE0222"
-    )
-        port map (
-      I0 => channel_number(1),
-      I1 => \channel_number[2]_i_2_n_0\,
-      I2 => \channel_number[2]_i_3_n_0\,
-      I3 => \channel_number[2]_i_4_n_0\,
-      I4 => \channel_number[1]_i_2_n_0\,
-      I5 => \channel_number[2]_i_6_n_0\,
-      O => \channel_number[1]_i_1_n_0\
-    );
-\channel_number[1]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"78"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => dec_reg_reg_rep_n_0,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      O => \channel_number[1]_i_2_n_0\
-    );
-\channel_number[2]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FEEE0222"
-    )
-        port map (
-      I0 => channel_number(2),
-      I1 => \channel_number[2]_i_2_n_0\,
-      I2 => \channel_number[2]_i_3_n_0\,
-      I3 => \channel_number[2]_i_4_n_0\,
-      I4 => \channel_number[2]_i_5_n_0\,
-      I5 => \channel_number[2]_i_6_n_0\,
-      O => \channel_number[2]_i_1_n_0\
-    );
-\channel_number[2]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFEFEE0000"
-    )
-        port map (
-      I0 => \channel_number[2]_i_7_n_0\,
-      I1 => \channel_number[2]_i_8_n_0\,
-      I2 => \chan6[0]_i_3_n_0\,
-      I3 => \chan5[0]_i_4_n_0\,
-      I4 => \channel_number[2]_i_9_n_0\,
-      I5 => \low_time[0]_i_3_n_0\,
-      O => \channel_number[2]_i_2_n_0\
-    );
-\channel_number[2]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
-    )
-        port map (
-      I0 => curr_state(0),
-      I1 => dec_reg_reg_rep_n_0,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \channel_number[2]_i_3_n_0\
-    );
-\channel_number[2]_i_4\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"08192A3B4C5D6E7F"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \idle_time[23]_i_3_n_0\,
-      I3 => eqOp,
-      I4 => \chan5[0]_i_3_n_0\,
-      I5 => \chan3[0]_i_3_n_0\,
-      O => \channel_number[2]_i_4_n_0\
-    );
-\channel_number[2]_i_5\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FF80"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => dec_reg_reg_rep_n_0,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \channel_number[2]_i_5_n_0\
-    );
-\channel_number[2]_i_6\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"0002FFFF"
-    )
-        port map (
-      I0 => \active_time[0]_i_4_n_0\,
-      I1 => dec_low_reg_n_0,
-      I2 => dec_reg_reg_rep_n_0,
-      I3 => start_of_frame,
-      I4 => s00_axi_aresetn,
-      O => \channel_number[2]_i_6_n_0\
-    );
-\channel_number[2]_i_7\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0111111111111111"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \chan2[0]_i_11_n_0\,
-      I3 => \chan2[0]_i_10_n_0\,
-      I4 => \chan2[0]_i_9_n_0\,
-      I5 => \chan2[0]_i_8_n_0\,
-      O => \channel_number[2]_i_7_n_0\
-    );
-\channel_number[2]_i_8\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0444444444444444"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \chan4[0]_i_11_n_0\,
-      I3 => \chan4[0]_i_10_n_0\,
-      I4 => \chan4[0]_i_9_n_0\,
-      I5 => \chan4[0]_i_8_n_0\,
-      O => \channel_number[2]_i_8_n_0\
-    );
-\channel_number[2]_i_9\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"80"
-    )
-        port map (
-      I0 => curr_state(0),
-      I1 => dec_reg_reg_rep_n_0,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \channel_number[2]_i_9_n_0\
-    );
-\channel_number_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \channel_number[0]_i_1_n_0\,
-      Q => channel_number(0),
-      R => '0'
-    );
-\channel_number_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \channel_number[1]_i_1_n_0\,
-      Q => channel_number(1),
-      R => '0'
-    );
-\channel_number_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \channel_number[2]_i_1_n_0\,
-      Q => channel_number(2),
-      R => '0'
-    );
-dec_low_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFEAFFFFFFEA0000"
-    )
-        port map (
-      I0 => dec_low_i_2_n_0,
-      I1 => dec_low_i_3_n_0,
-      I2 => \low_time[0]_i_4_n_0\,
-      I3 => dec_low_i_4_n_0,
-      I4 => dec_low_i_5_n_0,
-      I5 => dec_low_reg_n_0,
-      O => dec_low_i_1_n_0
-    );
-dec_low_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"4000000444444444"
-    )
-        port map (
-      I0 => dec_reg_reg_n_0,
-      I1 => dec_low_reg_n_0,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I4 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I5 => \FSM_sequential_curr_state[3]_i_7_n_0\,
-      O => dec_low_i_2_n_0
-    );
-dec_low_i_3: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => dec_reg_reg_n_0,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => dec_low_i_3_n_0
-    );
-dec_low_i_4: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"AAAA88A0000088A0"
-    )
-        port map (
-      I0 => dec_low_i_6_n_0,
-      I1 => \chan4[0]_i_3_n_0\,
-      I2 => \chan2[0]_i_3_n_0\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I4 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I5 => \chan6[0]_i_3_n_0\,
-      O => dec_low_i_4_n_0
-    );
-dec_low_i_5: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"7F00FFFF7F000000"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I3 => curr_state(0),
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => dec_low_i_5_n_0
-    );
-dec_low_i_6: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"8"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => dec_reg_reg_n_0,
-      O => dec_low_i_6_n_0
-    );
-dec_low_reg: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => dec_low_i_1_n_0,
-      Q => dec_low_reg_n_0,
-      R => \^clear\
-    );
-dec_reg_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => dec_reg_i_1_n_0
-    );
-dec_reg_i_2: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFF7E00"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \chan1[0]_i_5_n_0\,
-      O => dec_reg_i_2_n_0
-    );
-dec_reg_i_3: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000001D331D"
-    )
-        port map (
-      I0 => eqOp,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \chan5[0]_i_3_n_0\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I4 => \chan3[0]_i_3_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => dec_reg_i_3_n_0
-    );
-dec_reg_i_4: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"08FF"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \idle_time[23]_i_3_n_0\,
-      I3 => curr_state(0),
-      O => dec_reg_i_4_n_0
-    );
-dec_reg_i_5: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"C1CDF1FD00000000"
-    )
-        port map (
-      I0 => \chan2[0]_i_3_n_0\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => \chan6[0]_i_3_n_0\,
-      I4 => \chan4[0]_i_3_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => dec_reg_i_5_n_0
-    );
-dec_reg_i_6: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => curr_state(0),
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I4 => start_of_frame,
-      I5 => dec_low_reg_n_0,
-      O => dec_reg_i_6_n_0
-    );
-dec_reg_reg: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => dec_reg_i_1_n_0,
-      Q => dec_reg_reg_n_0,
-      R => \^clear\
-    );
-dec_reg_reg_rep: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => dec_reg_rep_i_1_n_0,
-      Q => dec_reg_reg_rep_n_0,
-      R => \^clear\
-    );
-\dec_reg_reg_rep__0\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \dec_reg_rep_i_1__0_n_0\,
-      Q => \dec_reg_reg_rep__0_n_0\,
-      R => \^clear\
-    );
-\dec_reg_reg_rep__1\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \dec_reg_rep_i_1__1_n_0\,
-      Q => \dec_reg_reg_rep__1_n_0\,
-      R => \^clear\
-    );
-\dec_reg_reg_rep__2\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \dec_reg_rep_i_1__2_n_0\,
-      Q => \dec_reg_reg_rep__2_n_0\,
-      R => \^clear\
-    );
-\dec_reg_reg_rep__3\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => \dec_reg_rep_i_1__3_n_0\,
-      Q => \dec_reg_reg_rep__3_n_0\,
-      R => \^clear\
-    );
-dec_reg_rep_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => dec_reg_rep_i_1_n_0
-    );
-\dec_reg_rep_i_1__0\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => \dec_reg_rep_i_1__0_n_0\
-    );
-\dec_reg_rep_i_1__1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => \dec_reg_rep_i_1__1_n_0\
-    );
-\dec_reg_rep_i_1__2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => \dec_reg_rep_i_1__2_n_0\
-    );
-\dec_reg_rep_i_1__3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFEAAAAFFFE0000"
-    )
-        port map (
-      I0 => dec_reg_i_2_n_0,
-      I1 => dec_reg_i_3_n_0,
-      I2 => dec_reg_i_4_n_0,
-      I3 => dec_reg_i_5_n_0,
-      I4 => dec_reg_reg_n_0,
-      I5 => dec_reg_i_6_n_0,
-      O => \dec_reg_rep_i_1__3_n_0\
-    );
-\idle_time[11]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[10]\,
-      O => \idle_time[11]_i_2_n_0\
-    );
-\idle_time[11]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(9),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[9]\,
-      O => \idle_time[11]_i_3_n_0\
-    );
-\idle_time[11]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(8),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[8]\,
-      O => \idle_time[11]_i_4_n_0\
-    );
-\idle_time[11]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[7]\,
-      O => \idle_time[11]_i_5_n_0\
-    );
-\idle_time[11]_i_6\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"909F"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[10]\,
-      I1 => \idle_time_reg_n_0_[11]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(11),
-      O => \idle_time[11]_i_6_n_0\
-    );
-\idle_time[11]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A533A5CC"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[9]\,
-      I1 => active_time_reg(9),
-      I2 => \idle_time_reg_n_0_[10]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(10),
-      O => \idle_time[11]_i_7_n_0\
-    );
-\idle_time[11]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[8]\,
-      I1 => active_time_reg(8),
-      I2 => \idle_time_reg_n_0_[9]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(9),
-      O => \idle_time[11]_i_8_n_0\
-    );
-\idle_time[11]_i_9\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"909F"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[7]\,
-      I1 => \idle_time_reg_n_0_[8]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(8),
-      O => \idle_time[11]_i_9_n_0\
-    );
-\idle_time[15]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(14),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[14]\,
-      O => \idle_time[15]_i_2_n_0\
-    );
-\idle_time[15]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(13),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[13]\,
-      O => \idle_time[15]_i_3_n_0\
-    );
-\idle_time[15]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(12),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[12]\,
-      O => \idle_time[15]_i_4_n_0\
-    );
-\idle_time[15]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(11),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[11]\,
-      O => \idle_time[15]_i_5_n_0\
-    );
-\idle_time[15]_i_6\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A533A5CC"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[14]\,
-      I1 => active_time_reg(14),
-      I2 => \idle_time_reg_n_0_[15]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(15),
-      O => \idle_time[15]_i_6_n_0\
-    );
-\idle_time[15]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[13]\,
-      I1 => active_time_reg(13),
-      I2 => \idle_time_reg_n_0_[14]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(14),
-      O => \idle_time[15]_i_7_n_0\
-    );
-\idle_time[15]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[12]\,
-      I1 => active_time_reg(12),
-      I2 => \idle_time_reg_n_0_[13]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(13),
-      O => \idle_time[15]_i_8_n_0\
-    );
-\idle_time[15]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[11]\,
-      I1 => active_time_reg(11),
-      I2 => \idle_time_reg_n_0_[12]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(12),
-      O => \idle_time[15]_i_9_n_0\
-    );
-\idle_time[19]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[18]\,
-      O => \idle_time[19]_i_2_n_0\
-    );
-\idle_time[19]_i_3\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[17]\,
-      O => \idle_time[19]_i_3_n_0\
-    );
-\idle_time[19]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(16),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[16]\,
-      O => \idle_time[19]_i_4_n_0\
-    );
-\idle_time[19]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[15]\,
-      O => \idle_time[19]_i_5_n_0\
-    );
-\idle_time[19]_i_6\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"9F90"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[18]\,
-      I1 => \idle_time_reg_n_0_[19]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(19),
-      O => \idle_time[19]_i_6_n_0\
-    );
-\idle_time[19]_i_7\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"9F90"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[17]\,
-      I1 => \idle_time_reg_n_0_[18]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(18),
-      O => \idle_time[19]_i_7_n_0\
-    );
-\idle_time[19]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A533A5CC"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[16]\,
-      I1 => active_time_reg(16),
-      I2 => \idle_time_reg_n_0_[17]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(17),
-      O => \idle_time[19]_i_8_n_0\
-    );
-\idle_time[19]_i_9\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"909F"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[15]\,
-      I1 => \idle_time_reg_n_0_[16]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(16),
-      O => \idle_time[19]_i_9_n_0\
-    );
-\idle_time[23]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"000000000000FF40"
-    )
-        port map (
-      I0 => \idle_time[23]_i_3_n_0\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => curr_state(0),
-      I3 => \idle_time[23]_i_4_n_0\,
-      I4 => \idle_time[23]_i_5_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \idle_time[23]_i_1_n_0\
-    );
-\idle_time[23]_i_10\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[21]\,
-      I1 => active_time_reg(21),
-      I2 => \idle_time_reg_n_0_[22]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(22),
-      O => \idle_time[23]_i_10_n_0\
-    );
-\idle_time[23]_i_11\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"909F"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[20]\,
-      I1 => \idle_time_reg_n_0_[21]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(21),
-      O => \idle_time[23]_i_11_n_0\
-    );
-\idle_time[23]_i_12\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"9F90"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[19]\,
-      I1 => \idle_time_reg_n_0_[20]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(20),
-      O => \idle_time[23]_i_12_n_0\
-    );
-\idle_time[23]_i_13\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[1]\,
-      I1 => \idle_time_reg_n_0_[0]\,
-      I2 => \idle_time_reg_n_0_[3]\,
-      I3 => \idle_time_reg_n_0_[2]\,
-      O => \idle_time[23]_i_13_n_0\
-    );
-\idle_time[23]_i_14\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[11]\,
-      I1 => \idle_time_reg_n_0_[10]\,
-      I2 => \idle_time_reg_n_0_[9]\,
-      I3 => \idle_time_reg_n_0_[8]\,
-      O => \idle_time[23]_i_14_n_0\
-    );
-\idle_time[23]_i_15\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[7]\,
-      I1 => \idle_time_reg_n_0_[6]\,
-      I2 => \idle_time_reg_n_0_[5]\,
-      I3 => \idle_time_reg_n_0_[4]\,
-      O => \idle_time[23]_i_15_n_0\
-    );
-\idle_time[23]_i_16\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[13]\,
-      I1 => \idle_time_reg_n_0_[12]\,
-      I2 => \idle_time_reg_n_0_[15]\,
-      I3 => \idle_time_reg_n_0_[14]\,
-      O => \idle_time[23]_i_16_n_0\
-    );
-\idle_time[23]_i_17\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[23]\,
-      I1 => \idle_time_reg_n_0_[22]\,
-      I2 => \idle_time_reg_n_0_[21]\,
-      I3 => \idle_time_reg_n_0_[20]\,
-      O => \idle_time[23]_i_17_n_0\
-    );
-\idle_time[23]_i_18\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[19]\,
-      I1 => \idle_time_reg_n_0_[18]\,
-      I2 => \idle_time_reg_n_0_[17]\,
-      I3 => \idle_time_reg_n_0_[16]\,
-      O => \idle_time[23]_i_18_n_0\
-    );
-\idle_time[23]_i_3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"8000000000000000"
-    )
-        port map (
-      I0 => \idle_time[23]_i_13_n_0\,
-      I1 => \idle_time[23]_i_14_n_0\,
-      I2 => \idle_time[23]_i_15_n_0\,
-      I3 => \idle_time[23]_i_16_n_0\,
-      I4 => \idle_time[23]_i_17_n_0\,
-      I5 => \idle_time[23]_i_18_n_0\,
-      O => \idle_time[23]_i_3_n_0\
-    );
-\idle_time[23]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"40"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => dec_low_reg_n_0,
-      I2 => \FSM_sequential_curr_state[3]_i_7_n_0\,
-      O => \idle_time[23]_i_4_n_0\
-    );
-\idle_time[23]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"7"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \idle_time[23]_i_5_n_0\
-    );
-\idle_time[23]_i_6\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(21),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[21]\,
-      O => \idle_time[23]_i_6_n_0\
-    );
-\idle_time[23]_i_7\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[20]\,
-      O => \idle_time[23]_i_7_n_0\
-    );
-\idle_time[23]_i_8\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => \idle_time_reg_n_0_[19]\,
-      O => \idle_time[23]_i_8_n_0\
-    );
-\idle_time[23]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[22]\,
-      I1 => active_time_reg(22),
-      I2 => \idle_time_reg_n_0_[23]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(23),
-      O => \idle_time[23]_i_9_n_0\
-    );
-\idle_time[3]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(2),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[2]\,
-      O => \idle_time[3]_i_2_n_0\
-    );
-\idle_time[3]_i_3\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => \dec_reg_reg_rep__3_n_0\,
-      I1 => active_time_reg(1),
-      O => \idle_time[3]_i_3_n_0\
-    );
-\idle_time[3]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"8B"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[0]\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => active_time_reg(0),
-      O => \idle_time[3]_i_4_n_0\
-    );
-\idle_time[3]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"74"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[0]\,
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => active_time_reg(0),
-      O => \idle_time[3]_i_5_n_0\
-    );
-\idle_time[3]_i_6\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[2]\,
-      I1 => active_time_reg(2),
-      I2 => \idle_time_reg_n_0_[3]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(3),
-      O => \idle_time[3]_i_6_n_0\
-    );
-\idle_time[3]_i_7\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"3A35"
-    )
-        port map (
-      I0 => active_time_reg(1),
-      I1 => \idle_time_reg_n_0_[2]\,
-      I2 => \dec_reg_reg_rep__3_n_0\,
-      I3 => active_time_reg(2),
-      O => \idle_time[3]_i_7_n_0\
-    );
-\idle_time[3]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"33A5CCA5"
-    )
-        port map (
-      I0 => active_time_reg(0),
-      I1 => \idle_time_reg_n_0_[0]\,
-      I2 => active_time_reg(1),
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => \idle_time_reg_n_0_[1]\,
-      O => \idle_time[3]_i_8_n_0\
-    );
-\idle_time[3]_i_9\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(0),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[0]\,
-      O => \idle_time[3]_i_9_n_0\
-    );
-\idle_time[7]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(6),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[6]\,
-      O => \idle_time[7]_i_2_n_0\
-    );
-\idle_time[7]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(5),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[5]\,
-      O => \idle_time[7]_i_3_n_0\
-    );
-\idle_time[7]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(4),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[4]\,
-      O => \idle_time[7]_i_4_n_0\
-    );
-\idle_time[7]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D1"
-    )
-        port map (
-      I0 => active_time_reg(3),
-      I1 => \dec_reg_reg_rep__3_n_0\,
-      I2 => \idle_time_reg_n_0_[3]\,
-      O => \idle_time[7]_i_5_n_0\
-    );
-\idle_time[7]_i_6\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A533A5CC"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[6]\,
-      I1 => active_time_reg(6),
-      I2 => \idle_time_reg_n_0_[7]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(7),
-      O => \idle_time[7]_i_6_n_0\
-    );
-\idle_time[7]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[5]\,
-      I1 => active_time_reg(5),
-      I2 => \idle_time_reg_n_0_[6]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(6),
-      O => \idle_time[7]_i_7_n_0\
-    );
-\idle_time[7]_i_8\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[4]\,
-      I1 => active_time_reg(4),
-      I2 => \idle_time_reg_n_0_[5]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(5),
-      O => \idle_time[7]_i_8_n_0\
-    );
-\idle_time[7]_i_9\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"A5CCA533"
-    )
-        port map (
-      I0 => \idle_time_reg_n_0_[3]\,
-      I1 => active_time_reg(3),
-      I2 => \idle_time_reg_n_0_[4]\,
-      I3 => \dec_reg_reg_rep__3_n_0\,
-      I4 => active_time_reg(4),
-      O => \idle_time[7]_i_9_n_0\
-    );
-\idle_time_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(0),
-      Q => \idle_time_reg_n_0_[0]\,
-      R => \^clear\
-    );
-\idle_time_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(10),
-      Q => \idle_time_reg_n_0_[10]\,
-      R => \^clear\
-    );
-\idle_time_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(11),
-      Q => \idle_time_reg_n_0_[11]\,
-      R => \^clear\
-    );
-\idle_time_reg[11]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \idle_time_reg[7]_i_1_n_0\,
-      CO(3) => \idle_time_reg[11]_i_1_n_0\,
-      CO(2) => \idle_time_reg[11]_i_1_n_1\,
-      CO(1) => \idle_time_reg[11]_i_1_n_2\,
-      CO(0) => \idle_time_reg[11]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \idle_time[11]_i_2_n_0\,
-      DI(2) => \idle_time[11]_i_3_n_0\,
-      DI(1) => \idle_time[11]_i_4_n_0\,
-      DI(0) => \idle_time[11]_i_5_n_0\,
-      O(3 downto 0) => \idle_time__0\(11 downto 8),
-      S(3) => \idle_time[11]_i_6_n_0\,
-      S(2) => \idle_time[11]_i_7_n_0\,
-      S(1) => \idle_time[11]_i_8_n_0\,
-      S(0) => \idle_time[11]_i_9_n_0\
-    );
-\idle_time_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(12),
-      Q => \idle_time_reg_n_0_[12]\,
-      R => \^clear\
-    );
-\idle_time_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(13),
-      Q => \idle_time_reg_n_0_[13]\,
-      R => \^clear\
-    );
-\idle_time_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(14),
-      Q => \idle_time_reg_n_0_[14]\,
-      R => \^clear\
-    );
-\idle_time_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(15),
-      Q => \idle_time_reg_n_0_[15]\,
-      R => \^clear\
-    );
-\idle_time_reg[15]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \idle_time_reg[11]_i_1_n_0\,
-      CO(3) => \idle_time_reg[15]_i_1_n_0\,
-      CO(2) => \idle_time_reg[15]_i_1_n_1\,
-      CO(1) => \idle_time_reg[15]_i_1_n_2\,
-      CO(0) => \idle_time_reg[15]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \idle_time[15]_i_2_n_0\,
-      DI(2) => \idle_time[15]_i_3_n_0\,
-      DI(1) => \idle_time[15]_i_4_n_0\,
-      DI(0) => \idle_time[15]_i_5_n_0\,
-      O(3 downto 0) => \idle_time__0\(15 downto 12),
-      S(3) => \idle_time[15]_i_6_n_0\,
-      S(2) => \idle_time[15]_i_7_n_0\,
-      S(1) => \idle_time[15]_i_8_n_0\,
-      S(0) => \idle_time[15]_i_9_n_0\
-    );
-\idle_time_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(16),
-      Q => \idle_time_reg_n_0_[16]\,
-      R => \^clear\
-    );
-\idle_time_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(17),
-      Q => \idle_time_reg_n_0_[17]\,
-      R => \^clear\
-    );
-\idle_time_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(18),
-      Q => \idle_time_reg_n_0_[18]\,
-      R => \^clear\
-    );
-\idle_time_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(19),
-      Q => \idle_time_reg_n_0_[19]\,
-      R => \^clear\
-    );
-\idle_time_reg[19]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \idle_time_reg[15]_i_1_n_0\,
-      CO(3) => \idle_time_reg[19]_i_1_n_0\,
-      CO(2) => \idle_time_reg[19]_i_1_n_1\,
-      CO(1) => \idle_time_reg[19]_i_1_n_2\,
-      CO(0) => \idle_time_reg[19]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \idle_time[19]_i_2_n_0\,
-      DI(2) => \idle_time[19]_i_3_n_0\,
-      DI(1) => \idle_time[19]_i_4_n_0\,
-      DI(0) => \idle_time[19]_i_5_n_0\,
-      O(3 downto 0) => \idle_time__0\(19 downto 16),
-      S(3) => \idle_time[19]_i_6_n_0\,
-      S(2) => \idle_time[19]_i_7_n_0\,
-      S(1) => \idle_time[19]_i_8_n_0\,
-      S(0) => \idle_time[19]_i_9_n_0\
-    );
-\idle_time_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(1),
-      Q => \idle_time_reg_n_0_[1]\,
-      R => \^clear\
-    );
-\idle_time_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(20),
-      Q => \idle_time_reg_n_0_[20]\,
-      R => \^clear\
-    );
-\idle_time_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(21),
-      Q => \idle_time_reg_n_0_[21]\,
-      R => \^clear\
-    );
-\idle_time_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(22),
-      Q => \idle_time_reg_n_0_[22]\,
-      R => \^clear\
-    );
-\idle_time_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(23),
-      Q => \idle_time_reg_n_0_[23]\,
-      R => \^clear\
-    );
-\idle_time_reg[23]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \idle_time_reg[19]_i_1_n_0\,
-      CO(3) => \NLW_idle_time_reg[23]_i_2_CO_UNCONNECTED\(3),
-      CO(2) => \idle_time_reg[23]_i_2_n_1\,
-      CO(1) => \idle_time_reg[23]_i_2_n_2\,
-      CO(0) => \idle_time_reg[23]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \idle_time[23]_i_6_n_0\,
-      DI(1) => \idle_time[23]_i_7_n_0\,
-      DI(0) => \idle_time[23]_i_8_n_0\,
-      O(3 downto 0) => \idle_time__0\(23 downto 20),
-      S(3) => \idle_time[23]_i_9_n_0\,
-      S(2) => \idle_time[23]_i_10_n_0\,
-      S(1) => \idle_time[23]_i_11_n_0\,
-      S(0) => \idle_time[23]_i_12_n_0\
-    );
-\idle_time_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(2),
-      Q => \idle_time_reg_n_0_[2]\,
-      R => \^clear\
-    );
-\idle_time_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(3),
-      Q => \idle_time_reg_n_0_[3]\,
-      R => \^clear\
-    );
-\idle_time_reg[3]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \idle_time_reg[3]_i_1_n_0\,
-      CO(2) => \idle_time_reg[3]_i_1_n_1\,
-      CO(1) => \idle_time_reg[3]_i_1_n_2\,
-      CO(0) => \idle_time_reg[3]_i_1_n_3\,
-      CYINIT => '1',
-      DI(3) => \idle_time[3]_i_2_n_0\,
-      DI(2) => \idle_time[3]_i_3_n_0\,
-      DI(1) => \idle_time[3]_i_4_n_0\,
-      DI(0) => \idle_time[3]_i_5_n_0\,
-      O(3 downto 0) => \idle_time__0\(3 downto 0),
-      S(3) => \idle_time[3]_i_6_n_0\,
-      S(2) => \idle_time[3]_i_7_n_0\,
-      S(1) => \idle_time[3]_i_8_n_0\,
-      S(0) => \idle_time[3]_i_9_n_0\
-    );
-\idle_time_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(4),
-      Q => \idle_time_reg_n_0_[4]\,
-      R => \^clear\
-    );
-\idle_time_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(5),
-      Q => \idle_time_reg_n_0_[5]\,
-      R => \^clear\
-    );
-\idle_time_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(6),
-      Q => \idle_time_reg_n_0_[6]\,
-      R => \^clear\
-    );
-\idle_time_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(7),
-      Q => \idle_time_reg_n_0_[7]\,
-      R => \^clear\
-    );
-\idle_time_reg[7]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \idle_time_reg[3]_i_1_n_0\,
-      CO(3) => \idle_time_reg[7]_i_1_n_0\,
-      CO(2) => \idle_time_reg[7]_i_1_n_1\,
-      CO(1) => \idle_time_reg[7]_i_1_n_2\,
-      CO(0) => \idle_time_reg[7]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \idle_time[7]_i_2_n_0\,
-      DI(2) => \idle_time[7]_i_3_n_0\,
-      DI(1) => \idle_time[7]_i_4_n_0\,
-      DI(0) => \idle_time[7]_i_5_n_0\,
-      O(3 downto 0) => \idle_time__0\(7 downto 4),
-      S(3) => \idle_time[7]_i_6_n_0\,
-      S(2) => \idle_time[7]_i_7_n_0\,
-      S(1) => \idle_time[7]_i_8_n_0\,
-      S(0) => \idle_time[7]_i_9_n_0\
-    );
-\idle_time_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(8),
-      Q => \idle_time_reg_n_0_[8]\,
-      R => \^clear\
-    );
-\idle_time_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \idle_time[23]_i_1_n_0\,
-      D => \idle_time__0\(9),
-      Q => \idle_time_reg_n_0_[9]\,
-      R => \^clear\
-    );
-\low_time[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFAAAAAEEEEAAAA"
-    )
-        port map (
-      I0 => \low_time[0]_i_3_n_0\,
-      I1 => \low_time[0]_i_4_n_0\,
-      I2 => \low_time[0]_i_5_n_0\,
-      I3 => \low_time[0]_i_6_n_0\,
-      I4 => \low_time[0]_i_7_n_0\,
-      I5 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      O => \low_time[0]_i_1_n_0\
-    );
-\low_time[0]_i_10\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(1),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_10_n_0\
-    );
-\low_time[0]_i_11\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(0),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_11_n_0\
-    );
-\low_time[0]_i_12\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(3),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_12_n_0\
-    );
-\low_time[0]_i_13\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(2),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_13_n_0\
-    );
-\low_time[0]_i_14\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(1),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_14_n_0\
-    );
-\low_time[0]_i_15\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(0),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_15_n_0\
-    );
-\low_time[0]_i_16\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => low_time_reg(2),
-      I1 => low_time_reg(3),
-      I2 => low_time_reg(0),
-      I3 => low_time_reg(1),
-      I4 => \FSM_sequential_curr_state[3]_i_11_n_0\,
-      O => \low_time[0]_i_16_n_0\
-    );
-\low_time[0]_i_17\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00010000"
-    )
-        port map (
-      I0 => low_time_reg(12),
-      I1 => low_time_reg(13),
-      I2 => low_time_reg(14),
-      I3 => low_time_reg(15),
-      I4 => \FSM_sequential_curr_state[3]_i_9_n_0\,
-      O => \low_time[0]_i_17_n_0\
-    );
-\low_time[0]_i_18\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"7E"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[1]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \low_time[0]_i_18_n_0\
-    );
-\low_time[0]_i_3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000007000000"
-    )
-        port map (
-      I0 => \low_time[0]_i_16_n_0\,
-      I1 => \low_time[0]_i_17_n_0\,
-      I2 => curr_state(0),
-      I3 => dec_low_reg_n_0,
-      I4 => \low_time[0]_i_18_n_0\,
-      I5 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_3_n_0\
-    );
-\low_time[0]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00CCF0AA"
-    )
-        port map (
-      I0 => eqOp,
-      I1 => \chan3[0]_i_3_n_0\,
-      I2 => \chan5[0]_i_3_n_0\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I4 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      O => \low_time[0]_i_4_n_0\
-    );
-\low_time[0]_i_5\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"40"
-    )
-        port map (
-      I0 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I1 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      I2 => \chan6[0]_i_3_n_0\,
-      O => \low_time[0]_i_5_n_0\
-    );
-\low_time[0]_i_6\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"00AC"
-    )
-        port map (
-      I0 => \chan4[0]_i_3_n_0\,
-      I1 => \chan2[0]_i_3_n_0\,
-      I2 => \FSM_sequential_curr_state_reg_n_0_[2]\,
-      I3 => \FSM_sequential_curr_state_reg_n_0_[3]\,
-      O => \low_time[0]_i_6_n_0\
-    );
-\low_time[0]_i_7\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"8"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => curr_state(0),
-      O => \low_time[0]_i_7_n_0\
-    );
-\low_time[0]_i_8\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(3),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_8_n_0\
-    );
-\low_time[0]_i_9\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(2),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[0]_i_9_n_0\
-    );
-\low_time[12]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(14),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_2_n_0\
-    );
-\low_time[12]_i_3\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(13),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_3_n_0\
-    );
-\low_time[12]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => low_time_reg(12),
-      O => \low_time[12]_i_4_n_0\
-    );
-\low_time[12]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => low_time_reg(15),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_5_n_0\
-    );
-\low_time[12]_i_6\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(14),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_6_n_0\
-    );
-\low_time[12]_i_7\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(13),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_7_n_0\
-    );
-\low_time[12]_i_8\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => low_time_reg(12),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[12]_i_8_n_0\
-    );
-\low_time[4]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(7),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_2_n_0\
-    );
-\low_time[4]_i_3\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => low_time_reg(6),
-      O => \low_time[4]_i_3_n_0\
-    );
-\low_time[4]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(5),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_4_n_0\
-    );
-\low_time[4]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(4),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_5_n_0\
-    );
-\low_time[4]_i_6\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(7),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_6_n_0\
-    );
-\low_time[4]_i_7\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => low_time_reg(6),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_7_n_0\
-    );
-\low_time[4]_i_8\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(5),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_8_n_0\
-    );
-\low_time[4]_i_9\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(4),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[4]_i_9_n_0\
-    );
-\low_time[8]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => low_time_reg(11),
-      O => \low_time[8]_i_2_n_0\
-    );
-\low_time[8]_i_3\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => dec_reg_reg_rep_n_0,
-      I1 => low_time_reg(10),
-      O => \low_time[8]_i_3_n_0\
-    );
-\low_time[8]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(9),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_4_n_0\
-    );
-\low_time[8]_i_5\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => low_time_reg(8),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_5_n_0\
-    );
-\low_time[8]_i_6\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => low_time_reg(11),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_6_n_0\
-    );
-\low_time[8]_i_7\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"D"
-    )
-        port map (
-      I0 => low_time_reg(10),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_7_n_0\
-    );
-\low_time[8]_i_8\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(9),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_8_n_0\
-    );
-\low_time[8]_i_9\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => low_time_reg(8),
-      I1 => dec_reg_reg_rep_n_0,
-      O => \low_time[8]_i_9_n_0\
-    );
-\low_time_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[0]_i_2_n_7\,
-      Q => low_time_reg(0),
-      R => \^clear\
-    );
-\low_time_reg[0]_i_2\: unisim.vcomponents.CARRY4
-     port map (
-      CI => '0',
-      CO(3) => \low_time_reg[0]_i_2_n_0\,
-      CO(2) => \low_time_reg[0]_i_2_n_1\,
-      CO(1) => \low_time_reg[0]_i_2_n_2\,
-      CO(0) => \low_time_reg[0]_i_2_n_3\,
-      CYINIT => '0',
-      DI(3) => \low_time[0]_i_8_n_0\,
-      DI(2) => \low_time[0]_i_9_n_0\,
-      DI(1) => \low_time[0]_i_10_n_0\,
-      DI(0) => \low_time[0]_i_11_n_0\,
-      O(3) => \low_time_reg[0]_i_2_n_4\,
-      O(2) => \low_time_reg[0]_i_2_n_5\,
-      O(1) => \low_time_reg[0]_i_2_n_6\,
-      O(0) => \low_time_reg[0]_i_2_n_7\,
-      S(3) => \low_time[0]_i_12_n_0\,
-      S(2) => \low_time[0]_i_13_n_0\,
-      S(1) => \low_time[0]_i_14_n_0\,
-      S(0) => \low_time[0]_i_15_n_0\
-    );
-\low_time_reg[10]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[8]_i_1_n_5\,
-      Q => low_time_reg(10),
-      R => \^clear\
-    );
-\low_time_reg[11]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[8]_i_1_n_4\,
-      Q => low_time_reg(11),
-      R => \^clear\
-    );
-\low_time_reg[12]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[12]_i_1_n_7\,
-      Q => low_time_reg(12),
-      R => \^clear\
-    );
-\low_time_reg[12]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \low_time_reg[8]_i_1_n_0\,
-      CO(3) => \NLW_low_time_reg[12]_i_1_CO_UNCONNECTED\(3),
-      CO(2) => \low_time_reg[12]_i_1_n_1\,
-      CO(1) => \low_time_reg[12]_i_1_n_2\,
-      CO(0) => \low_time_reg[12]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => '0',
-      DI(2) => \low_time[12]_i_2_n_0\,
-      DI(1) => \low_time[12]_i_3_n_0\,
-      DI(0) => \low_time[12]_i_4_n_0\,
-      O(3) => \low_time_reg[12]_i_1_n_4\,
-      O(2) => \low_time_reg[12]_i_1_n_5\,
-      O(1) => \low_time_reg[12]_i_1_n_6\,
-      O(0) => \low_time_reg[12]_i_1_n_7\,
-      S(3) => \low_time[12]_i_5_n_0\,
-      S(2) => \low_time[12]_i_6_n_0\,
-      S(1) => \low_time[12]_i_7_n_0\,
-      S(0) => \low_time[12]_i_8_n_0\
-    );
-\low_time_reg[13]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[12]_i_1_n_6\,
-      Q => low_time_reg(13),
-      R => \^clear\
-    );
-\low_time_reg[14]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[12]_i_1_n_5\,
-      Q => low_time_reg(14),
-      R => \^clear\
-    );
-\low_time_reg[15]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[12]_i_1_n_4\,
-      Q => low_time_reg(15),
-      R => \^clear\
-    );
-\low_time_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[0]_i_2_n_6\,
-      Q => low_time_reg(1),
-      R => \^clear\
-    );
-\low_time_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[0]_i_2_n_5\,
-      Q => low_time_reg(2),
-      R => \^clear\
-    );
-\low_time_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[0]_i_2_n_4\,
-      Q => low_time_reg(3),
-      R => \^clear\
-    );
-\low_time_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[4]_i_1_n_7\,
-      Q => low_time_reg(4),
-      R => \^clear\
-    );
-\low_time_reg[4]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \low_time_reg[0]_i_2_n_0\,
-      CO(3) => \low_time_reg[4]_i_1_n_0\,
-      CO(2) => \low_time_reg[4]_i_1_n_1\,
-      CO(1) => \low_time_reg[4]_i_1_n_2\,
-      CO(0) => \low_time_reg[4]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \low_time[4]_i_2_n_0\,
-      DI(2) => \low_time[4]_i_3_n_0\,
-      DI(1) => \low_time[4]_i_4_n_0\,
-      DI(0) => \low_time[4]_i_5_n_0\,
-      O(3) => \low_time_reg[4]_i_1_n_4\,
-      O(2) => \low_time_reg[4]_i_1_n_5\,
-      O(1) => \low_time_reg[4]_i_1_n_6\,
-      O(0) => \low_time_reg[4]_i_1_n_7\,
-      S(3) => \low_time[4]_i_6_n_0\,
-      S(2) => \low_time[4]_i_7_n_0\,
-      S(1) => \low_time[4]_i_8_n_0\,
-      S(0) => \low_time[4]_i_9_n_0\
-    );
-\low_time_reg[5]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[4]_i_1_n_6\,
-      Q => low_time_reg(5),
-      R => \^clear\
-    );
-\low_time_reg[6]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[4]_i_1_n_5\,
-      Q => low_time_reg(6),
-      R => \^clear\
-    );
-\low_time_reg[7]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[4]_i_1_n_4\,
-      Q => low_time_reg(7),
-      R => \^clear\
-    );
-\low_time_reg[8]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[8]_i_1_n_7\,
-      Q => low_time_reg(8),
-      R => \^clear\
-    );
-\low_time_reg[8]_i_1\: unisim.vcomponents.CARRY4
-     port map (
-      CI => \low_time_reg[4]_i_1_n_0\,
-      CO(3) => \low_time_reg[8]_i_1_n_0\,
-      CO(2) => \low_time_reg[8]_i_1_n_1\,
-      CO(1) => \low_time_reg[8]_i_1_n_2\,
-      CO(0) => \low_time_reg[8]_i_1_n_3\,
-      CYINIT => '0',
-      DI(3) => \low_time[8]_i_2_n_0\,
-      DI(2) => \low_time[8]_i_3_n_0\,
-      DI(1) => \low_time[8]_i_4_n_0\,
-      DI(0) => \low_time[8]_i_5_n_0\,
-      O(3) => \low_time_reg[8]_i_1_n_4\,
-      O(2) => \low_time_reg[8]_i_1_n_5\,
-      O(1) => \low_time_reg[8]_i_1_n_6\,
-      O(0) => \low_time_reg[8]_i_1_n_7\,
-      S(3) => \low_time[8]_i_6_n_0\,
-      S(2) => \low_time[8]_i_7_n_0\,
-      S(1) => \low_time[8]_i_8_n_0\,
-      S(0) => \low_time[8]_i_9_n_0\
-    );
-\low_time_reg[9]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => \low_time[0]_i_1_n_0\,
-      D => \low_time_reg[8]_i_1_n_6\,
-      Q => low_time_reg(9),
-      R => \^clear\
-    );
-ppm_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000FEEE0222"
-    )
-        port map (
-      I0 => sw_PPM_Output,
-      I1 => \channel_number[2]_i_2_n_0\,
-      I2 => \channel_number[2]_i_3_n_0\,
-      I3 => \channel_number[2]_i_4_n_0\,
-      I4 => dec_reg_reg_rep_n_0,
-      I5 => \channel_number[2]_i_6_n_0\,
-      O => ppm_i_1_n_0
-    );
-ppm_output_INST_0: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"B8"
-    )
-        port map (
-      I0 => sw_PPM_Output,
-      I1 => Q(0),
-      I2 => ppm_input,
-      O => ppm_output
-    );
-ppm_reg: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axi_aclk,
-      CE => '1',
-      D => ppm_i_1_n_0,
-      Q => sw_PPM_Output,
-      R => '0'
-    );
-start_of_frame_reg_i_2: unisim.vcomponents.LUT3
+\FSM_onehot_curr_state[14]_i_10\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"01"
     )
         port map (
-      I0 => channel_number(0),
-      I1 => channel_number(1),
-      I2 => channel_number(2),
-      O => \channel_number_reg[0]_0\
+      I0 => \FSM_onehot_curr_state_reg_n_0_[6]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[4]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[12]\,
+      O => \FSM_onehot_curr_state[14]_i_10_n_0\
     );
-validated_data_reg_i_1: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_100\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"F4F4F4F4FFF4F4F4"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => validated_data_reg_i_4_n_0,
-      I1 => validated_data_reg_i_5_n_0,
-      I2 => validated_data_reg_i_6_n_0,
-      I3 => validated_data_reg_i_7_n_0,
-      I4 => channel_number(2),
-      I5 => channel_number(1),
-      O => \channel_number_reg[2]_0\
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(11),
+      I1 => chCount_reg(11),
+      I2 => chCount_reg(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(9),
+      I4 => chCount_reg(10),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(10),
+      O => \FSM_onehot_curr_state[14]_i_100_n_0\
     );
-validated_data_reg_i_10: unisim.vcomponents.LUT5
+\FSM_onehot_curr_state[14]_i_101\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFE"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => \chan6_reg[31]_0\(0),
-      I1 => \chan6_reg[31]_0\(1),
-      I2 => \chan6_reg[31]_0\(18),
-      I3 => \chan6_reg[31]_0\(24),
-      I4 => validated_data_reg_i_26_n_0,
-      O => validated_data_reg_i_10_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_101_n_0\
     );
-validated_data_reg_i_2: unisim.vcomponents.LUT3
+\FSM_onehot_curr_state[14]_i_102\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"76"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => channel_number(2),
-      I1 => channel_number(1),
-      I2 => channel_number(0),
-      O => \validated_data__0\
+      I0 => chCount_reg(5),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_21_0\(5),
+      I2 => chCount_reg(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(3),
+      I4 => \FSM_onehot_curr_state_reg[14]_i_21_0\(4),
+      I5 => chCount_reg(4),
+      O => \FSM_onehot_curr_state[14]_i_102_n_0\
     );
-validated_data_reg_i_20: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_103\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => validated_data_reg_i_38_n_0,
-      I1 => \chan5_reg[31]_0\(16),
-      I2 => \chan5_reg[31]_0\(15),
-      I3 => \chan5_reg[31]_0\(17),
-      I4 => \chan5_reg[31]_0\(5),
-      I5 => validated_data_reg_i_7_0,
-      O => validated_data_reg_i_20_n_0
+      I0 => chCount_reg(1),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_21_0\(1),
+      I2 => chCount_reg(0),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(0),
+      I4 => \FSM_onehot_curr_state_reg[14]_i_21_0\(2),
+      I5 => chCount_reg(2),
+      O => \FSM_onehot_curr_state[14]_i_103_n_0\
     );
-validated_data_reg_i_25: unisim.vcomponents.LUT5
+\FSM_onehot_curr_state[14]_i_104\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFB"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => \chan6_reg[31]_0\(14),
-      I1 => channel_number(0),
-      I2 => \chan6_reg[31]_0\(9),
-      I3 => \chan6_reg[31]_0\(13),
-      I4 => validated_data_reg_i_9_0,
-      O => validated_data_reg_i_25_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(11),
+      I1 => chCount_reg(11),
+      I2 => chCount_reg(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(9),
+      I4 => chCount_reg(10),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(10),
+      O => \FSM_onehot_curr_state[14]_i_104_n_0\
     );
-validated_data_reg_i_26: unisim.vcomponents.LUT4
+\FSM_onehot_curr_state[14]_i_105\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFD"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => channel_number(2),
-      I1 => channel_number(1),
-      I2 => \chan6_reg[31]_0\(19),
-      I3 => \chan6_reg[31]_0\(2),
-      O => validated_data_reg_i_26_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_105_n_0\
     );
-validated_data_reg_i_3: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_106\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000001"
+      INIT => X"9009000000009009"
     )
         port map (
-      I0 => validated_data_reg,
-      I1 => \chan6_reg[31]_0\(16),
-      I2 => \chan6_reg[31]_0\(12),
-      I3 => \chan6_reg[31]_0\(26),
-      I4 => validated_data_reg_i_9_n_0,
-      I5 => validated_data_reg_i_10_n_0,
-      O => \slv_reg25_reg[16]\
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(4),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(4),
+      I4 => chCount_reg(3),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(3),
+      O => \FSM_onehot_curr_state[14]_i_106_n_0\
     );
-validated_data_reg_i_38: unisim.vcomponents.LUT4
+\FSM_onehot_curr_state[14]_i_107\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_107_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_108\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(11),
+      I1 => chCount_reg(11),
+      I2 => chCount_reg(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(9),
+      I4 => chCount_reg(10),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(10),
+      O => \FSM_onehot_curr_state[14]_i_108_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_109\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_109_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_11\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3050305F3F503F5F"
+    )
+        port map (
+      I0 => data0,
+      I1 => data1,
+      I2 => \FSM_onehot_curr_state[14]_i_20_n_0\,
+      I3 => ppm_output_INST_0_i_1_n_0,
+      I4 => data4,
+      I5 => data5,
+      O => \FSM_onehot_curr_state[14]_i_11_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_110\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(3),
+      I4 => chCount_reg(4),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(4),
+      O => \FSM_onehot_curr_state[14]_i_110_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_111\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_111_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_112\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(11),
+      I1 => chCount_reg(11),
+      I2 => chCount_reg(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(9),
+      I4 => chCount_reg(10),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(10),
+      O => \FSM_onehot_curr_state[14]_i_112_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_113\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_113_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_114\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(3),
+      I4 => chCount_reg(4),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(4),
+      O => \FSM_onehot_curr_state[14]_i_114_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_115\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_115_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_12\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"FFFE"
     )
         port map (
-      I0 => \chan5_reg[31]_0\(8),
-      I1 => channel_number(0),
-      I2 => \chan5_reg[31]_0\(12),
-      I3 => \chan5_reg[31]_0\(3),
-      O => validated_data_reg_i_38_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(14),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(13),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(15),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(12),
+      O => \FSM_onehot_curr_state[14]_i_12_n_0\
     );
-validated_data_reg_i_4: unisim.vcomponents.LUT5
+\FSM_onehot_curr_state[14]_i_13\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"DDDDDDDF"
+      INIT => X"FFFE"
     )
         port map (
-      I0 => channel_number(1),
-      I1 => channel_number(2),
-      I2 => validated_data_reg_i_1_4,
-      I3 => validated_data_reg_i_1_5,
-      I4 => channel_number(0),
-      O => validated_data_reg_i_4_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(1),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(0),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(2),
+      O => \FSM_onehot_curr_state[14]_i_13_n_0\
     );
-validated_data_reg_i_5: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_14\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FFFFFFFFFFFFFEFF"
+      INIT => X"FFFE"
     )
         port map (
-      I0 => validated_data_reg_i_1_8,
-      I1 => \chan4_reg[31]_0\(17),
-      I2 => \chan4_reg[31]_0\(0),
-      I3 => channel_number(0),
-      I4 => validated_data_reg_i_1_9,
-      I5 => validated_data_reg_i_1_10,
-      O => validated_data_reg_i_5_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(29),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(28),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(31),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(30),
+      O => \FSM_onehot_curr_state[14]_i_14_n_0\
     );
-validated_data_reg_i_6: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_15\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"9999999999909999"
+      INIT => X"FFFE"
     )
         port map (
-      I0 => channel_number(1),
-      I1 => channel_number(2),
-      I2 => validated_data_reg_i_1_0,
-      I3 => validated_data_reg_i_1_1,
-      I4 => validated_data_reg_i_1_2,
-      I5 => validated_data_reg_i_1_3,
-      O => validated_data_reg_i_6_n_0
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(17),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(16),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(19),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(18),
+      O => \FSM_onehot_curr_state[14]_i_15_n_0\
     );
-validated_data_reg_i_7: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_16\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"FFFE"
     )
         port map (
-      I0 => validated_data_reg_i_20_n_0,
-      I1 => validated_data_reg_i_1_6,
-      I2 => validated_data_reg_i_1_7,
-      I3 => \chan5_reg[31]_0\(14),
-      I4 => \chan5_reg[31]_0\(2),
-      I5 => \chan5_reg[31]_0\(4),
-      O => validated_data_reg_i_7_n_0
+      I0 => \FSM_onehot_curr_state_reg_n_0_[7]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[11]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[3]\,
+      I3 => \FSM_onehot_curr_state_reg_n_0_[13]\,
+      O => \FSM_onehot_curr_state[14]_i_16_n_0\
     );
-validated_data_reg_i_9: unisim.vcomponents.LUT6
+\FSM_onehot_curr_state[14]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"AAABABAB"
     )
         port map (
-      I0 => validated_data_reg_i_3_0,
-      I1 => \chan6_reg[31]_0\(31),
-      I2 => \chan6_reg[31]_0\(23),
-      I3 => \chan6_reg[31]_0\(29),
-      I4 => \chan6_reg[31]_0\(27),
-      I5 => validated_data_reg_i_25_n_0,
-      O => validated_data_reg_i_9_n_0
+      I0 => \FSM_onehot_curr_state[14]_i_7_n_0\,
+      I1 => \FSM_onehot_curr_state[14]_i_8_n_0\,
+      I2 => \FSM_onehot_curr_state[14]_i_9_n_0\,
+      I3 => \FSM_onehot_curr_state[14]_i_10_n_0\,
+      I4 => \FSM_onehot_curr_state[14]_i_11_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_2_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_20\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"01"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg_n_0_[10]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[8]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[12]\,
+      O => \FSM_onehot_curr_state[14]_i_20_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_26\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_17_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_26_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_27\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(27),
+      I4 => chCount_reg(28),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(28),
+      O => \FSM_onehot_curr_state[14]_i_27_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_28\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_28_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFFFFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(8),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(11),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(10),
+      I4 => \FSM_onehot_curr_state[14]_i_12_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_3_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_30\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_18_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_30_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_31\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(28),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(28),
+      I4 => chCount_reg(27),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(27),
+      O => \FSM_onehot_curr_state[14]_i_31_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_32\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_32_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_34\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_19_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_34_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_35\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(27),
+      I4 => chCount_reg(28),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(28),
+      O => \FSM_onehot_curr_state[14]_i_35_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_36\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_36_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_38\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_21_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_38_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_39\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => chCount_reg(29),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_21_0\(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(27),
+      I4 => \FSM_onehot_curr_state_reg[14]_i_21_0\(28),
+      I5 => chCount_reg(28),
+      O => \FSM_onehot_curr_state[14]_i_39_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_4\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00000001"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(4),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(7),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(5),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(6),
+      I4 => \FSM_onehot_curr_state[14]_i_13_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_4_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_40\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_40_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_42\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_42_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_43\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(27),
+      I4 => chCount_reg(28),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(28),
+      O => \FSM_onehot_curr_state[14]_i_43_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_44\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_44_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_46\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_23_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_46_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_47\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(27),
+      I4 => chCount_reg(28),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(28),
+      O => \FSM_onehot_curr_state[14]_i_47_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_48\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_48_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_5\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFFFFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(24),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(27),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(25),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(26),
+      I4 => \FSM_onehot_curr_state[14]_i_14_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_5_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_50\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(31),
+      I1 => chCount_reg(31),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_24_0\(30),
+      I3 => chCount_reg(30),
+      O => \FSM_onehot_curr_state[14]_i_50_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_51\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(29),
+      I1 => chCount_reg(29),
+      I2 => chCount_reg(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(27),
+      I4 => chCount_reg(28),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(28),
+      O => \FSM_onehot_curr_state[14]_i_51_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_52\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(26),
+      I1 => chCount_reg(26),
+      I2 => chCount_reg(24),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(24),
+      I4 => chCount_reg(25),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(25),
+      O => \FSM_onehot_curr_state[14]_i_52_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_54\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_54_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_55\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_55_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_56\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(15),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(15),
+      I4 => chCount_reg(16),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(16),
+      O => \FSM_onehot_curr_state[14]_i_56_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_57\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_57_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_59\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_59_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_6\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFFFFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(20),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(23),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(22),
+      I4 => \FSM_onehot_curr_state[14]_i_15_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_6_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_60\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_60_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_61\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(16),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(16),
+      I4 => chCount_reg(15),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(15),
+      O => \FSM_onehot_curr_state[14]_i_61_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_62\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(13),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(13),
+      I4 => chCount_reg(12),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(12),
+      O => \FSM_onehot_curr_state[14]_i_62_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_64\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_64_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_65\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_65_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_66\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(15),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(15),
+      I4 => chCount_reg(16),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(16),
+      O => \FSM_onehot_curr_state[14]_i_66_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_67\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_67_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_69\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_69_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_7\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFF8FF88888888"
+    )
+        port map (
+      I0 => eqOp,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[14]\,
+      I2 => \FSM_onehot_curr_state[14]_i_3_n_0\,
+      I3 => \FSM_onehot_curr_state[14]_i_4_n_0\,
+      I4 => \frameCount[0]_i_3_n_0\,
+      I5 => \FSM_onehot_curr_state_reg_n_0_[0]\,
+      O => \FSM_onehot_curr_state[14]_i_7_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_70\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_70_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_71\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(15),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(15),
+      I4 => chCount_reg(16),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(16),
+      O => \FSM_onehot_curr_state[14]_i_71_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_72\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_21_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_21_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_21_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_72_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_74\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_74_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_75\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_75_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_76\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(16),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(16),
+      I4 => chCount_reg(15),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(15),
+      O => \FSM_onehot_curr_state[14]_i_76_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_77\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_22_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_77_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_79\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_79_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_8\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000000001"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state[14]_i_16_n_0\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[1]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[9]\,
+      I3 => \FSM_onehot_curr_state_reg_n_0_[5]\,
+      I4 => ppm_output_INST_0_i_2_n_0,
+      I5 => ppm_output_INST_0_i_1_n_0,
+      O => \FSM_onehot_curr_state[14]_i_8_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_80\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => chCount_reg(20),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_23_0\(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(18),
+      I4 => \FSM_onehot_curr_state_reg[14]_i_23_0\(19),
+      I5 => chCount_reg(19),
+      O => \FSM_onehot_curr_state[14]_i_80_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_81\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(15),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(15),
+      I4 => chCount_reg(16),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(16),
+      O => \FSM_onehot_curr_state[14]_i_81_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_82\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_23_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_23_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_23_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_82_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_84\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(23),
+      I1 => chCount_reg(23),
+      I2 => chCount_reg(21),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(21),
+      I4 => chCount_reg(22),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(22),
+      O => \FSM_onehot_curr_state[14]_i_84_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_85\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(20),
+      I1 => chCount_reg(20),
+      I2 => chCount_reg(18),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(18),
+      I4 => chCount_reg(19),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(19),
+      O => \FSM_onehot_curr_state[14]_i_85_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_86\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(17),
+      I1 => chCount_reg(17),
+      I2 => chCount_reg(16),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(16),
+      I4 => chCount_reg(15),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(15),
+      O => \FSM_onehot_curr_state[14]_i_86_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_87\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_24_0\(14),
+      I1 => chCount_reg(14),
+      I2 => chCount_reg(12),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_24_0\(12),
+      I4 => chCount_reg(13),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_24_0\(13),
+      O => \FSM_onehot_curr_state[14]_i_87_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_88\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(10),
+      I1 => chCount_reg(10),
+      I2 => chCount_reg(11),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(11),
+      I4 => chCount_reg(9),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(9),
+      O => \FSM_onehot_curr_state[14]_i_88_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_89\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_89_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_9\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"000000001D1D00FF"
+    )
+        port map (
+      I0 => data2,
+      I1 => ppm_output_INST_0_i_1_n_0,
+      I2 => data3,
+      I3 => data6,
+      I4 => \FSM_onehot_curr_state[14]_i_20_n_0\,
+      I5 => \FSM_onehot_curr_state[14]_i_10_n_0\,
+      O => \FSM_onehot_curr_state[14]_i_9_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_90\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(3),
+      I4 => chCount_reg(4),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(4),
+      O => \FSM_onehot_curr_state[14]_i_90_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_91\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_17_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_17_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_17_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_91_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_92\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(11),
+      I1 => chCount_reg(11),
+      I2 => chCount_reg(9),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(9),
+      I4 => chCount_reg(10),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(10),
+      O => \FSM_onehot_curr_state[14]_i_92_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_93\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_93_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_94\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(4),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(4),
+      I4 => chCount_reg(3),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(3),
+      O => \FSM_onehot_curr_state[14]_i_94_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_95\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_18_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_18_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_18_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_95_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_96\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(10),
+      I1 => chCount_reg(10),
+      I2 => chCount_reg(11),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(11),
+      I4 => chCount_reg(9),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(9),
+      O => \FSM_onehot_curr_state[14]_i_96_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_97\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(8),
+      I1 => chCount_reg(8),
+      I2 => chCount_reg(6),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(6),
+      I4 => chCount_reg(7),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(7),
+      O => \FSM_onehot_curr_state[14]_i_97_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_98\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(5),
+      I1 => chCount_reg(5),
+      I2 => chCount_reg(3),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(3),
+      I4 => chCount_reg(4),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(4),
+      O => \FSM_onehot_curr_state[14]_i_98_n_0\
+    );
+\FSM_onehot_curr_state[14]_i_99\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_19_0\(1),
+      I1 => chCount_reg(1),
+      I2 => chCount_reg(2),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_19_0\(2),
+      I4 => chCount_reg(0),
+      I5 => \FSM_onehot_curr_state_reg[14]_i_19_0\(0),
+      O => \FSM_onehot_curr_state[14]_i_99_n_0\
+    );
+\FSM_onehot_curr_state[1]_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg_n_0_[14]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[0]\,
+      O => \FSM_onehot_curr_state[1]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[0]\: unisim.vcomponents.FDSE
+    generic map(
+      INIT => '1'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => '0',
+      Q => \FSM_onehot_curr_state_reg_n_0_[0]\,
+      S => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[10]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[9]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[10]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[11]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[10]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[11]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[12]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[11]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[12]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[13]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[12]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[13]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[13]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[14]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_17\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_25_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_17_CO_UNCONNECTED\(3),
+      CO(2) => data2,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_17_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_17_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_17_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_26_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_27_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_28_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_18\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_29_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_18_CO_UNCONNECTED\(3),
+      CO(2) => data3,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_18_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_18_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_18_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_30_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_31_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_32_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_19\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_33_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_19_CO_UNCONNECTED\(3),
+      CO(2) => data6,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_19_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_19_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_19_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_34_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_35_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_36_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_21\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_37_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_21_CO_UNCONNECTED\(3),
+      CO(2) => data0,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_21_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_21_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_21_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_38_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_39_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_40_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_22\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_41_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_22_CO_UNCONNECTED\(3),
+      CO(2) => data1,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_22_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_22_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_22_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_42_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_43_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_44_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_23\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_45_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_23_CO_UNCONNECTED\(3),
+      CO(2) => data4,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_23_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_23_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_23_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_46_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_47_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_48_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_24\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_49_n_0\,
+      CO(3) => \NLW_FSM_onehot_curr_state_reg[14]_i_24_CO_UNCONNECTED\(3),
+      CO(2) => data5,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_24_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_24_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_24_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \FSM_onehot_curr_state[14]_i_50_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_51_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_52_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_25\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_53_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_25_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_25_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_25_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_25_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_25_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_54_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_55_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_56_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_57_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_29\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_58_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_29_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_29_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_29_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_29_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_29_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_59_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_60_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_61_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_62_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_33\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_63_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_33_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_33_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_33_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_33_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_33_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_64_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_65_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_66_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_67_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_37\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_68_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_37_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_37_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_37_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_37_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_37_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_69_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_70_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_71_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_72_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_41\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_73_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_41_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_41_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_41_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_41_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_41_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_74_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_75_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_76_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_77_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_45\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_78_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_45_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_45_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_45_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_45_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_45_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_79_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_80_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_81_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_82_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_49\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \FSM_onehot_curr_state_reg[14]_i_83_n_0\,
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_49_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_49_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_49_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_49_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_49_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_84_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_85_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_86_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_87_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_53\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_53_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_53_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_53_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_53_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_53_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_88_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_89_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_90_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_91_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_58\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_58_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_58_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_58_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_58_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_58_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_92_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_93_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_94_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_95_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_63\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_63_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_63_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_63_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_63_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_63_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_96_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_97_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_98_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_99_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_68\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_68_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_68_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_68_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_68_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_68_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_100_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_101_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_102_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_103_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_73\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_73_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_73_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_73_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_73_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_73_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_104_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_105_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_106_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_107_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_78\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_78_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_78_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_78_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_78_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_78_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_108_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_109_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_110_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_111_n_0\
+    );
+\FSM_onehot_curr_state_reg[14]_i_83\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \FSM_onehot_curr_state_reg[14]_i_83_n_0\,
+      CO(2) => \FSM_onehot_curr_state_reg[14]_i_83_n_1\,
+      CO(1) => \FSM_onehot_curr_state_reg[14]_i_83_n_2\,
+      CO(0) => \FSM_onehot_curr_state_reg[14]_i_83_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_FSM_onehot_curr_state_reg[14]_i_83_O_UNCONNECTED\(3 downto 0),
+      S(3) => \FSM_onehot_curr_state[14]_i_112_n_0\,
+      S(2) => \FSM_onehot_curr_state[14]_i_113_n_0\,
+      S(1) => \FSM_onehot_curr_state[14]_i_114_n_0\,
+      S(0) => \FSM_onehot_curr_state[14]_i_115_n_0\
+    );
+\FSM_onehot_curr_state_reg[1]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state[1]_i_1_n_0\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[1]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[2]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[1]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[2]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[3]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[2]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[3]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[4]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[3]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[4]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[5]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[4]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[5]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[6]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[5]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[6]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[7]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[6]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[7]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[8]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[7]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[8]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\FSM_onehot_curr_state_reg[9]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => s00_axi_aclk,
+      CE => \FSM_onehot_curr_state[14]_i_2_n_0\,
+      D => \FSM_onehot_curr_state_reg_n_0_[8]\,
+      Q => \FSM_onehot_curr_state_reg_n_0_[9]\,
+      R => \FSM_onehot_curr_state[14]_i_1_n_0\
+    );
+\chCount[0]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"AAABABAB"
+    )
+        port map (
+      I0 => \frameCount[0]_i_1_n_0\,
+      I1 => \FSM_onehot_curr_state[14]_i_8_n_0\,
+      I2 => \FSM_onehot_curr_state[14]_i_9_n_0\,
+      I3 => \FSM_onehot_curr_state[14]_i_10_n_0\,
+      I4 => \FSM_onehot_curr_state[14]_i_11_n_0\,
+      O => chCount0
+    );
+\chCount[0]_i_3\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => chCount_reg(0),
+      O => \chCount[0]_i_3_n_0\
+    );
+\chCount_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[0]_i_2_n_7\,
+      Q => chCount_reg(0),
+      R => chCount0
+    );
+\chCount_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \chCount_reg[0]_i_2_n_0\,
+      CO(2) => \chCount_reg[0]_i_2_n_1\,
+      CO(1) => \chCount_reg[0]_i_2_n_2\,
+      CO(0) => \chCount_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \chCount_reg[0]_i_2_n_4\,
+      O(2) => \chCount_reg[0]_i_2_n_5\,
+      O(1) => \chCount_reg[0]_i_2_n_6\,
+      O(0) => \chCount_reg[0]_i_2_n_7\,
+      S(3 downto 1) => chCount_reg(3 downto 1),
+      S(0) => \chCount[0]_i_3_n_0\
+    );
+\chCount_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[8]_i_1_n_5\,
+      Q => chCount_reg(10),
+      R => chCount0
+    );
+\chCount_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[8]_i_1_n_4\,
+      Q => chCount_reg(11),
+      R => chCount0
+    );
+\chCount_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[12]_i_1_n_7\,
+      Q => chCount_reg(12),
+      R => chCount0
+    );
+\chCount_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[8]_i_1_n_0\,
+      CO(3) => \chCount_reg[12]_i_1_n_0\,
+      CO(2) => \chCount_reg[12]_i_1_n_1\,
+      CO(1) => \chCount_reg[12]_i_1_n_2\,
+      CO(0) => \chCount_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[12]_i_1_n_4\,
+      O(2) => \chCount_reg[12]_i_1_n_5\,
+      O(1) => \chCount_reg[12]_i_1_n_6\,
+      O(0) => \chCount_reg[12]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(15 downto 12)
+    );
+\chCount_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[12]_i_1_n_6\,
+      Q => chCount_reg(13),
+      R => chCount0
+    );
+\chCount_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[12]_i_1_n_5\,
+      Q => chCount_reg(14),
+      R => chCount0
+    );
+\chCount_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[12]_i_1_n_4\,
+      Q => chCount_reg(15),
+      R => chCount0
+    );
+\chCount_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[16]_i_1_n_7\,
+      Q => chCount_reg(16),
+      R => chCount0
+    );
+\chCount_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[12]_i_1_n_0\,
+      CO(3) => \chCount_reg[16]_i_1_n_0\,
+      CO(2) => \chCount_reg[16]_i_1_n_1\,
+      CO(1) => \chCount_reg[16]_i_1_n_2\,
+      CO(0) => \chCount_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[16]_i_1_n_4\,
+      O(2) => \chCount_reg[16]_i_1_n_5\,
+      O(1) => \chCount_reg[16]_i_1_n_6\,
+      O(0) => \chCount_reg[16]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(19 downto 16)
+    );
+\chCount_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[16]_i_1_n_6\,
+      Q => chCount_reg(17),
+      R => chCount0
+    );
+\chCount_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[16]_i_1_n_5\,
+      Q => chCount_reg(18),
+      R => chCount0
+    );
+\chCount_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[16]_i_1_n_4\,
+      Q => chCount_reg(19),
+      R => chCount0
+    );
+\chCount_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[0]_i_2_n_6\,
+      Q => chCount_reg(1),
+      R => chCount0
+    );
+\chCount_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[20]_i_1_n_7\,
+      Q => chCount_reg(20),
+      R => chCount0
+    );
+\chCount_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[16]_i_1_n_0\,
+      CO(3) => \chCount_reg[20]_i_1_n_0\,
+      CO(2) => \chCount_reg[20]_i_1_n_1\,
+      CO(1) => \chCount_reg[20]_i_1_n_2\,
+      CO(0) => \chCount_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[20]_i_1_n_4\,
+      O(2) => \chCount_reg[20]_i_1_n_5\,
+      O(1) => \chCount_reg[20]_i_1_n_6\,
+      O(0) => \chCount_reg[20]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(23 downto 20)
+    );
+\chCount_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[20]_i_1_n_6\,
+      Q => chCount_reg(21),
+      R => chCount0
+    );
+\chCount_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[20]_i_1_n_5\,
+      Q => chCount_reg(22),
+      R => chCount0
+    );
+\chCount_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[20]_i_1_n_4\,
+      Q => chCount_reg(23),
+      R => chCount0
+    );
+\chCount_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[24]_i_1_n_7\,
+      Q => chCount_reg(24),
+      R => chCount0
+    );
+\chCount_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[20]_i_1_n_0\,
+      CO(3) => \chCount_reg[24]_i_1_n_0\,
+      CO(2) => \chCount_reg[24]_i_1_n_1\,
+      CO(1) => \chCount_reg[24]_i_1_n_2\,
+      CO(0) => \chCount_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[24]_i_1_n_4\,
+      O(2) => \chCount_reg[24]_i_1_n_5\,
+      O(1) => \chCount_reg[24]_i_1_n_6\,
+      O(0) => \chCount_reg[24]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(27 downto 24)
+    );
+\chCount_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[24]_i_1_n_6\,
+      Q => chCount_reg(25),
+      R => chCount0
+    );
+\chCount_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[24]_i_1_n_5\,
+      Q => chCount_reg(26),
+      R => chCount0
+    );
+\chCount_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[24]_i_1_n_4\,
+      Q => chCount_reg(27),
+      R => chCount0
+    );
+\chCount_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[28]_i_1_n_7\,
+      Q => chCount_reg(28),
+      R => chCount0
+    );
+\chCount_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_chCount_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \chCount_reg[28]_i_1_n_1\,
+      CO(1) => \chCount_reg[28]_i_1_n_2\,
+      CO(0) => \chCount_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[28]_i_1_n_4\,
+      O(2) => \chCount_reg[28]_i_1_n_5\,
+      O(1) => \chCount_reg[28]_i_1_n_6\,
+      O(0) => \chCount_reg[28]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(31 downto 28)
+    );
+\chCount_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[28]_i_1_n_6\,
+      Q => chCount_reg(29),
+      R => chCount0
+    );
+\chCount_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[0]_i_2_n_5\,
+      Q => chCount_reg(2),
+      R => chCount0
+    );
+\chCount_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[28]_i_1_n_5\,
+      Q => chCount_reg(30),
+      R => chCount0
+    );
+\chCount_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[28]_i_1_n_4\,
+      Q => chCount_reg(31),
+      R => chCount0
+    );
+\chCount_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[0]_i_2_n_4\,
+      Q => chCount_reg(3),
+      R => chCount0
+    );
+\chCount_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[4]_i_1_n_7\,
+      Q => chCount_reg(4),
+      R => chCount0
+    );
+\chCount_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[0]_i_2_n_0\,
+      CO(3) => \chCount_reg[4]_i_1_n_0\,
+      CO(2) => \chCount_reg[4]_i_1_n_1\,
+      CO(1) => \chCount_reg[4]_i_1_n_2\,
+      CO(0) => \chCount_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[4]_i_1_n_4\,
+      O(2) => \chCount_reg[4]_i_1_n_5\,
+      O(1) => \chCount_reg[4]_i_1_n_6\,
+      O(0) => \chCount_reg[4]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(7 downto 4)
+    );
+\chCount_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[4]_i_1_n_6\,
+      Q => chCount_reg(5),
+      R => chCount0
+    );
+\chCount_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[4]_i_1_n_5\,
+      Q => chCount_reg(6),
+      R => chCount0
+    );
+\chCount_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[4]_i_1_n_4\,
+      Q => chCount_reg(7),
+      R => chCount0
+    );
+\chCount_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[8]_i_1_n_7\,
+      Q => chCount_reg(8),
+      R => chCount0
+    );
+\chCount_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \chCount_reg[4]_i_1_n_0\,
+      CO(3) => \chCount_reg[8]_i_1_n_0\,
+      CO(2) => \chCount_reg[8]_i_1_n_1\,
+      CO(1) => \chCount_reg[8]_i_1_n_2\,
+      CO(0) => \chCount_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \chCount_reg[8]_i_1_n_4\,
+      O(2) => \chCount_reg[8]_i_1_n_5\,
+      O(1) => \chCount_reg[8]_i_1_n_6\,
+      O(0) => \chCount_reg[8]_i_1_n_7\,
+      S(3 downto 0) => chCount_reg(11 downto 8)
+    );
+\chCount_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \chCount_reg[8]_i_1_n_6\,
+      Q => chCount_reg(9),
+      R => chCount0
+    );
+\frameCount[0]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FF8A8A8AFFFFFFFF"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg_n_0_[0]\,
+      I1 => \frameCount[0]_i_3_n_0\,
+      I2 => \frameCount[0]_i_4_n_0\,
+      I3 => \FSM_onehot_curr_state_reg_n_0_[14]\,
+      I4 => eqOp,
+      I5 => s00_axi_aresetn,
+      O => \frameCount[0]_i_1_n_0\
+    );
+\frameCount[0]_i_10\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(10),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(9),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(11),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(8),
+      O => \frameCount[0]_i_10_n_0\
+    );
+\frameCount[0]_i_12\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"9009"
+    )
+        port map (
+      I0 => \frameCount_reg[0]_i_5_0\(31),
+      I1 => frameCount_reg(31),
+      I2 => \frameCount_reg[0]_i_5_0\(30),
+      I3 => frameCount_reg(30),
+      O => \frameCount[0]_i_12_n_0\
+    );
+\frameCount[0]_i_13\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(28),
+      I1 => \frameCount_reg[0]_i_5_0\(28),
+      I2 => frameCount_reg(27),
+      I3 => \frameCount_reg[0]_i_5_0\(27),
+      I4 => \frameCount_reg[0]_i_5_0\(29),
+      I5 => frameCount_reg(29),
+      O => \frameCount[0]_i_13_n_0\
+    );
+\frameCount[0]_i_14\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(24),
+      I1 => \frameCount_reg[0]_i_5_0\(24),
+      I2 => frameCount_reg(25),
+      I3 => \frameCount_reg[0]_i_5_0\(25),
+      I4 => \frameCount_reg[0]_i_5_0\(26),
+      I5 => frameCount_reg(26),
+      O => \frameCount[0]_i_14_n_0\
+    );
+\frameCount[0]_i_16\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(21),
+      I1 => \frameCount_reg[0]_i_5_0\(21),
+      I2 => frameCount_reg(22),
+      I3 => \frameCount_reg[0]_i_5_0\(22),
+      I4 => \frameCount_reg[0]_i_5_0\(23),
+      I5 => frameCount_reg(23),
+      O => \frameCount[0]_i_16_n_0\
+    );
+\frameCount[0]_i_17\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(18),
+      I1 => \frameCount_reg[0]_i_5_0\(18),
+      I2 => frameCount_reg(19),
+      I3 => \frameCount_reg[0]_i_5_0\(19),
+      I4 => \frameCount_reg[0]_i_5_0\(20),
+      I5 => frameCount_reg(20),
+      O => \frameCount[0]_i_17_n_0\
+    );
+\frameCount[0]_i_18\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(15),
+      I1 => \frameCount_reg[0]_i_5_0\(15),
+      I2 => frameCount_reg(16),
+      I3 => \frameCount_reg[0]_i_5_0\(16),
+      I4 => \frameCount_reg[0]_i_5_0\(17),
+      I5 => frameCount_reg(17),
+      O => \frameCount[0]_i_18_n_0\
+    );
+\frameCount[0]_i_19\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(14),
+      I1 => \frameCount_reg[0]_i_5_0\(14),
+      I2 => frameCount_reg(12),
+      I3 => \frameCount_reg[0]_i_5_0\(12),
+      I4 => \frameCount_reg[0]_i_5_0\(13),
+      I5 => frameCount_reg(13),
+      O => \frameCount[0]_i_19_n_0\
+    );
+\frameCount[0]_i_20\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(9),
+      I1 => \frameCount_reg[0]_i_5_0\(9),
+      I2 => frameCount_reg(10),
+      I3 => \frameCount_reg[0]_i_5_0\(10),
+      I4 => \frameCount_reg[0]_i_5_0\(11),
+      I5 => frameCount_reg(11),
+      O => \frameCount[0]_i_20_n_0\
+    );
+\frameCount[0]_i_21\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(6),
+      I1 => \frameCount_reg[0]_i_5_0\(6),
+      I2 => frameCount_reg(7),
+      I3 => \frameCount_reg[0]_i_5_0\(7),
+      I4 => \frameCount_reg[0]_i_5_0\(8),
+      I5 => frameCount_reg(8),
+      O => \frameCount[0]_i_21_n_0\
+    );
+\frameCount[0]_i_22\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(3),
+      I1 => \frameCount_reg[0]_i_5_0\(3),
+      I2 => frameCount_reg(4),
+      I3 => \frameCount_reg[0]_i_5_0\(4),
+      I4 => \frameCount_reg[0]_i_5_0\(5),
+      I5 => frameCount_reg(5),
+      O => \frameCount[0]_i_22_n_0\
+    );
+\frameCount[0]_i_23\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"9009000000009009"
+    )
+        port map (
+      I0 => frameCount_reg(0),
+      I1 => \frameCount_reg[0]_i_5_0\(0),
+      I2 => frameCount_reg(1),
+      I3 => \frameCount_reg[0]_i_5_0\(1),
+      I4 => \frameCount_reg[0]_i_5_0\(2),
+      I5 => frameCount_reg(2),
+      O => \frameCount[0]_i_23_n_0\
+    );
+\frameCount[0]_i_3\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state[14]_i_15_n_0\,
+      I1 => \frameCount[0]_i_7_n_0\,
+      I2 => \FSM_onehot_curr_state[14]_i_14_n_0\,
+      I3 => \frameCount[0]_i_8_n_0\,
+      O => \frameCount[0]_i_3_n_0\
+    );
+\frameCount[0]_i_4\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0004"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state[14]_i_13_n_0\,
+      I1 => \frameCount[0]_i_9_n_0\,
+      I2 => \FSM_onehot_curr_state[14]_i_12_n_0\,
+      I3 => \frameCount[0]_i_10_n_0\,
+      O => \frameCount[0]_i_4_n_0\
+    );
+\frameCount[0]_i_6\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => frameCount_reg(0),
+      O => \frameCount[0]_i_6_n_0\
+    );
+\frameCount[0]_i_7\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(22),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(21),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(23),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(20),
+      O => \frameCount[0]_i_7_n_0\
+    );
+\frameCount[0]_i_8\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(26),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(25),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(27),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(24),
+      O => \frameCount[0]_i_8_n_0\
+    );
+\frameCount[0]_i_9\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0001"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg[14]_i_22_0\(6),
+      I1 => \FSM_onehot_curr_state_reg[14]_i_22_0\(5),
+      I2 => \FSM_onehot_curr_state_reg[14]_i_22_0\(7),
+      I3 => \FSM_onehot_curr_state_reg[14]_i_22_0\(4),
+      O => \frameCount[0]_i_9_n_0\
+    );
+\frameCount_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[0]_i_2_n_7\,
+      Q => frameCount_reg(0),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[0]_i_11\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[0]_i_15_n_0\,
+      CO(3) => \frameCount_reg[0]_i_11_n_0\,
+      CO(2) => \frameCount_reg[0]_i_11_n_1\,
+      CO(1) => \frameCount_reg[0]_i_11_n_2\,
+      CO(0) => \frameCount_reg[0]_i_11_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_frameCount_reg[0]_i_11_O_UNCONNECTED\(3 downto 0),
+      S(3) => \frameCount[0]_i_16_n_0\,
+      S(2) => \frameCount[0]_i_17_n_0\,
+      S(1) => \frameCount[0]_i_18_n_0\,
+      S(0) => \frameCount[0]_i_19_n_0\
+    );
+\frameCount_reg[0]_i_15\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \frameCount_reg[0]_i_15_n_0\,
+      CO(2) => \frameCount_reg[0]_i_15_n_1\,
+      CO(1) => \frameCount_reg[0]_i_15_n_2\,
+      CO(0) => \frameCount_reg[0]_i_15_n_3\,
+      CYINIT => '1',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_frameCount_reg[0]_i_15_O_UNCONNECTED\(3 downto 0),
+      S(3) => \frameCount[0]_i_20_n_0\,
+      S(2) => \frameCount[0]_i_21_n_0\,
+      S(1) => \frameCount[0]_i_22_n_0\,
+      S(0) => \frameCount[0]_i_23_n_0\
+    );
+\frameCount_reg[0]_i_2\: unisim.vcomponents.CARRY4
+     port map (
+      CI => '0',
+      CO(3) => \frameCount_reg[0]_i_2_n_0\,
+      CO(2) => \frameCount_reg[0]_i_2_n_1\,
+      CO(1) => \frameCount_reg[0]_i_2_n_2\,
+      CO(0) => \frameCount_reg[0]_i_2_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0001",
+      O(3) => \frameCount_reg[0]_i_2_n_4\,
+      O(2) => \frameCount_reg[0]_i_2_n_5\,
+      O(1) => \frameCount_reg[0]_i_2_n_6\,
+      O(0) => \frameCount_reg[0]_i_2_n_7\,
+      S(3 downto 1) => frameCount_reg(3 downto 1),
+      S(0) => \frameCount[0]_i_6_n_0\
+    );
+\frameCount_reg[0]_i_5\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[0]_i_11_n_0\,
+      CO(3) => \NLW_frameCount_reg[0]_i_5_CO_UNCONNECTED\(3),
+      CO(2) => eqOp,
+      CO(1) => \frameCount_reg[0]_i_5_n_2\,
+      CO(0) => \frameCount_reg[0]_i_5_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3 downto 0) => \NLW_frameCount_reg[0]_i_5_O_UNCONNECTED\(3 downto 0),
+      S(3) => '0',
+      S(2) => \frameCount[0]_i_12_n_0\,
+      S(1) => \frameCount[0]_i_13_n_0\,
+      S(0) => \frameCount[0]_i_14_n_0\
+    );
+\frameCount_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[8]_i_1_n_5\,
+      Q => frameCount_reg(10),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[8]_i_1_n_4\,
+      Q => frameCount_reg(11),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[12]_i_1_n_7\,
+      Q => frameCount_reg(12),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[12]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[8]_i_1_n_0\,
+      CO(3) => \frameCount_reg[12]_i_1_n_0\,
+      CO(2) => \frameCount_reg[12]_i_1_n_1\,
+      CO(1) => \frameCount_reg[12]_i_1_n_2\,
+      CO(0) => \frameCount_reg[12]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[12]_i_1_n_4\,
+      O(2) => \frameCount_reg[12]_i_1_n_5\,
+      O(1) => \frameCount_reg[12]_i_1_n_6\,
+      O(0) => \frameCount_reg[12]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(15 downto 12)
+    );
+\frameCount_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[12]_i_1_n_6\,
+      Q => frameCount_reg(13),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[12]_i_1_n_5\,
+      Q => frameCount_reg(14),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[12]_i_1_n_4\,
+      Q => frameCount_reg(15),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[16]_i_1_n_7\,
+      Q => frameCount_reg(16),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[16]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[12]_i_1_n_0\,
+      CO(3) => \frameCount_reg[16]_i_1_n_0\,
+      CO(2) => \frameCount_reg[16]_i_1_n_1\,
+      CO(1) => \frameCount_reg[16]_i_1_n_2\,
+      CO(0) => \frameCount_reg[16]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[16]_i_1_n_4\,
+      O(2) => \frameCount_reg[16]_i_1_n_5\,
+      O(1) => \frameCount_reg[16]_i_1_n_6\,
+      O(0) => \frameCount_reg[16]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(19 downto 16)
+    );
+\frameCount_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[16]_i_1_n_6\,
+      Q => frameCount_reg(17),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[16]_i_1_n_5\,
+      Q => frameCount_reg(18),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[16]_i_1_n_4\,
+      Q => frameCount_reg(19),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[0]_i_2_n_6\,
+      Q => frameCount_reg(1),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[20]_i_1_n_7\,
+      Q => frameCount_reg(20),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[20]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[16]_i_1_n_0\,
+      CO(3) => \frameCount_reg[20]_i_1_n_0\,
+      CO(2) => \frameCount_reg[20]_i_1_n_1\,
+      CO(1) => \frameCount_reg[20]_i_1_n_2\,
+      CO(0) => \frameCount_reg[20]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[20]_i_1_n_4\,
+      O(2) => \frameCount_reg[20]_i_1_n_5\,
+      O(1) => \frameCount_reg[20]_i_1_n_6\,
+      O(0) => \frameCount_reg[20]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(23 downto 20)
+    );
+\frameCount_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[20]_i_1_n_6\,
+      Q => frameCount_reg(21),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[20]_i_1_n_5\,
+      Q => frameCount_reg(22),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[20]_i_1_n_4\,
+      Q => frameCount_reg(23),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[24]_i_1_n_7\,
+      Q => frameCount_reg(24),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[24]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[20]_i_1_n_0\,
+      CO(3) => \frameCount_reg[24]_i_1_n_0\,
+      CO(2) => \frameCount_reg[24]_i_1_n_1\,
+      CO(1) => \frameCount_reg[24]_i_1_n_2\,
+      CO(0) => \frameCount_reg[24]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[24]_i_1_n_4\,
+      O(2) => \frameCount_reg[24]_i_1_n_5\,
+      O(1) => \frameCount_reg[24]_i_1_n_6\,
+      O(0) => \frameCount_reg[24]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(27 downto 24)
+    );
+\frameCount_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[24]_i_1_n_6\,
+      Q => frameCount_reg(25),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[24]_i_1_n_5\,
+      Q => frameCount_reg(26),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[24]_i_1_n_4\,
+      Q => frameCount_reg(27),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[28]_i_1_n_7\,
+      Q => frameCount_reg(28),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[28]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[24]_i_1_n_0\,
+      CO(3) => \NLW_frameCount_reg[28]_i_1_CO_UNCONNECTED\(3),
+      CO(2) => \frameCount_reg[28]_i_1_n_1\,
+      CO(1) => \frameCount_reg[28]_i_1_n_2\,
+      CO(0) => \frameCount_reg[28]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[28]_i_1_n_4\,
+      O(2) => \frameCount_reg[28]_i_1_n_5\,
+      O(1) => \frameCount_reg[28]_i_1_n_6\,
+      O(0) => \frameCount_reg[28]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(31 downto 28)
+    );
+\frameCount_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[28]_i_1_n_6\,
+      Q => frameCount_reg(29),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[0]_i_2_n_5\,
+      Q => frameCount_reg(2),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[28]_i_1_n_5\,
+      Q => frameCount_reg(30),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[28]_i_1_n_4\,
+      Q => frameCount_reg(31),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[0]_i_2_n_4\,
+      Q => frameCount_reg(3),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[4]_i_1_n_7\,
+      Q => frameCount_reg(4),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[4]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[0]_i_2_n_0\,
+      CO(3) => \frameCount_reg[4]_i_1_n_0\,
+      CO(2) => \frameCount_reg[4]_i_1_n_1\,
+      CO(1) => \frameCount_reg[4]_i_1_n_2\,
+      CO(0) => \frameCount_reg[4]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[4]_i_1_n_4\,
+      O(2) => \frameCount_reg[4]_i_1_n_5\,
+      O(1) => \frameCount_reg[4]_i_1_n_6\,
+      O(0) => \frameCount_reg[4]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(7 downto 4)
+    );
+\frameCount_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[4]_i_1_n_6\,
+      Q => frameCount_reg(5),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[4]_i_1_n_5\,
+      Q => frameCount_reg(6),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[4]_i_1_n_4\,
+      Q => frameCount_reg(7),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[8]_i_1_n_7\,
+      Q => frameCount_reg(8),
+      R => \frameCount[0]_i_1_n_0\
+    );
+\frameCount_reg[8]_i_1\: unisim.vcomponents.CARRY4
+     port map (
+      CI => \frameCount_reg[4]_i_1_n_0\,
+      CO(3) => \frameCount_reg[8]_i_1_n_0\,
+      CO(2) => \frameCount_reg[8]_i_1_n_1\,
+      CO(1) => \frameCount_reg[8]_i_1_n_2\,
+      CO(0) => \frameCount_reg[8]_i_1_n_3\,
+      CYINIT => '0',
+      DI(3 downto 0) => B"0000",
+      O(3) => \frameCount_reg[8]_i_1_n_4\,
+      O(2) => \frameCount_reg[8]_i_1_n_5\,
+      O(1) => \frameCount_reg[8]_i_1_n_6\,
+      O(0) => \frameCount_reg[8]_i_1_n_7\,
+      S(3 downto 0) => frameCount_reg(11 downto 8)
+    );
+\frameCount_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => s00_axi_aclk,
+      CE => '1',
+      D => \frameCount_reg[8]_i_1_n_6\,
+      Q => frameCount_reg(9),
+      R => \frameCount[0]_i_1_n_0\
+    );
+ppm_output_INST_0: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FEFFFE00"
+    )
+        port map (
+      I0 => ppm_output_INST_0_i_1_n_0,
+      I1 => ppm_output_INST_0_i_2_n_0,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[14]\,
+      I3 => Q(0),
+      I4 => ppm_input,
+      O => ppm_output
+    );
+ppm_output_INST_0_i_1: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"FE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg_n_0_[6]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[2]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[10]\,
+      O => ppm_output_INST_0_i_1_n_0
+    );
+ppm_output_INST_0_i_2: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"FE"
+    )
+        port map (
+      I0 => \FSM_onehot_curr_state_reg_n_0_[4]\,
+      I1 => \FSM_onehot_curr_state_reg_n_0_[8]\,
+      I2 => \FSM_onehot_curr_state_reg_n_0_[12]\,
+      O => ppm_output_INST_0_i_2_n_0
     );
 end STRUCTURE;
 library IEEE;
@@ -13171,15 +6954,15 @@ entity MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
     axi_bvalid_reg_0 : in STD_LOGIC;
     aw_en_reg_1 : in STD_LOGIC;
     axi_rvalid_reg_0 : in STD_LOGIC;
-    s00_axi_awvalid : in STD_LOGIC;
-    s00_axi_wvalid : in STD_LOGIC;
-    s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s00_axi_aresetn : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_araddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_arvalid : in STD_LOGIC;
     ppm_input : in STD_LOGIC;
-    s00_axi_aresetn : in STD_LOGIC
+    s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s00_axi_awvalid : in STD_LOGIC;
+    s00_axi_wvalid : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI : entity is "axi_ppm_v1_0_S00_AXI";
@@ -13587,9 +7370,6 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \^axi_wready_reg_0\ : STD_LOGIC;
   signal cap_done : STD_LOGIC;
   signal clear : STD_LOGIC;
-  signal generate_channel_n_0 : STD_LOGIC;
-  signal generate_channel_n_4 : STD_LOGIC;
-  signal generate_channel_n_5 : STD_LOGIC;
   signal p_0_in : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal p_1_in : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal reg_data_out : STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -13597,7 +7377,6 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal sel0 : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal slv_reg0 : STD_LOGIC_VECTOR ( 31 downto 1 );
   signal \slv_reg0[31]_i_2_n_0\ : STD_LOGIC;
-  signal \slv_reg0[31]_i_3_n_0\ : STD_LOGIC;
   signal \slv_reg0__0\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal slv_reg10 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal slv_reg11 : STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -13709,19 +7488,21 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \slv_reg22[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg22[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg22[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg22[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg22[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg23 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg23[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg23[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg23[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg23[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg23[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg24 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg24[15]_i_1_n_0\ : STD_LOGIC;
+  signal \slv_reg24[15]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg24[23]_i_1_n_0\ : STD_LOGIC;
+  signal \slv_reg24[23]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg24[31]_i_1_n_0\ : STD_LOGIC;
+  signal \slv_reg24[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg24[7]_i_1_n_0\ : STD_LOGIC;
+  signal \slv_reg24[7]_i_2_n_0\ : STD_LOGIC;
   signal slv_reg25 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg25[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg25[23]_i_1_n_0\ : STD_LOGIC;
@@ -13746,12 +7527,10 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \slv_reg29[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg29[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg29[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg29[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg29[7]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg2[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg2[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg2[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg2[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg2[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg3 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal slv_reg30 : STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -13783,83 +7562,29 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   signal \slv_reg6[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg6[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg6[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg6[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg6[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg7 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg7[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg7[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg7[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg7[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg7[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg8 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg8[15]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg8[23]_i_1_n_0\ : STD_LOGIC;
   signal \slv_reg8[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg8[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg8[7]_i_1_n_0\ : STD_LOGIC;
   signal slv_reg9 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \slv_reg9[15]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg9[15]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg9[23]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg9[23]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg9[31]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg9[31]_i_2_n_0\ : STD_LOGIC;
   signal \slv_reg9[7]_i_1_n_0\ : STD_LOGIC;
-  signal \slv_reg9[7]_i_2_n_0\ : STD_LOGIC;
   signal slv_reg_rden : STD_LOGIC;
-  signal start_of_frame : STD_LOGIC;
-  signal start_of_frame_reg_i_10_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_1_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_3_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_4_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_5_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_6_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_7_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_8_n_0 : STD_LOGIC;
-  signal start_of_frame_reg_i_9_n_0 : STD_LOGIC;
-  signal validated_data : STD_LOGIC;
-  signal \validated_data__0\ : STD_LOGIC;
-  signal validated_data_reg_i_11_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_12_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_13_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_14_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_15_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_16_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_17_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_18_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_19_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_21_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_22_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_23_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_24_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_27_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_28_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_29_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_30_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_31_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_32_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_33_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_34_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_35_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_36_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_37_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_39_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_40_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_41_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_42_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_43_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_44_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_45_n_0 : STD_LOGIC;
-  signal validated_data_reg_i_8_n_0 : STD_LOGIC;
   signal \NLW_slv_reg1_reg[28]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 to 3 );
   attribute ORIG_CELL_NAME : string;
   attribute ORIG_CELL_NAME of \axi_araddr_reg[2]\ : label is "axi_araddr_reg[2]";
   attribute ORIG_CELL_NAME of \axi_araddr_reg[2]_rep\ : label is "axi_araddr_reg[2]";
   attribute ORIG_CELL_NAME of \axi_araddr_reg[3]\ : label is "axi_araddr_reg[3]";
   attribute ORIG_CELL_NAME of \axi_araddr_reg[3]_rep\ : label is "axi_araddr_reg[3]";
-  attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \slv_reg0[31]_i_2\ : label is "soft_lutpair21";
-  attribute SOFT_HLUTNM of \slv_reg0[31]_i_3\ : label is "soft_lutpair18";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[0]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[12]_i_1\ : label is 11;
@@ -13869,15 +7594,6 @@ architecture STRUCTURE of MP1_axi_ppm_0_1_axi_ppm_v1_0_S00_AXI is
   attribute ADDER_THRESHOLD of \slv_reg1_reg[28]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[4]_i_1\ : label is 11;
   attribute ADDER_THRESHOLD of \slv_reg1_reg[8]_i_1\ : label is 11;
-  attribute SOFT_HLUTNM of \slv_reg23[31]_i_2\ : label is "soft_lutpair21";
-  attribute SOFT_HLUTNM of \slv_reg29[31]_i_2\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \slv_reg4[31]_i_2\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \slv_reg6[31]_i_2\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \slv_reg7[31]_i_2\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \slv_reg8[31]_i_2\ : label is "soft_lutpair18";
-  attribute XILINX_LEGACY_PRIM : string;
-  attribute XILINX_LEGACY_PRIM of start_of_frame_reg : label is "LD";
-  attribute XILINX_LEGACY_PRIM of validated_data_reg : label is "LDC";
 begin
   aw_en_reg_0 <= \^aw_en_reg_0\;
   axi_arready_reg_0 <= \^axi_arready_reg_0\;
@@ -14007,13 +7723,13 @@ axi_arready_reg: unisim.vcomponents.FDRE
     );
 axi_awready_i_2: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"4000"
+      INIT => X"0080"
     )
         port map (
-      I0 => \^axi_awready_reg_0\,
-      I1 => \^aw_en_reg_0\,
+      I0 => \^aw_en_reg_0\,
+      I1 => s00_axi_awvalid,
       I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
+      I3 => \^axi_awready_reg_0\,
       O => axi_awready0
     );
 axi_awready_reg: unisim.vcomponents.FDRE
@@ -18948,13 +12664,13 @@ axi_rvalid_reg: unisim.vcomponents.FDRE
     );
 axi_wready_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"4000"
+      INIT => X"0080"
     )
         port map (
-      I0 => \^axi_wready_reg_0\,
-      I1 => \^aw_en_reg_0\,
+      I0 => \^aw_en_reg_0\,
+      I1 => s00_axi_awvalid,
       I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
+      I3 => \^axi_wready_reg_0\,
       O => axi_wready0
     );
 axi_wready_reg: unisim.vcomponents.FDRE
@@ -18982,110 +12698,82 @@ capture_channel: entity work.MP1_axi_ppm_0_1_ppm_capture
     );
 generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
      port map (
+      \FSM_onehot_curr_state_reg[14]_i_17_0\(31 downto 0) => slv_reg21(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_18_0\(31 downto 0) => slv_reg22(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_19_0\(31 downto 0) => slv_reg25(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_21_0\(31 downto 0) => slv_reg19(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_22_0\(31 downto 0) => slv_reg20(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_23_0\(31 downto 0) => slv_reg23(31 downto 0),
+      \FSM_onehot_curr_state_reg[14]_i_24_0\(31 downto 0) => slv_reg24(31 downto 0),
       Q(0) => \slv_reg0__0\(0),
-      \chan1_reg[31]_0\(31 downto 0) => slv_reg20(31 downto 0),
-      \chan2_reg[31]_0\(31 downto 0) => slv_reg21(31 downto 0),
-      \chan3_reg[31]_0\(31 downto 0) => slv_reg22(31 downto 0),
-      \chan4_reg[31]_0\(31 downto 0) => slv_reg23(31 downto 0),
-      \chan5_reg[31]_0\(31 downto 0) => slv_reg24(31 downto 0),
-      \chan6_reg[31]_0\(31 downto 0) => slv_reg25(31 downto 0),
-      \channel_number_reg[0]_0\ => generate_channel_n_0,
-      \channel_number_reg[2]_0\ => generate_channel_n_5,
-      clear => clear,
+      \frameCount_reg[0]_i_5_0\(31 downto 0) => slv_reg18(31 downto 0),
       ppm_input => ppm_input,
       ppm_output => ppm_output,
       s00_axi_aclk => s00_axi_aclk,
-      s00_axi_aresetn => s00_axi_aresetn,
-      \slv_reg25_reg[16]\ => generate_channel_n_4,
-      start_of_frame => start_of_frame,
-      validated_data => validated_data,
-      \validated_data__0\ => \validated_data__0\,
-      validated_data_reg => validated_data_reg_i_8_n_0,
-      validated_data_reg_i_1_0 => validated_data_reg_i_16_n_0,
-      validated_data_reg_i_1_1 => validated_data_reg_i_17_n_0,
-      validated_data_reg_i_1_10 => validated_data_reg_i_15_n_0,
-      validated_data_reg_i_1_2 => validated_data_reg_i_18_n_0,
-      validated_data_reg_i_1_3 => validated_data_reg_i_19_n_0,
-      validated_data_reg_i_1_4 => validated_data_reg_i_11_n_0,
-      validated_data_reg_i_1_5 => validated_data_reg_i_12_n_0,
-      validated_data_reg_i_1_6 => validated_data_reg_i_21_n_0,
-      validated_data_reg_i_1_7 => validated_data_reg_i_22_n_0,
-      validated_data_reg_i_1_8 => validated_data_reg_i_13_n_0,
-      validated_data_reg_i_1_9 => validated_data_reg_i_14_n_0,
-      validated_data_reg_i_3_0 => validated_data_reg_i_24_n_0,
-      validated_data_reg_i_7_0 => validated_data_reg_i_39_n_0,
-      validated_data_reg_i_9_0 => validated_data_reg_i_41_n_0
+      s00_axi_aresetn => s00_axi_aresetn
     );
 \slv_reg0[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000040000"
-    )
-        port map (
-      I0 => p_0_in(4),
-      I1 => \slv_reg0[31]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
-      I4 => s00_axi_wstrb(1),
-      I5 => \slv_reg0[31]_i_3_n_0\,
-      O => p_1_in(15)
-    );
-\slv_reg0[23]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000000040000"
-    )
-        port map (
-      I0 => p_0_in(4),
-      I1 => \slv_reg0[31]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
-      I4 => s00_axi_wstrb(2),
-      I5 => \slv_reg0[31]_i_3_n_0\,
-      O => p_1_in(23)
-    );
-\slv_reg0[31]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000000040000"
-    )
-        port map (
-      I0 => p_0_in(4),
-      I1 => \slv_reg0[31]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
-      I4 => s00_axi_wstrb(3),
-      I5 => \slv_reg0[31]_i_3_n_0\,
-      O => p_1_in(31)
-    );
-\slv_reg0[31]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
+      INIT => X"0000000000001000"
     )
         port map (
       I0 => p_0_in(1),
       I1 => p_0_in(3),
-      O => \slv_reg0[31]_i_2_n_0\
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
+      O => p_1_in(15)
     );
-\slv_reg0[31]_i_3\: unisim.vcomponents.LUT4
+\slv_reg0[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFF"
+      INIT => X"0000000000001000"
     )
         port map (
-      I0 => s00_axi_awvalid,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
+      O => p_1_in(23)
+    );
+\slv_reg0[31]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000001000"
+    )
+        port map (
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
+      O => p_1_in(31)
+    );
+\slv_reg0[31]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00008000"
+    )
+        port map (
+      I0 => \^axi_wready_reg_0\,
       I1 => s00_axi_wvalid,
-      I2 => \^axi_awready_reg_0\,
-      I3 => \^axi_wready_reg_0\,
-      O => \slv_reg0[31]_i_3_n_0\
+      I2 => s00_axi_awvalid,
+      I3 => \^axi_awready_reg_0\,
+      I4 => p_0_in(2),
+      O => \slv_reg0[31]_i_2_n_0\
     );
 \slv_reg0[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000040000"
+      INIT => X"0000000000001000"
     )
         port map (
-      I0 => p_0_in(4),
-      I1 => \slv_reg0[31]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
-      I4 => s00_axi_wstrb(0),
-      I5 => \slv_reg0[31]_i_3_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => p_1_in(0)
     );
 \slv_reg0_reg[0]\: unisim.vcomponents.FDRE
@@ -20885,12 +14573,12 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"0000000010000000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
-      I3 => p_0_in(4),
-      I4 => s00_axi_wstrb(1),
-      I5 => \slv_reg0[31]_i_3_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg16[15]_i_1_n_0\
     );
 \slv_reg16[23]_i_1\: unisim.vcomponents.LUT6
@@ -20898,12 +14586,12 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"0000000010000000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
-      I3 => p_0_in(4),
-      I4 => s00_axi_wstrb(2),
-      I5 => \slv_reg0[31]_i_3_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg16[23]_i_1_n_0\
     );
 \slv_reg16[31]_i_1\: unisim.vcomponents.LUT6
@@ -20911,12 +14599,12 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"0000000010000000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
-      I3 => p_0_in(4),
-      I4 => s00_axi_wstrb(3),
-      I5 => \slv_reg0[31]_i_3_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg16[31]_i_1_n_0\
     );
 \slv_reg16[7]_i_1\: unisim.vcomponents.LUT6
@@ -20924,12 +14612,12 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"0000000010000000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
-      I3 => p_0_in(4),
-      I4 => s00_axi_wstrb(0),
-      I5 => \slv_reg0[31]_i_3_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg16[7]_i_1_n_0\
     );
 \slv_reg16_reg[0]\: unisim.vcomponents.FDRE
@@ -21193,8 +14881,8 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"1000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
       I3 => s00_axi_wstrb(1),
       I4 => p_0_in(4),
@@ -21206,8 +14894,8 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"1000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
       I3 => s00_axi_wstrb(2),
       I4 => p_0_in(4),
@@ -21219,8 +14907,8 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"1000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
       I3 => s00_axi_wstrb(3),
       I4 => p_0_in(4),
@@ -21232,8 +14920,8 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       INIT => X"1000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg0[31]_i_2_n_0\,
       I3 => s00_axi_wstrb(0),
       I4 => p_0_in(4),
@@ -21496,52 +15184,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg17(9),
       R => clear
     );
-\slv_reg18[15]_i_1\: unisim.vcomponents.LUT5
+\slv_reg18[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000010"
+      INIT => X"0000000020000000"
     )
         port map (
-      I0 => \slv_reg20[15]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg18[15]_i_1_n_0\
     );
-\slv_reg18[23]_i_1\: unisim.vcomponents.LUT5
+\slv_reg18[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000010"
+      INIT => X"0000000020000000"
     )
         port map (
-      I0 => \slv_reg20[23]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg18[23]_i_1_n_0\
     );
-\slv_reg18[31]_i_1\: unisim.vcomponents.LUT5
+\slv_reg18[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000010"
+      INIT => X"0000000020000000"
     )
         port map (
-      I0 => \slv_reg20[31]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg18[31]_i_1_n_0\
     );
-\slv_reg18[7]_i_1\: unisim.vcomponents.LUT5
+\slv_reg18[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000010"
+      INIT => X"0000000020000000"
     )
         port map (
-      I0 => \slv_reg20[7]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg18[7]_i_1_n_0\
     );
 \slv_reg18_reg[0]\: unisim.vcomponents.FDRE
@@ -21800,52 +15492,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg18(9),
       R => clear
     );
-\slv_reg19[15]_i_1\: unisim.vcomponents.LUT5
+\slv_reg19[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000040"
+      INIT => X"2000000000000000"
     )
         port map (
-      I0 => \slv_reg20[15]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg19[15]_i_1_n_0\
     );
-\slv_reg19[23]_i_1\: unisim.vcomponents.LUT5
+\slv_reg19[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000040"
+      INIT => X"2000000000000000"
     )
         port map (
-      I0 => \slv_reg20[23]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg19[23]_i_1_n_0\
     );
-\slv_reg19[31]_i_1\: unisim.vcomponents.LUT5
+\slv_reg19[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000040"
+      INIT => X"2000000000000000"
     )
         port map (
-      I0 => \slv_reg20[31]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg19[31]_i_1_n_0\
     );
-\slv_reg19[7]_i_1\: unisim.vcomponents.LUT5
+\slv_reg19[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000040"
+      INIT => X"2000000000000000"
     )
         port map (
-      I0 => \slv_reg20[7]_i_2_n_0\,
-      I1 => p_0_in(0),
-      I2 => p_0_in(1),
-      I3 => p_0_in(2),
-      I4 => p_0_in(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg19[7]_i_1_n_0\
     );
 \slv_reg19_reg[0]\: unisim.vcomponents.FDRE
@@ -22491,106 +16187,106 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg20[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000400000000"
+      INIT => X"0000004000000000"
     )
         port map (
-      I0 => p_0_in(1),
-      I1 => p_0_in(2),
-      I2 => p_0_in(0),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[15]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg20[15]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg20[15]_i_1_n_0\
     );
 \slv_reg20[15]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \^axi_wready_reg_0\,
+      I0 => p_0_in(2),
       I1 => \^axi_awready_reg_0\,
-      I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
-      I4 => s00_axi_wstrb(1),
-      I5 => p_0_in(4),
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(1),
       O => \slv_reg20[15]_i_2_n_0\
     );
 \slv_reg20[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000400000000"
+      INIT => X"0000004000000000"
     )
         port map (
-      I0 => p_0_in(1),
-      I1 => p_0_in(2),
-      I2 => p_0_in(0),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[23]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg20[23]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg20[23]_i_1_n_0\
     );
 \slv_reg20[23]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \^axi_wready_reg_0\,
+      I0 => p_0_in(2),
       I1 => \^axi_awready_reg_0\,
-      I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
-      I4 => s00_axi_wstrb(2),
-      I5 => p_0_in(4),
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(2),
       O => \slv_reg20[23]_i_2_n_0\
     );
 \slv_reg20[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000400000000"
+      INIT => X"0000004000000000"
     )
         port map (
-      I0 => p_0_in(1),
-      I1 => p_0_in(2),
-      I2 => p_0_in(0),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[31]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg20[31]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg20[31]_i_1_n_0\
     );
 \slv_reg20[31]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \^axi_wready_reg_0\,
+      I0 => p_0_in(2),
       I1 => \^axi_awready_reg_0\,
-      I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
-      I4 => s00_axi_wstrb(3),
-      I5 => p_0_in(4),
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(3),
       O => \slv_reg20[31]_i_2_n_0\
     );
 \slv_reg20[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000400000000"
+      INIT => X"0000004000000000"
     )
         port map (
-      I0 => p_0_in(1),
-      I1 => p_0_in(2),
-      I2 => p_0_in(0),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[7]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg20[7]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg20[7]_i_1_n_0\
     );
 \slv_reg20[7]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \^axi_wready_reg_0\,
+      I0 => p_0_in(2),
       I1 => \^axi_awready_reg_0\,
-      I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
-      I4 => s00_axi_wstrb(0),
-      I5 => p_0_in(4),
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(0),
       O => \slv_reg20[7]_i_2_n_0\
     );
 \slv_reg20_reg[0]\: unisim.vcomponents.FDRE
@@ -22851,54 +16547,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg21[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000800000000"
+      INIT => X"0000008000000000"
     )
         port map (
-      I0 => p_0_in(2),
+      I0 => p_0_in(0),
       I1 => p_0_in(4),
-      I2 => p_0_in(1),
+      I2 => \slv_reg20[15]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg9[15]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg21[15]_i_1_n_0\
     );
 \slv_reg21[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000800000000"
+      INIT => X"0000008000000000"
     )
         port map (
-      I0 => p_0_in(2),
+      I0 => p_0_in(0),
       I1 => p_0_in(4),
-      I2 => p_0_in(1),
+      I2 => \slv_reg20[23]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => \slv_reg9[23]_i_2_n_0\,
+      I4 => p_0_in(1),
       I5 => s00_axi_aresetn,
       O => \slv_reg21[23]_i_1_n_0\
     );
 \slv_reg21[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0008000000000000"
+      INIT => X"0000008000000000"
     )
         port map (
-      I0 => p_0_in(2),
+      I0 => p_0_in(0),
       I1 => p_0_in(4),
-      I2 => p_0_in(1),
+      I2 => \slv_reg20[31]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => s00_axi_aresetn,
-      I5 => \slv_reg9[31]_i_2_n_0\,
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg21[31]_i_1_n_0\
     );
 \slv_reg21[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0008000000000000"
+      INIT => X"0000008000000000"
     )
         port map (
-      I0 => p_0_in(2),
+      I0 => p_0_in(0),
       I1 => p_0_in(4),
-      I2 => p_0_in(1),
+      I2 => \slv_reg20[7]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => s00_axi_aresetn,
-      I5 => \slv_reg9[7]_i_2_n_0\,
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg21[7]_i_1_n_0\
     );
 \slv_reg21_reg[0]\: unisim.vcomponents.FDRE
@@ -23157,57 +16853,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg21(9),
       R => '0'
     );
-\slv_reg22[15]_i_1\: unisim.vcomponents.LUT3
+\slv_reg22[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"80"
+      INIT => X"0040000000000000"
     )
         port map (
-      I0 => \slv_reg22[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(1),
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[15]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg22[15]_i_1_n_0\
     );
-\slv_reg22[23]_i_1\: unisim.vcomponents.LUT3
+\slv_reg22[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"80"
+      INIT => X"0040000000000000"
     )
         port map (
-      I0 => \slv_reg22[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(2),
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[23]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg22[23]_i_1_n_0\
     );
-\slv_reg22[31]_i_1\: unisim.vcomponents.LUT3
+\slv_reg22[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"80"
+      INIT => X"0040000000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(1),
-      I2 => \slv_reg22[31]_i_2_n_0\,
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[31]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg22[31]_i_1_n_0\
     );
-\slv_reg22[31]_i_2\: unisim.vcomponents.LUT6
+\slv_reg22[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000004000"
+      INIT => X"0040000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(4),
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(3),
-      O => \slv_reg22[31]_i_2_n_0\
-    );
-\slv_reg22[7]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"80"
-    )
-        port map (
-      I0 => \slv_reg22[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(0),
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[7]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg22[7]_i_1_n_0\
     );
 \slv_reg22_reg[0]\: unisim.vcomponents.FDRE
@@ -23466,60 +17161,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg22(9),
       R => '0'
     );
-\slv_reg23[15]_i_1\: unisim.vcomponents.LUT4
+\slv_reg23[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"2000"
+      INIT => X"0080000000000000"
     )
         port map (
-      I0 => \slv_reg23[31]_i_2_n_0\,
-      I1 => \slv_reg0[31]_i_3_n_0\,
-      I2 => p_0_in(2),
-      I3 => s00_axi_wstrb(1),
-      O => \slv_reg23[15]_i_1_n_0\
-    );
-\slv_reg23[23]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"2000"
-    )
-        port map (
-      I0 => \slv_reg23[31]_i_2_n_0\,
-      I1 => \slv_reg0[31]_i_3_n_0\,
-      I2 => p_0_in(2),
-      I3 => s00_axi_wstrb(2),
-      O => \slv_reg23[23]_i_1_n_0\
-    );
-\slv_reg23[31]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"2000"
-    )
-        port map (
-      I0 => \slv_reg23[31]_i_2_n_0\,
-      I1 => \slv_reg0[31]_i_3_n_0\,
-      I2 => p_0_in(2),
-      I3 => s00_axi_wstrb(3),
-      O => \slv_reg23[31]_i_1_n_0\
-    );
-\slv_reg23[31]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00800000"
-    )
-        port map (
-      I0 => p_0_in(4),
-      I1 => p_0_in(0),
-      I2 => s00_axi_aresetn,
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[15]_i_2_n_0\,
       I3 => p_0_in(3),
       I4 => p_0_in(1),
-      O => \slv_reg23[31]_i_2_n_0\
+      I5 => s00_axi_aresetn,
+      O => \slv_reg23[15]_i_1_n_0\
     );
-\slv_reg23[7]_i_1\: unisim.vcomponents.LUT4
+\slv_reg23[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"2000"
+      INIT => X"0080000000000000"
     )
         port map (
-      I0 => \slv_reg23[31]_i_2_n_0\,
-      I1 => \slv_reg0[31]_i_3_n_0\,
-      I2 => p_0_in(2),
-      I3 => s00_axi_wstrb(0),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[23]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
+      O => \slv_reg23[23]_i_1_n_0\
+    );
+\slv_reg23[31]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0080000000000000"
+    )
+        port map (
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[31]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
+      O => \slv_reg23[31]_i_1_n_0\
+    );
+\slv_reg23[7]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0080000000000000"
+    )
+        port map (
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg20[7]_i_2_n_0\,
+      I3 => p_0_in(3),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg23[7]_i_1_n_0\
     );
 \slv_reg23_reg[0]\: unisim.vcomponents.FDRE
@@ -23780,55 +17471,107 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg24[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000400"
+      INIT => X"0000400000000000"
     )
         port map (
-      I0 => \slv_reg20[15]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[15]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => p_0_in(0),
-      I5 => p_0_in(2),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg24[15]_i_1_n_0\
+    );
+\slv_reg24[15]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"4000000000000000"
+    )
+        port map (
+      I0 => p_0_in(2),
+      I1 => \^axi_awready_reg_0\,
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(1),
+      O => \slv_reg24[15]_i_2_n_0\
     );
 \slv_reg24[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000400"
+      INIT => X"0000400000000000"
     )
         port map (
-      I0 => \slv_reg20[23]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[23]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => p_0_in(0),
-      I5 => p_0_in(2),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg24[23]_i_1_n_0\
+    );
+\slv_reg24[23]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"4000000000000000"
+    )
+        port map (
+      I0 => p_0_in(2),
+      I1 => \^axi_awready_reg_0\,
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(2),
+      O => \slv_reg24[23]_i_2_n_0\
     );
 \slv_reg24[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000400"
+      INIT => X"0000400000000000"
     )
         port map (
-      I0 => \slv_reg20[31]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[31]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => p_0_in(0),
-      I5 => p_0_in(2),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg24[31]_i_1_n_0\
+    );
+\slv_reg24[31]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"4000000000000000"
+    )
+        port map (
+      I0 => p_0_in(2),
+      I1 => \^axi_awready_reg_0\,
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(3),
+      O => \slv_reg24[31]_i_2_n_0\
     );
 \slv_reg24[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000400"
+      INIT => X"0000400000000000"
     )
         port map (
-      I0 => \slv_reg20[7]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(1),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[7]_i_2_n_0\,
       I3 => p_0_in(3),
-      I4 => p_0_in(0),
-      I5 => p_0_in(2),
+      I4 => p_0_in(1),
+      I5 => s00_axi_aresetn,
       O => \slv_reg24[7]_i_1_n_0\
+    );
+\slv_reg24[7]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"4000000000000000"
+    )
+        port map (
+      I0 => p_0_in(2),
+      I1 => \^axi_awready_reg_0\,
+      I2 => s00_axi_awvalid,
+      I3 => s00_axi_wvalid,
+      I4 => \^axi_wready_reg_0\,
+      I5 => s00_axi_wstrb(0),
+      O => \slv_reg24[7]_i_2_n_0\
     );
 \slv_reg24_reg[0]\: unisim.vcomponents.FDRE
      port map (
@@ -24088,54 +17831,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg25[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000040000000000"
+      INIT => X"0000800000000000"
     )
         port map (
-      I0 => \slv_reg9[15]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[15]_i_2_n_0\,
+      I3 => p_0_in(3),
       I4 => p_0_in(1),
-      I5 => p_0_in(3),
+      I5 => s00_axi_aresetn,
       O => \slv_reg25[15]_i_1_n_0\
     );
 \slv_reg25[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000040000000000"
+      INIT => X"0000800000000000"
     )
         port map (
-      I0 => \slv_reg9[23]_i_2_n_0\,
-      I1 => s00_axi_aresetn,
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[23]_i_2_n_0\,
+      I3 => p_0_in(3),
       I4 => p_0_in(1),
-      I5 => p_0_in(3),
+      I5 => s00_axi_aresetn,
       O => \slv_reg25[23]_i_1_n_0\
     );
 \slv_reg25[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000800000000000"
     )
         port map (
-      I0 => s00_axi_aresetn,
-      I1 => \slv_reg9[31]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[31]_i_2_n_0\,
+      I3 => p_0_in(3),
       I4 => p_0_in(1),
-      I5 => p_0_in(3),
+      I5 => s00_axi_aresetn,
       O => \slv_reg25[31]_i_1_n_0\
     );
 \slv_reg25[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000800000000000"
     )
         port map (
-      I0 => s00_axi_aresetn,
-      I1 => \slv_reg9[7]_i_2_n_0\,
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
+      I0 => p_0_in(0),
+      I1 => p_0_in(4),
+      I2 => \slv_reg24[7]_i_2_n_0\,
+      I3 => p_0_in(3),
       I4 => p_0_in(1),
-      I5 => p_0_in(3),
+      I5 => s00_axi_aresetn,
       O => \slv_reg25[7]_i_1_n_0\
     );
 \slv_reg25_reg[0]\: unisim.vcomponents.FDRE
@@ -24396,54 +18139,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg26[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000080000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
       I4 => p_0_in(4),
-      I5 => \slv_reg8[31]_i_2_n_0\,
+      I5 => p_0_in(0),
       O => \slv_reg26[15]_i_1_n_0\
     );
 \slv_reg26[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000080000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
       I4 => p_0_in(4),
-      I5 => \slv_reg8[31]_i_2_n_0\,
+      I5 => p_0_in(0),
       O => \slv_reg26[23]_i_1_n_0\
     );
 \slv_reg26[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000080000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
       I4 => p_0_in(4),
-      I5 => \slv_reg8[31]_i_2_n_0\,
+      I5 => p_0_in(0),
       O => \slv_reg26[31]_i_1_n_0\
     );
 \slv_reg26[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000080000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(0),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
       I4 => p_0_in(4),
-      I5 => \slv_reg8[31]_i_2_n_0\,
+      I5 => p_0_in(0),
       O => \slv_reg26[7]_i_1_n_0\
     );
 \slv_reg26_reg[0]\: unisim.vcomponents.FDRE
@@ -24704,54 +18447,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg27[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000400000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(1),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg27[15]_i_1_n_0\
     );
 \slv_reg27[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000400000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(2),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg27[23]_i_1_n_0\
     );
 \slv_reg27[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000400000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(3),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg27[31]_i_1_n_0\
     );
 \slv_reg27[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000400000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(0),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg27[7]_i_1_n_0\
     );
 \slv_reg27_reg[0]\: unisim.vcomponents.FDRE
@@ -25012,54 +18755,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg28[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0004000000000000"
+      INIT => X"0000000040000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(1),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg28[15]_i_1_n_0\
     );
 \slv_reg28[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0004000000000000"
+      INIT => X"0000000040000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(2),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg28[23]_i_1_n_0\
     );
 \slv_reg28[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0004000000000000"
+      INIT => X"0000000040000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(3),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg28[31]_i_1_n_0\
     );
 \slv_reg28[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0004000000000000"
+      INIT => X"0000000040000000"
     )
         port map (
-      I0 => \slv_reg8[31]_i_2_n_0\,
-      I1 => s00_axi_wstrb(0),
-      I2 => p_0_in(0),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
-      I5 => p_0_in(4),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg28[7]_i_1_n_0\
     );
 \slv_reg28_reg[0]\: unisim.vcomponents.FDRE
@@ -25318,59 +19061,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg28(9),
       R => clear
     );
-\slv_reg29[15]_i_1\: unisim.vcomponents.LUT4
+\slv_reg29[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040"
+      INIT => X"4000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
-      I2 => s00_axi_wstrb(1),
-      I3 => \slv_reg29[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg29[15]_i_1_n_0\
     );
-\slv_reg29[23]_i_1\: unisim.vcomponents.LUT4
+\slv_reg29[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040"
+      INIT => X"4000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
-      I2 => s00_axi_wstrb(2),
-      I3 => \slv_reg29[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg29[23]_i_1_n_0\
     );
-\slv_reg29[31]_i_1\: unisim.vcomponents.LUT4
+\slv_reg29[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040"
+      INIT => X"4000000000000000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
-      I2 => s00_axi_wstrb(3),
-      I3 => \slv_reg29[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg29[31]_i_1_n_0\
     );
-\slv_reg29[31]_i_2\: unisim.vcomponents.LUT4
+\slv_reg29[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"DFFF"
+      INIT => X"4000000000000000"
     )
         port map (
-      I0 => p_0_in(3),
-      I1 => p_0_in(1),
-      I2 => p_0_in(4),
-      I3 => p_0_in(0),
-      O => \slv_reg29[31]_i_2_n_0\
-    );
-\slv_reg29[7]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0040"
-    )
-        port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
-      I1 => p_0_in(2),
-      I2 => s00_axi_wstrb(0),
-      I3 => \slv_reg29[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg29[7]_i_1_n_0\
     );
 \slv_reg29_reg[0]\: unisim.vcomponents.FDRE
@@ -25629,56 +19369,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg29(9),
       R => clear
     );
-\slv_reg2[15]_i_1\: unisim.vcomponents.LUT3
+\slv_reg2[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(1),
-      I2 => \slv_reg2[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg2[15]_i_1_n_0\
     );
-\slv_reg2[23]_i_1\: unisim.vcomponents.LUT3
+\slv_reg2[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(1),
-      I2 => \slv_reg2[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg2[23]_i_1_n_0\
     );
-\slv_reg2[31]_i_1\: unisim.vcomponents.LUT3
+\slv_reg2[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(1),
-      I2 => \slv_reg2[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg2[31]_i_1_n_0\
     );
-\slv_reg2[31]_i_2\: unisim.vcomponents.LUT5
+\slv_reg2[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFE"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => \slv_reg0[31]_i_3_n_0\,
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(4),
-      I3 => p_0_in(0),
-      I4 => p_0_in(2),
-      O => \slv_reg2[31]_i_2_n_0\
-    );
-\slv_reg2[7]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
-    )
-        port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(1),
-      I2 => \slv_reg2[31]_i_2_n_0\,
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg2[7]_i_1_n_0\
     );
 \slv_reg2_reg[0]\: unisim.vcomponents.FDRE
@@ -25939,54 +19679,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg30[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg30[15]_i_1_n_0\
     );
 \slv_reg30[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg30[23]_i_1_n_0\
     );
 \slv_reg30[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg30[31]_i_1_n_0\
     );
 \slv_reg30[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000080000000000"
+      INIT => X"0000000080000000"
     )
         port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg30[7]_i_1_n_0\
     );
 \slv_reg30_reg[0]\: unisim.vcomponents.FDRE
@@ -26247,54 +19987,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg31[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0800000000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg31[15]_i_1_n_0\
     );
 \slv_reg31[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0800000000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg31[23]_i_1_n_0\
     );
 \slv_reg31[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0800000000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg31[31]_i_1_n_0\
     );
 \slv_reg31[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0800000000000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(4),
-      I2 => \slv_reg8[31]_i_2_n_0\,
-      I3 => p_0_in(2),
-      I4 => p_0_in(0),
-      I5 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg31[7]_i_1_n_0\
     );
 \slv_reg31_reg[0]\: unisim.vcomponents.FDRE
@@ -26553,52 +20293,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg31(9),
       R => clear
     );
-\slv_reg3[15]_i_1\: unisim.vcomponents.LUT5
+\slv_reg3[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00010000"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => \slv_reg9[15]_i_2_n_0\,
-      I1 => p_0_in(2),
-      I2 => p_0_in(4),
-      I3 => p_0_in(3),
-      I4 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg3[15]_i_1_n_0\
     );
-\slv_reg3[23]_i_1\: unisim.vcomponents.LUT5
+\slv_reg3[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00010000"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => \slv_reg9[23]_i_2_n_0\,
-      I1 => p_0_in(2),
-      I2 => p_0_in(4),
-      I3 => p_0_in(3),
-      I4 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg3[23]_i_1_n_0\
     );
-\slv_reg3[31]_i_1\: unisim.vcomponents.LUT5
+\slv_reg3[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00020000"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => \slv_reg9[31]_i_2_n_0\,
-      I1 => p_0_in(2),
-      I2 => p_0_in(4),
-      I3 => p_0_in(3),
-      I4 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg3[31]_i_1_n_0\
     );
-\slv_reg3[7]_i_1\: unisim.vcomponents.LUT5
+\slv_reg3[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00020000"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => \slv_reg9[7]_i_2_n_0\,
-      I1 => p_0_in(2),
-      I2 => p_0_in(4),
-      I3 => p_0_in(3),
-      I4 => p_0_in(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg3[7]_i_1_n_0\
     );
 \slv_reg3_reg[0]\: unisim.vcomponents.FDRE
@@ -26857,56 +20601,68 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg3(9),
       R => clear
     );
-\slv_reg4[15]_i_1\: unisim.vcomponents.LUT3
+\slv_reg4[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000001000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg4[15]_i_1_n_0\
     );
-\slv_reg4[23]_i_1\: unisim.vcomponents.LUT3
+\slv_reg4[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000001000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg4[23]_i_1_n_0\
     );
-\slv_reg4[31]_i_1\: unisim.vcomponents.LUT3
+\slv_reg4[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000001000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
       I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg4[31]_i_1_n_0\
     );
 \slv_reg4[31]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFFFFE"
+      INIT => X"80000000"
+    )
+        port map (
+      I0 => \^axi_wready_reg_0\,
+      I1 => s00_axi_wvalid,
+      I2 => s00_axi_awvalid,
+      I3 => \^axi_awready_reg_0\,
+      I4 => p_0_in(2),
+      O => \slv_reg4[31]_i_2_n_0\
+    );
+\slv_reg4[7]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000001000"
     )
         port map (
       I0 => p_0_in(1),
-      I1 => p_0_in(0),
-      I2 => p_0_in(3),
-      I3 => p_0_in(4),
-      I4 => \slv_reg0[31]_i_3_n_0\,
-      O => \slv_reg4[31]_i_2_n_0\
-    );
-\slv_reg4[7]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
-    )
-        port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(2),
+      I1 => p_0_in(3),
       I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg4[7]_i_1_n_0\
     );
 \slv_reg4_reg[0]\: unisim.vcomponents.FDRE
@@ -27165,52 +20921,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg4(9),
       R => clear
     );
-\slv_reg5[15]_i_1\: unisim.vcomponents.LUT5
+\slv_reg5[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00010000"
+      INIT => X"0000100000000000"
     )
         port map (
-      I0 => \slv_reg9[15]_i_2_n_0\,
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(4),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg5[15]_i_1_n_0\
     );
-\slv_reg5[23]_i_1\: unisim.vcomponents.LUT5
+\slv_reg5[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00010000"
+      INIT => X"0000100000000000"
     )
         port map (
-      I0 => \slv_reg9[23]_i_2_n_0\,
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(4),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg5[23]_i_1_n_0\
     );
-\slv_reg5[31]_i_1\: unisim.vcomponents.LUT5
+\slv_reg5[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00020000"
+      INIT => X"0000100000000000"
     )
         port map (
-      I0 => \slv_reg9[31]_i_2_n_0\,
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(4),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg5[31]_i_1_n_0\
     );
-\slv_reg5[7]_i_1\: unisim.vcomponents.LUT5
+\slv_reg5[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00020000"
+      INIT => X"0000100000000000"
     )
         port map (
-      I0 => \slv_reg9[7]_i_2_n_0\,
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(4),
-      I3 => p_0_in(1),
-      I4 => p_0_in(2),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg5[7]_i_1_n_0\
     );
 \slv_reg5_reg[0]\: unisim.vcomponents.FDRE
@@ -27469,56 +21229,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg5(9),
       R => clear
     );
-\slv_reg6[15]_i_1\: unisim.vcomponents.LUT3
+\slv_reg6[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(2),
-      I2 => \slv_reg6[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg6[15]_i_1_n_0\
     );
-\slv_reg6[23]_i_1\: unisim.vcomponents.LUT3
+\slv_reg6[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(2),
-      I2 => \slv_reg6[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg6[23]_i_1_n_0\
     );
-\slv_reg6[31]_i_1\: unisim.vcomponents.LUT3
+\slv_reg6[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(2),
-      I2 => \slv_reg6[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg6[31]_i_1_n_0\
     );
-\slv_reg6[31]_i_2\: unisim.vcomponents.LUT5
+\slv_reg6[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFEFF"
+      INIT => X"0000000000002000"
     )
         port map (
-      I0 => p_0_in(3),
-      I1 => p_0_in(4),
-      I2 => \slv_reg0[31]_i_3_n_0\,
-      I3 => p_0_in(1),
-      I4 => p_0_in(0),
-      O => \slv_reg6[31]_i_2_n_0\
-    );
-\slv_reg6[7]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
-    )
-        port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(2),
-      I2 => \slv_reg6[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg6[7]_i_1_n_0\
     );
 \slv_reg6_reg[0]\: unisim.vcomponents.FDRE
@@ -27777,56 +21537,56 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg6(9),
       R => clear
     );
-\slv_reg7[15]_i_1\: unisim.vcomponents.LUT3
+\slv_reg7[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(1),
-      I1 => p_0_in(2),
-      I2 => \slv_reg7[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg7[15]_i_1_n_0\
     );
-\slv_reg7[23]_i_1\: unisim.vcomponents.LUT3
+\slv_reg7[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(2),
-      I1 => p_0_in(2),
-      I2 => \slv_reg7[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg7[23]_i_1_n_0\
     );
-\slv_reg7[31]_i_1\: unisim.vcomponents.LUT3
+\slv_reg7[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"08"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(2),
-      I2 => \slv_reg7[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg7[31]_i_1_n_0\
     );
-\slv_reg7[31]_i_2\: unisim.vcomponents.LUT5
+\slv_reg7[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FEFFFFFF"
+      INIT => X"0000200000000000"
     )
         port map (
-      I0 => p_0_in(3),
-      I1 => p_0_in(4),
-      I2 => \slv_reg0[31]_i_3_n_0\,
-      I3 => p_0_in(1),
-      I4 => p_0_in(0),
-      O => \slv_reg7[31]_i_2_n_0\
-    );
-\slv_reg7[7]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
-    )
-        port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(2),
-      I2 => \slv_reg7[31]_i_2_n_0\,
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg4[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg7[7]_i_1_n_0\
     );
 \slv_reg7_reg[0]\: unisim.vcomponents.FDRE
@@ -28087,66 +21847,54 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
     );
 \slv_reg8[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000100000000"
+      INIT => X"0000000000004000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg8[31]_i_2_n_0\,
-      I5 => s00_axi_wstrb(1),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg8[15]_i_1_n_0\
     );
 \slv_reg8[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000100000000"
+      INIT => X"0000000000004000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg8[31]_i_2_n_0\,
-      I5 => s00_axi_wstrb(2),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg8[23]_i_1_n_0\
     );
 \slv_reg8[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000100000000"
+      INIT => X"0000000000004000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg8[31]_i_2_n_0\,
-      I5 => s00_axi_wstrb(3),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg8[31]_i_1_n_0\
-    );
-\slv_reg8[31]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"7FFFFFFF"
-    )
-        port map (
-      I0 => \^axi_wready_reg_0\,
-      I1 => \^axi_awready_reg_0\,
-      I2 => s00_axi_wvalid,
-      I3 => s00_axi_awvalid,
-      I4 => p_0_in(3),
-      O => \slv_reg8[31]_i_2_n_0\
     );
 \slv_reg8[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000100000000"
+      INIT => X"0000000000004000"
     )
         port map (
-      I0 => p_0_in(0),
-      I1 => p_0_in(1),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg8[31]_i_2_n_0\,
-      I5 => s00_axi_wstrb(0),
+      I0 => p_0_in(1),
+      I1 => p_0_in(3),
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg8[7]_i_1_n_0\
     );
 \slv_reg8_reg[0]\: unisim.vcomponents.FDRE
@@ -28405,105 +22153,57 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg8(9),
       R => clear
     );
-\slv_reg9[15]_i_1\: unisim.vcomponents.LUT5
+\slv_reg9[15]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000004"
+      INIT => X"0000400000000000"
     )
         port map (
       I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg9[15]_i_2_n_0\,
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(1),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg9[15]_i_1_n_0\
     );
-\slv_reg9[15]_i_2\: unisim.vcomponents.LUT6
+\slv_reg9[23]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
-    )
-        port map (
-      I0 => p_0_in(0),
-      I1 => s00_axi_awvalid,
-      I2 => s00_axi_wvalid,
-      I3 => \^axi_awready_reg_0\,
-      I4 => \^axi_wready_reg_0\,
-      I5 => s00_axi_wstrb(1),
-      O => \slv_reg9[15]_i_2_n_0\
-    );
-\slv_reg9[23]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00000004"
+      INIT => X"0000400000000000"
     )
         port map (
       I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg9[23]_i_2_n_0\,
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(2),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg9[23]_i_1_n_0\
     );
-\slv_reg9[23]_i_2\: unisim.vcomponents.LUT6
+\slv_reg9[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"7FFFFFFFFFFFFFFF"
-    )
-        port map (
-      I0 => p_0_in(0),
-      I1 => s00_axi_awvalid,
-      I2 => s00_axi_wvalid,
-      I3 => \^axi_awready_reg_0\,
-      I4 => \^axi_wready_reg_0\,
-      I5 => s00_axi_wstrb(2),
-      O => \slv_reg9[23]_i_2_n_0\
-    );
-\slv_reg9[31]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00040000"
+      INIT => X"0000400000000000"
     )
         port map (
       I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg9[31]_i_2_n_0\,
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(3),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg9[31]_i_1_n_0\
     );
-\slv_reg9[31]_i_2\: unisim.vcomponents.LUT6
+\slv_reg9[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"8000000000000000"
-    )
-        port map (
-      I0 => s00_axi_wstrb(3),
-      I1 => p_0_in(0),
-      I2 => s00_axi_awvalid,
-      I3 => s00_axi_wvalid,
-      I4 => \^axi_awready_reg_0\,
-      I5 => \^axi_wready_reg_0\,
-      O => \slv_reg9[31]_i_2_n_0\
-    );
-\slv_reg9[7]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00040000"
+      INIT => X"0000400000000000"
     )
         port map (
       I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => p_0_in(2),
-      I3 => p_0_in(4),
-      I4 => \slv_reg9[7]_i_2_n_0\,
+      I2 => \slv_reg0[31]_i_2_n_0\,
+      I3 => s00_axi_wstrb(0),
+      I4 => p_0_in(4),
+      I5 => p_0_in(0),
       O => \slv_reg9[7]_i_1_n_0\
-    );
-\slv_reg9[7]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"8000000000000000"
-    )
-        port map (
-      I0 => s00_axi_wstrb(0),
-      I1 => p_0_in(0),
-      I2 => s00_axi_awvalid,
-      I3 => s00_axi_wvalid,
-      I4 => \^axi_awready_reg_0\,
-      I5 => \^axi_wready_reg_0\,
-      O => \slv_reg9[7]_i_2_n_0\
     );
 \slv_reg9_reg[0]\: unisim.vcomponents.FDRE
      port map (
@@ -28761,504 +22461,6 @@ generate_channel: entity work.MP1_axi_ppm_0_1_ppm_generate
       Q => slv_reg9(9),
       R => clear
     );
-start_of_frame_reg: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => start_of_frame_reg_i_1_n_0,
-      G => generate_channel_n_0,
-      GE => '1',
-      Q => start_of_frame
-    );
-start_of_frame_reg_i_1: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => start_of_frame_reg_i_3_n_0,
-      I1 => start_of_frame_reg_i_4_n_0,
-      I2 => start_of_frame_reg_i_5_n_0,
-      I3 => start_of_frame_reg_i_6_n_0,
-      O => start_of_frame_reg_i_1_n_0
-    );
-start_of_frame_reg_i_10: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg20(30),
-      I1 => slv_reg20(29),
-      I2 => slv_reg20(31),
-      I3 => slv_reg20(28),
-      O => start_of_frame_reg_i_10_n_0
-    );
-start_of_frame_reg_i_3: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg20(8),
-      I1 => slv_reg20(11),
-      I2 => slv_reg20(9),
-      I3 => slv_reg20(10),
-      I4 => start_of_frame_reg_i_7_n_0,
-      O => start_of_frame_reg_i_3_n_0
-    );
-start_of_frame_reg_i_4: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg20(2),
-      I1 => slv_reg20(3),
-      I2 => slv_reg20(0),
-      I3 => slv_reg20(1),
-      I4 => start_of_frame_reg_i_8_n_0,
-      O => start_of_frame_reg_i_4_n_0
-    );
-start_of_frame_reg_i_5: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg20(16),
-      I1 => slv_reg20(17),
-      I2 => slv_reg20(18),
-      I3 => slv_reg20(19),
-      I4 => start_of_frame_reg_i_9_n_0,
-      O => start_of_frame_reg_i_5_n_0
-    );
-start_of_frame_reg_i_6: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg20(26),
-      I1 => slv_reg20(27),
-      I2 => slv_reg20(24),
-      I3 => slv_reg20(25),
-      I4 => start_of_frame_reg_i_10_n_0,
-      O => start_of_frame_reg_i_6_n_0
-    );
-start_of_frame_reg_i_7: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg20(14),
-      I1 => slv_reg20(13),
-      I2 => slv_reg20(15),
-      I3 => slv_reg20(12),
-      O => start_of_frame_reg_i_7_n_0
-    );
-start_of_frame_reg_i_8: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg20(5),
-      I1 => slv_reg20(4),
-      I2 => slv_reg20(7),
-      I3 => slv_reg20(6),
-      O => start_of_frame_reg_i_8_n_0
-    );
-start_of_frame_reg_i_9: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg20(21),
-      I1 => slv_reg20(20),
-      I2 => slv_reg20(23),
-      I3 => slv_reg20(22),
-      O => start_of_frame_reg_i_9_n_0
-    );
-validated_data_reg: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => generate_channel_n_4,
-      D => generate_channel_n_5,
-      G => \validated_data__0\,
-      GE => '1',
-      Q => validated_data
-    );
-validated_data_reg_i_11: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => validated_data_reg_i_27_n_0,
-      I1 => slv_reg22(2),
-      I2 => slv_reg22(1),
-      I3 => slv_reg22(3),
-      I4 => slv_reg22(0),
-      I5 => validated_data_reg_i_28_n_0,
-      O => validated_data_reg_i_11_n_0
-    );
-validated_data_reg_i_12: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => validated_data_reg_i_29_n_0,
-      I1 => slv_reg22(6),
-      I2 => slv_reg22(5),
-      I3 => slv_reg22(7),
-      I4 => slv_reg22(4),
-      I5 => validated_data_reg_i_30_n_0,
-      O => validated_data_reg_i_12_n_0
-    );
-validated_data_reg_i_13: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg23(13),
-      I1 => slv_reg23(19),
-      I2 => slv_reg23(14),
-      I3 => slv_reg23(29),
-      I4 => validated_data_reg_i_31_n_0,
-      O => validated_data_reg_i_13_n_0
-    );
-validated_data_reg_i_14: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => validated_data_reg_i_32_n_0,
-      I1 => slv_reg23(22),
-      I2 => slv_reg23(12),
-      I3 => slv_reg23(21),
-      I4 => slv_reg23(1),
-      I5 => validated_data_reg_i_33_n_0,
-      O => validated_data_reg_i_14_n_0
-    );
-validated_data_reg_i_15: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg23(8),
-      I1 => slv_reg23(4),
-      I2 => slv_reg23(6),
-      I3 => slv_reg23(27),
-      I4 => slv_reg23(10),
-      I5 => slv_reg23(24),
-      O => validated_data_reg_i_15_n_0
-    );
-validated_data_reg_i_16: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg21(0),
-      I1 => slv_reg21(3),
-      I2 => slv_reg21(1),
-      I3 => slv_reg21(2),
-      I4 => validated_data_reg_i_34_n_0,
-      O => validated_data_reg_i_16_n_0
-    );
-validated_data_reg_i_17: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg21(8),
-      I1 => slv_reg21(11),
-      I2 => slv_reg21(9),
-      I3 => slv_reg21(10),
-      I4 => validated_data_reg_i_35_n_0,
-      O => validated_data_reg_i_17_n_0
-    );
-validated_data_reg_i_18: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00000001"
-    )
-        port map (
-      I0 => slv_reg21(16),
-      I1 => slv_reg21(19),
-      I2 => slv_reg21(17),
-      I3 => slv_reg21(18),
-      I4 => validated_data_reg_i_36_n_0,
-      O => validated_data_reg_i_18_n_0
-    );
-validated_data_reg_i_19: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg21(24),
-      I1 => slv_reg21(27),
-      I2 => slv_reg21(25),
-      I3 => slv_reg21(26),
-      I4 => validated_data_reg_i_37_n_0,
-      O => validated_data_reg_i_19_n_0
-    );
-validated_data_reg_i_21: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg24(23),
-      I1 => slv_reg24(20),
-      I2 => slv_reg24(21),
-      I3 => slv_reg24(24),
-      I4 => slv_reg24(6),
-      I5 => slv_reg24(9),
-      O => validated_data_reg_i_21_n_0
-    );
-validated_data_reg_i_22: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg24(0),
-      I1 => slv_reg24(27),
-      I2 => slv_reg24(22),
-      I3 => slv_reg24(31),
-      I4 => validated_data_reg_i_40_n_0,
-      O => validated_data_reg_i_22_n_0
-    );
-validated_data_reg_i_23: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg25(7),
-      I1 => slv_reg25(5),
-      I2 => slv_reg25(11),
-      I3 => slv_reg25(4),
-      O => validated_data_reg_i_23_n_0
-    );
-validated_data_reg_i_24: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg25(22),
-      I1 => slv_reg25(10),
-      I2 => slv_reg25(30),
-      I3 => slv_reg25(6),
-      O => validated_data_reg_i_24_n_0
-    );
-validated_data_reg_i_27: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg22(14),
-      I1 => slv_reg22(13),
-      I2 => slv_reg22(15),
-      I3 => slv_reg22(12),
-      O => validated_data_reg_i_27_n_0
-    );
-validated_data_reg_i_28: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg22(21),
-      I1 => slv_reg22(22),
-      I2 => slv_reg22(20),
-      I3 => slv_reg22(23),
-      I4 => validated_data_reg_i_42_n_0,
-      O => validated_data_reg_i_28_n_0
-    );
-validated_data_reg_i_29: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg22(10),
-      I1 => slv_reg22(9),
-      I2 => slv_reg22(11),
-      I3 => slv_reg22(8),
-      O => validated_data_reg_i_29_n_0
-    );
-validated_data_reg_i_30: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg22(16),
-      I1 => slv_reg22(19),
-      I2 => slv_reg22(17),
-      I3 => slv_reg22(18),
-      I4 => validated_data_reg_i_43_n_0,
-      O => validated_data_reg_i_30_n_0
-    );
-validated_data_reg_i_31: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg23(23),
-      I1 => slv_reg23(20),
-      I2 => slv_reg23(31),
-      I3 => slv_reg23(16),
-      O => validated_data_reg_i_31_n_0
-    );
-validated_data_reg_i_32: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg23(28),
-      I1 => slv_reg23(5),
-      I2 => slv_reg23(30),
-      I3 => slv_reg23(25),
-      O => validated_data_reg_i_32_n_0
-    );
-validated_data_reg_i_33: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg23(3),
-      I1 => slv_reg23(18),
-      I2 => slv_reg23(9),
-      I3 => slv_reg23(26),
-      I4 => validated_data_reg_i_44_n_0,
-      O => validated_data_reg_i_33_n_0
-    );
-validated_data_reg_i_34: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg21(5),
-      I1 => slv_reg21(4),
-      I2 => slv_reg21(7),
-      I3 => slv_reg21(6),
-      O => validated_data_reg_i_34_n_0
-    );
-validated_data_reg_i_35: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg21(13),
-      I1 => slv_reg21(12),
-      I2 => slv_reg21(15),
-      I3 => slv_reg21(14),
-      O => validated_data_reg_i_35_n_0
-    );
-validated_data_reg_i_36: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg21(21),
-      I1 => slv_reg21(20),
-      I2 => slv_reg21(23),
-      I3 => slv_reg21(22),
-      O => validated_data_reg_i_36_n_0
-    );
-validated_data_reg_i_37: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg21(29),
-      I1 => slv_reg21(28),
-      I2 => slv_reg21(31),
-      I3 => slv_reg21(30),
-      O => validated_data_reg_i_37_n_0
-    );
-validated_data_reg_i_39: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg24(7),
-      I1 => slv_reg24(13),
-      I2 => slv_reg24(19),
-      I3 => slv_reg24(28),
-      I4 => validated_data_reg_i_45_n_0,
-      O => validated_data_reg_i_39_n_0
-    );
-validated_data_reg_i_40: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg24(30),
-      I1 => slv_reg24(10),
-      I2 => slv_reg24(25),
-      I3 => slv_reg24(1),
-      O => validated_data_reg_i_40_n_0
-    );
-validated_data_reg_i_41: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg25(28),
-      I1 => slv_reg25(21),
-      I2 => slv_reg25(25),
-      I3 => slv_reg25(3),
-      O => validated_data_reg_i_41_n_0
-    );
-validated_data_reg_i_42: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg22(26),
-      I1 => slv_reg22(25),
-      I2 => slv_reg22(27),
-      I3 => slv_reg22(24),
-      O => validated_data_reg_i_42_n_0
-    );
-validated_data_reg_i_43: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg22(30),
-      I1 => slv_reg22(29),
-      I2 => slv_reg22(31),
-      I3 => slv_reg22(28),
-      O => validated_data_reg_i_43_n_0
-    );
-validated_data_reg_i_44: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg23(11),
-      I1 => slv_reg23(2),
-      I2 => slv_reg23(15),
-      I3 => slv_reg23(7),
-      O => validated_data_reg_i_44_n_0
-    );
-validated_data_reg_i_45: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFE"
-    )
-        port map (
-      I0 => slv_reg24(26),
-      I1 => slv_reg24(11),
-      I2 => slv_reg24(29),
-      I3 => slv_reg24(18),
-      O => validated_data_reg_i_45_n_0
-    );
-validated_data_reg_i_8: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FFFFFFFE"
-    )
-        port map (
-      I0 => slv_reg25(15),
-      I1 => slv_reg25(20),
-      I2 => slv_reg25(8),
-      I3 => slv_reg25(17),
-      I4 => validated_data_reg_i_23_n_0,
-      O => validated_data_reg_i_8_n_0
-    );
 end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -29273,15 +22475,15 @@ entity MP1_axi_ppm_0_1_axi_ppm_v1_0 is
     ppm_output : out STD_LOGIC;
     s00_axi_rvalid : out STD_LOGIC;
     s00_axi_bvalid : out STD_LOGIC;
-    s00_axi_awvalid : in STD_LOGIC;
-    s00_axi_wvalid : in STD_LOGIC;
-    s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s00_axi_aresetn : in STD_LOGIC;
     s00_axi_aclk : in STD_LOGIC;
     ppm_input : in STD_LOGIC;
-    s00_axi_aresetn : in STD_LOGIC;
     s00_axi_awaddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
     s00_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_araddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
+    s00_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s00_axi_awvalid : in STD_LOGIC;
+    s00_axi_wvalid : in STD_LOGIC;
     s00_axi_arvalid : in STD_LOGIC;
     s00_axi_bready : in STD_LOGIC;
     s00_axi_rready : in STD_LOGIC
@@ -29308,27 +22510,27 @@ begin
   s00_axi_rvalid <= \^s00_axi_rvalid\;
 aw_en_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFF88880FFF8888"
+      INIT => X"F8F8F8F808F8F8F8"
     )
         port map (
-      I0 => s00_axi_bready,
-      I1 => \^s00_axi_bvalid\,
-      I2 => s00_axi_awvalid,
-      I3 => s00_axi_wvalid,
-      I4 => axi_ppm_v1_0_S00_AXI_inst_n_4,
+      I0 => \^s00_axi_bvalid\,
+      I1 => s00_axi_bready,
+      I2 => axi_ppm_v1_0_S00_AXI_inst_n_4,
+      I3 => s00_axi_awvalid,
+      I4 => s00_axi_wvalid,
       I5 => \^s_axi_awready\,
       O => aw_en_i_1_n_0
     );
 axi_bvalid_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000FFFF80008000"
+      INIT => X"55555555C0000000"
     )
         port map (
-      I0 => s00_axi_awvalid,
-      I1 => s00_axi_wvalid,
-      I2 => \^s_axi_awready\,
-      I3 => \^s_axi_wready\,
-      I4 => s00_axi_bready,
+      I0 => s00_axi_bready,
+      I1 => \^s_axi_wready\,
+      I2 => s00_axi_wvalid,
+      I3 => s00_axi_awvalid,
+      I4 => \^s_axi_awready\,
       I5 => \^s00_axi_bvalid\,
       O => axi_bvalid_i_1_n_0
     );

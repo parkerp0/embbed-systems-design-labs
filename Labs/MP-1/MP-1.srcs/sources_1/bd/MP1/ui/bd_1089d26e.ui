@@ -22,14 +22,14 @@ preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 2 30 710 470
 preplace netloc rst_ps7_0_50M_peripheral_aresetn 1 1 2 500 630 830
 preplace netloc ppm_input_1 1 0 3 NJ 430 N 430 840
 preplace netloc axi_ppm_0_ppm_output 1 3 1 NJ 500
-preplace netloc ps7_0_axi_periph_M02_AXI 1 2 1 810 810n
-preplace netloc processing_system7_0_M_AXI_GP0 1 1 1 490 690n
-preplace netloc axi_gpio_0_GPIO 1 3 1 NJ 720
-preplace netloc axi_gpio_1_GPIO 1 3 1 NJ 860
-preplace netloc processing_system7_0_DDR 1 1 3 NJ 950 NJ 950 NJ
+preplace netloc ps7_0_axi_periph_M01_AXI 1 2 1 840 700n
 preplace netloc processing_system7_0_FIXED_IO 1 1 3 NJ 970 NJ 970 NJ
 preplace netloc ps7_0_axi_periph_M00_AXI 1 2 1 810 470n
-preplace netloc ps7_0_axi_periph_M01_AXI 1 2 1 840 700n
+preplace netloc ps7_0_axi_periph_M02_AXI 1 2 1 810 810n
+preplace netloc axi_gpio_1_GPIO 1 3 1 NJ 860
+preplace netloc axi_gpio_0_GPIO 1 3 1 NJ 720
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 1 490 690n
+preplace netloc processing_system7_0_DDR 1 1 3 NJ 950 NJ 950 NJ
 levelinfo -pg 1 0 260 660 1070 1220
 pagesize -pg 1 -db -bbox -sgen -120 0 1350 1170
 "

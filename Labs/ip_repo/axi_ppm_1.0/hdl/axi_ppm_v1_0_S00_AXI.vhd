@@ -126,29 +126,23 @@ architecture arch_imp of axi_ppm_v1_0_S00_AXI is
 	signal CH6_in: std_logic_vector(31 downto 0);
 
 	--Generate component
-	component ppm_generate 
-	port(
-		clk        : in  std_logic; 					 --clock
-		rst        : in  std_logic; 				     --reset
-		ch1        : in  std_logic_vector(31 downto 0);  --channel one data
-		ch2        : in  std_logic_vector(31 downto 0);  --channel two data
-		ch3        : in  std_logic_vector(31 downto 0);  --channel three data
-		ch4        : in  std_logic_vector(31 downto 0);  --channel four data
-		ch5        : in  std_logic_vector(31 downto 0);  --channel five data
-		ch6        : in  std_logic_vector(31 downto 0);  --channel six data
-		sof        : in  std_logic;                      --start of frame
-		valid_data : in  std_logic;					     --channel register has valid data
-		num_chan   : out std_logic_vector(2 downto 0);   --channel number
-		ppm_out    : out std_logic					     --output frame
-	);
-	end component;
+	component ppm_generate is
+		Port (clk        : in  std_logic;                      --clock
+			  rst        : in  std_logic;                      --reset
+			  idleTime   : in  std_logic_vector(31 downto 0); --software adjustable idle time
+			  frameTime  : in  std_logic_vector(31 downto 0); --software adjustable frame time
+			  ch1        : in  std_logic_vector(31 downto 0);  --channel one data
+			  ch2        : in  std_logic_vector(31 downto 0);  --channel two data
+			  ch3        : in  std_logic_vector(31 downto 0);  --channel three data
+			  ch4        : in  std_logic_vector(31 downto 0);  --channel four data
+			  ch5        : in  std_logic_vector(31 downto 0);  --channel five data
+			  ch6        : in  std_logic_vector(31 downto 0);  --channel six data
+			  ppm_out    : out std_logic                       --output pulse
+			  );
+	  end component;
 
 	--signals generate
-	signal start_of_frame : std_logic;
-	signal validated_data : std_logic;
-	signal channel_number : std_logic_vector(2 downto 0);
-	signal sw_PPM_Output  : std_logic;
-
+	signal sw_PPM_Output: std_logic;
 
 
 	
@@ -876,83 +870,20 @@ begin
 		end if;
 	end process;
 
-	generate_channel: ppm_generate
-	port map( 
-		clk        => S_AXI_ACLK,
-		rst        => S_AXI_ARESETN,
-		ch1        => slv_reg20,
-        ch2        => slv_reg21,
-        ch3        => slv_reg22,
-        ch4        => slv_reg23,
-        ch5        => slv_reg24,
-        ch6        => slv_reg25,
-		sof        => start_of_frame,
-		valid_data => validated_data,
-		num_chan   => channel_number,
-		ppm_out    => sw_PPM_Output
+	generate_channel:  ppm_generate
+	port map(
+		clk => S_AXI_ACLK, 
+		rst => S_AXI_ARESETN,
+		idleTime => slv_reg19,
+		frameTime => slv_reg18,
+		ch1 => slv_reg20,
+		ch2 => slv_reg21,
+		ch3 => slv_reg22,
+		ch4 => slv_reg23,
+		ch5 => slv_reg24,
+		ch6 => slv_reg25,
+		ppm_out => sw_PPM_Output
 	);
-
-	--make process that checks if register is valid data
-	check_data: process(channel_number)
-	begin
-
-		--check of channel one has data
-		if(channel_number = "000") then
-			--If not then do not start frame
- 			if(slv_reg20 = x"00000000") then
-				start_of_frame <= '0';
-			--If so then start frame
-			else 
-				start_of_frame <= '1';
-			end if;
-		end if;
-
-		--check of channel two has data
-		if(channel_number = "001") then
-			if(slv_reg21 = x"00000000") then
-				validated_data <= '0';
-			else 
-				validated_data <= '1';
-			end if;
-		end if;
-		
-		--check of channel three has data
-		if(channel_number = "010") then
-			if(slv_reg22 = x"00000000") then
-				validated_data <= '0';
-			else 
-				validated_data <= '1';
-			end if;
-		end if;
-
-		--check of channel four has data
-		if(channel_number = "011") then
-			if(slv_reg23 = x"00000000") then
-				validated_data <= '0';
-			else 
-				validated_data <= '1';
-			end if;
-		end if;
-
-		--check of channel five has data
-		if(channel_number = "100") then
-			if(slv_reg24 = x"00000000") then
-				validated_data <= '0';
-			else 
-				validated_data <= '1';
-			end if;
-		end if;
-
-		--check of channel six has data
-		if(channel_number = "101") then
-			if(slv_reg25 = x"00000000") then
-				validated_data <= '0';
-			else 
-				validated_data <= '1';
-			end if;
-		end if;
-
-	end process;			
 
 	--final mux for the output of ppm
 	--sets up hardware relay
