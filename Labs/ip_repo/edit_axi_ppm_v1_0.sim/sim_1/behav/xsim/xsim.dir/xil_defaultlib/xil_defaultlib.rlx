@@ -3,4 +3,6 @@
 May 27 2020
 20:09:33
 U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/ppm_capture.vhd,1739826321,vhdl,,,,ppm_capture,,,,,,,,
+U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/ppm_generate.vhd,1740095420,vhdl,,,,ppm_generate,,,,,,,,
 U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/tb_ppm_capture.vhd,1739826406,vhdl,,,,tb_ppm_capture,,,,,,,,
+U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/tb_ppm_generate.vhd,1740088850,vhdl,,,,tb_ppm_generate,,,,,,,,

@@ -123,9 +123,9 @@ end process system_clk_gen;
 -------------------------------------------  
 toggle_reset : process
 begin
-  rst <= '1'; -- place circuit in reset
+  rst <= '0'; -- place circuit in reset
   wait for 95 ns;
-  rst <= '0'; 
+  rst <= '1'; 
   wait;
 end process toggle_reset;
 
@@ -143,7 +143,7 @@ DUT_stimulus : process
 begin
 
     -- Initialize the test
-    if(rst = '1') then
+    if(rst = '0') then
       input_state    <= S0;
       dut1_inputs    <= (others => '0');
     else
@@ -185,7 +185,7 @@ begin
       --ch1 high
       when S2 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 10
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 10
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -199,7 +199,7 @@ begin
       --ch1 low
       when S3 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -213,7 +213,7 @@ begin
       --ch2 high
       when S4 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -227,7 +227,7 @@ begin
       --ch2 low
       when S5 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -241,7 +241,7 @@ begin
       --ch3 high
       when S6 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -255,7 +255,7 @@ begin
       --ch3 low
       when S7 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -269,7 +269,7 @@ begin
       --ch4 high
       when S8 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -283,7 +283,7 @@ begin
       --ch4 low
       when S9 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -297,7 +297,7 @@ begin
       --ch5 high
       when S10 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -311,7 +311,7 @@ begin
       --ch5 low
       when S11 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -325,7 +325,7 @@ begin
       --ch6 high
       when S12 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -339,7 +339,7 @@ begin
       --ch6 low
       when S13 =>
 
-        dut1_inputs(1 downto 0) <= "01";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"000186A0";
         dut1_ch2(31 downto 0) <= x"000186A0";
         dut1_ch3(31 downto 0) <= x"000186A0";
@@ -353,7 +353,7 @@ begin
       --idle
       when S14 =>
 
-        dut1_inputs(1 downto 0) <= "00";       --sof, v_d = 01
+        dut1_inputs(1 downto 0) <= "11";       --sof, v_d = 01
         dut1_ch1(31 downto 0) <= x"00000000";
         dut1_ch2(31 downto 0) <= x"00000000";
         dut1_ch3(31 downto 0) <= x"00000000";

@@ -70,7 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 5
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg484-1
 
@@ -95,7 +94,10 @@ read_vhdl -library "" {
   U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/axi_ppm_v1_0_S00_AXI.vhd
   U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/axi_ppm_v1_0.vhd
 }
-read_vhdl -library xil_defaultlib U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/ppm_capture.vhd
+read_vhdl -library xil_defaultlib {
+  U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/ppm_capture.vhd
+  U:/cpre488/Labs/ip_repo/axi_ppm_1.0/hdl/ppm_generate.vhd
+}
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the

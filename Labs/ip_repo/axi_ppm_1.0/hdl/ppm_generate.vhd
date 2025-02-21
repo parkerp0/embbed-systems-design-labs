@@ -107,7 +107,7 @@ begin
             -- If start of frame set channel one high, could cause issues since 
             -- how should start of frame be initiaized? 
             -- Does active time increment here?
-            if ( sof = '1' ) then
+            if ( low_time = x"0000" ) then
                 next_state     <= CH1_HIGH;
             end if;
 
@@ -288,9 +288,8 @@ begin
             chan5 <= x"00000000";
             chan6 <= x"00000000";
             active_time <= x"000000";   
-            low_time <= x"0000";
+            low_time <= x"9C40";
             ppm <= '0';
-            active_time <= x"000000";
             idle_time <= x"000000";
             frame_time <= x"1E8480";
             channel_number <= "000";
@@ -429,9 +428,11 @@ begin
                     when IDLE =>
 
                         if (idle_time = x"00000000") then
+                            --set low time of 40,000 clocks which is 400 microseconds
+                            low_time <= x"9C40";
+                            --decrement
                             dec_reg <= '0';
                             dec_low <= '0';
-                            active_time <= x"000000";
                         else
                             channel_number <= "111";
                             --generate pulse
@@ -463,7 +464,7 @@ begin
                 case curr_state is  
 
                     when CH1_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             chan2 <= ch2;
                             dec_reg <= '1';
                             dec_low <= '0';
@@ -481,7 +482,7 @@ begin
                         end if;
 
                     when CH2_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             chan3 <= ch3;
                             dec_reg <= '1';
                             dec_low <= '0';
@@ -499,7 +500,7 @@ begin
                         end if;
                     
                     when CH3_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             chan4 <= ch4;
                             dec_reg <= '1';
                             dec_low <= '0';
@@ -517,7 +518,7 @@ begin
                         end if;
 
                     when CH4_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             chan5 <= ch5;
                             dec_reg <= '1';
                             dec_low <= '0';
@@ -535,7 +536,7 @@ begin
                         end if;
 
                     when CH5_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             chan6 <= ch6;
                             dec_reg <= '1';
                             dec_low <= '0';
@@ -553,9 +554,10 @@ begin
                         end if;
 
                     when CH6_LOW =>
-                        if (low_time <= x"0000") then
+                        if (low_time = x"0000") then
                             --set idle time from the frame time of 20 ms - the total active time
                             idle_time <= frame_time - active_time;
+                            active_time <= x"000000";
                             dec_reg <= '1';
                             dec_low <= '0';
                         else 
@@ -589,11 +591,18 @@ begin
             elsif (sof = '1') then
                 case curr_state is
                     when START =>
-
-                        chan1 <= ch1;
-                        active_time    <= x"000000";
-                        dec_reg        <= '1';
-                        dec_low        <= '0';
+                        if(low_time = x"0000") then
+                            chan1 <= ch1;
+                            dec_reg <= '1';
+                            dec_low <= '0';
+                        else 
+                            low_time <= low_time - 1;
+                            ppm <= '0';
+                            channel_number <= "000";
+                            active_time <= active_time + 1;
+                            dec_reg <= '0';
+                            dec_low <= '0';
+                        end if;
                     when others =>
                         chan1 <= chan1;
                         chan2 <= chan2;
@@ -616,6 +625,8 @@ begin
                         --generate pulse
                        ppm <= '0';
                        channel_number <= "000"; 
+                       dec_reg <= '0';
+                       dec_low <= '0';
                     when others =>
                         chan1 <= chan1;
                         chan2 <= chan2;
