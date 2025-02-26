@@ -1,0 +1,24 @@
+Nothing to build in platform 'MP1_wrapper'
+
+12:57:29 **** Incremental Build of configuration Debug for project MP-1 ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building file: ../src/topLevel.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/topLevel.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/MP-1/sw/MP1_wrapper/export/MP1_wrapper/sw/MP1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/topLevel.d" -MT"src/topLevel.o" -o "src/topLevel.o" "../src/topLevel.c"
+'Finished building: ../src/topLevel.c'
+' '
+'Building target: MP-1.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/MP-1/sw/MP1_wrapper/export/MP1_wrapper/sw/MP1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-1.elf"  ./src/platform.o ./src/ppm.o ./src/topLevel.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: MP-1.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size MP-1.elf  |tee "MP-1.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  25836	   2184	2103400	2131420	 2085dc	MP-1.elf
+'Finished building: MP-1.elf.size'
+' '
