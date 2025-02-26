@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Memory>
+    <Block Addr="XPAR_AXI_PPM_0_S00_AXI_BASEADDR" Context="JTAG-jsn-Zed-210248492833-4ba00477-0.0" Size="-1">
+        <Rendering ID="org.eclipse.debug.ui.rendering.hexint" Pane="org.eclipse.debug.ui.MemoryView.RenderingViewPane.1"/>
+    </Block>
+    <Block Addr="0x43C00000" Context="JTAG-jsn-Zed-210248492833-4ba00477-0.0" Size="-1">
+        <Rendering ID="org.eclipse.debug.ui.rendering.hexint" Pane="org.eclipse.debug.ui.MemoryView.RenderingViewPane.1"/>
+    </Block>
+    <Block Addr="0x43C00000" Context="JTAG-jsn-Zed-210248A49A6F-4ba00477-0.0" Size="-1">
+        <Rendering ID="org.eclipse.debug.ui.rendering.hexint" Pane="org.eclipse.debug.ui.MemoryView.RenderingViewPane.1"/>
+    </Block>
+    <Block Addr="0x00108078" Context="JTAG-jsn-Zed-210248B9DA56-4ba00477-0.0" Size="-1">
+        <Rendering ID="org.eclipse.debug.ui.rendering.hexint" Pane="org.eclipse.debug.ui.MemoryView.RenderingViewPane.1"/>
+    </Block>
+    <Block Addr="ppm_CH" Context="JTAG-jsn-Zed-210248B9DA56-4ba00477-0.0" Size="-1"/>
+    <Block Addr="XPAR_AXI_PPM_0_S00_AXI_BASEADDR" Context="JTAG-jsn-Zed-210248B9DA56-4ba00477-0.0" Size="-1"/>
+    <Block Addr="0x43C00000" Context="JTAG-jsn-Zed-210248B9DA56-4ba00477-0.0" Size="-1">
+        <Rendering ID="org.eclipse.debug.ui.rendering.hexint" Pane="org.eclipse.debug.ui.MemoryView.RenderingViewPane.1"/>
+    </Block>
+</Memory>
