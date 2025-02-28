@@ -175,7 +175,7 @@ int fmc_imageon_enable( camera_config_t *config )
 
    // Output static Frame buffer for 5 seconds
    xil_printf( "Output static Frame buffer for 5 seconds\n\r" );
-   sleep(5);
+   sleep(3);
 
 
    // Initialize Input Side of AXI VDMA
@@ -193,25 +193,25 @@ int fmc_imageon_enable( camera_config_t *config )
    // Choose Video Source  ( 1. TPG or 2. onsemi VITA Camera)
 
    // 1. Uncomment for TPG
-   fmc_imageon_enable_tpg(config);
+   //fmc_imageon_enable_tpg(config);
 
    // 2. Uncomment for onsemi VITA Camera
-//   int vita_enabled_error = 0;
-//   int vita_enable_attempt=1;
-//   do {
-//	   xil_printf("\r\n\n\nFMC_IMAGEON_ENABLE_VITA, attempt %d\r\n\n\n", vita_enable_attempt++);
-//	   vita_enabled_error = fmc_imageon_enable_vita(config);
-//   } while(vita_enabled_error != 0);
+   int vita_enabled_error = 0;
+   int vita_enable_attempt=1;
+   do {
+	   xil_printf("\r\n\n\nFMC_IMAGEON_ENABLE_VITA, attempt %d\r\n\n\n", vita_enable_attempt++);
+	   vita_enabled_error = fmc_imageon_enable_vita(config);
+   } while(vita_enabled_error != 0);
 
 
      // Uncomment to enable HW Video processing pipeling (last part of lab)
      // You need to complete implmentation of this function before enabling
-//   fmc_imageon_enable_ipipe(config);
+   fmc_imageon_enable_ipipe(config);
 
 
    // Output Video input source in Hardware mode for 10 seconds
    xil_printf( "Output Video input source in Hardware mode for 10 seconds\n\r" );
-   sleep(10);
+   sleep(2);
 
 
    // Status of AXI VDMA

@@ -18,6 +18,8 @@
 
 #include "camera_app.h"
 
+#define topLeft ((1920 * 1080) - 1919)
+#define topRight (1920 * 1080) -1
 
 camera_config_t camera_config;
 
@@ -26,6 +28,7 @@ int main() {
 
 	camera_config_init(&camera_config);
 	fmc_imageon_enable(&camera_config);
+
 	camera_loop(&camera_config);
 
 	return 0;
@@ -39,12 +42,12 @@ void camera_config_init(camera_config_t *config) {
     config->uBaseAddr_IIC_FmcImageon = XPAR_FMC_IMAGEON_IIC_0_BASEADDR;    // Device for configuring the HDMI board
 
     // Uncomment when using VITA Camera for Video input
-//    config->uBaseAddr_VITA_SPI = XPAR_ONSEMI_VITA_SPI_0_S00_AXI_BASEADDR;  // Device for configuring the Camera sensor
-//    config->uBaseAddr_VITA_CAM = XPAR_ONSEMI_VITA_CAM_0_S00_AXI_BASEADDR;  // Device for receiving Camera sensor data
+    config->uBaseAddr_VITA_SPI = XPAR_ONSEMI_VITA_SPI_0_S00_AXI_BASEADDR;  // Device for configuring the Camera sensor
+    config->uBaseAddr_VITA_CAM = XPAR_ONSEMI_VITA_CAM_0_S00_AXI_BASEADDR;  // Device for receiving Camera sensor data
 
 
     // Uncomment when using the TPG for Video input
-    config->uBaseAddr_TPG_PatternGenerator = XPAR_V_TPG_0_S_AXI_CTRL_BASEADDR; // TPG Device
+    //config->uBaseAddr_TPG_PatternGenerator = XPAR_V_TPG_0_S_AXI_CTRL_BASEADDR; // TPG Device
 
     config->uDeviceId_VTC_tpg   = XPAR_V_TC_0_DEVICE_ID;                        // Video Timer Controller (VTC) ID
     config->uDeviceId_VDMA_HdmiFrameBuffer = XPAR_AXI_VDMA_0_DEVICE_ID;         // VDMA ID
@@ -90,15 +93,111 @@ void camera_loop(camera_config_t *config) {
 	xil_printf("pS2MM_Mem = %X\n\r", pS2MM_Mem);
 	xil_printf("pMM2S_Mem = %X\n\r", pMM2S_Mem);
 
-	// Run for 1000 frames before going back to HW mode
-	for (j = 0; j < 1000; j++) {
-		for (i = 0; i < 1920*1080; i++) {//CrCbYG
-		   pMM2S_Mem[i] = pS2MM_Mem[1920*1080-i-1];
-	       //pMM2S_Mem[i] = pS2MM_Mem[1920*1080-i-1] & 0x0F00; //on and off pink to white
-	       //pMM2S_Mem[i] = pS2MM_Mem[1920*1080-i-1]; //default - 80XX
-	       //xil_printf("pMM2S_Mem = %X\n\r", pMM2S_Mem[i]);
+	uint16_t r;
+	uint16_t g;
+	uint16_t b;
+
+	uint8_t y;
+	uint8_t chroma;
+	//y%2==0 is red line
+	//y%2==1 is blue line
+	//y%2 + x%2 ==1 is green pixel
+
+	//demoscaing
+	for (j = 0; j < 1000; j++){
+		for(i = 0; i < topRight + 1; i ++){
+			if(i == 0){//bottom left
+				r = pS2MM_Mem[0];
+				g = (pS2MM_Mem[1] + pS2MM_Mem[1920])/2;
+				b = pS2MM_Mem[1921];
+			}else if(i == 1919){//bottom right
+				r = pS2MM_Mem[1918];
+				g = pS2MM_Mem[1919];
+				b = pS2MM_Mem[1919 + 1920];
+			}else if(i == topLeft){//top left
+				r = pS2MM_Mem[topLeft - 1920];
+				g = pS2MM_Mem[topLeft];
+				b = pS2MM_Mem[topLeft + 1];
+			}else if(i == topRight){//top right
+				r = pS2MM_Mem[topRight - 1921];
+				g = (pS2MM_Mem[topRight -1920] + pS2MM_Mem[topRight -1])/2;
+				b = pS2MM_Mem[topRight];
+			}else if(i < 1920){//bottom edge
+				if(i%2 == 0){//red
+					r = pS2MM_Mem[i];
+					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i + 1920])/3;
+					b = (pS2MM_Mem[i+1919] + pS2MM_Mem[i+1921])/2;
+				}else{//green
+					r = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+					g = pS2MM_Mem[i];
+					b = pS2MM_Mem[i + 1920];
+				}
+			}else if(i%1920 == 0){//left edge
+				if(i%3840 == 0){//red
+					r = pS2MM_Mem[i];
+					g = (pS2MM_Mem[i-1920] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i + 1])/3;
+					b = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1921])/2;
+				}else{//green
+					r = (pS2MM_Mem[i-1920] + pS2MM_Mem[i+1920])/2;
+					g = pS2MM_Mem[i];
+					b = pS2MM_Mem[i+1];
+				}
+			}else if(i%1920 == 1919){//right edge
+				if(i % 3840 == 1919){//green
+					r = pS2MM_Mem[i -1];
+					g = pS2MM_Mem[i];
+					b = (pS2MM_Mem[i -1920] + pS2MM_Mem[i +1920])/2;
+				}else{//blue
+					r = (pS2MM_Mem[i + 1919] + pS2MM_Mem[i - 1921])/2;
+					g = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920] + pS2MM_Mem[i -1])/3;
+					b = pS2MM_Mem[i];
+				}
+			}else if(i > topLeft){
+				if(i % 2 == 0){//green
+					r = pS2MM_Mem[i - 1920];
+					g = pS2MM_Mem[i];
+					b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+				}else{//blue
+					r = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i-1921])/2;
+					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i - 1920])/3;
+					b = pS2MM_Mem[i];
+				}
+			}else{
+				if((i/1920)%2 == 0){//red line
+					if(i%2 == 0){//red
+						r = pS2MM_Mem[i];
+						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
+						b = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
+					}else{//green
+						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/2;
+						g = pS2MM_Mem[i];
+						b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+					}
+
+				}else{//blue line
+					if(i%2 == 0){//green
+						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920])/2;
+						g = pS2MM_Mem[i];
+						b = (pS2MM_Mem[i + 1] + pS2MM_Mem[i - 1])/2;
+					}else{//blue
+						r = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
+						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
+						b = pS2MM_Mem[i];
+					}
+
+				}
+			}
+			y = (0.183 *r) + (0.614 * g) + (0.062 * b) + 16;
+			if(i%2 == 0)
+				chroma = (-0.101 *r) + (-0.338 * g) + (0.439 * b) + 128;
+			else
+				chroma = (0.439 *r) + (-0.399 * g) + (-0.040 * b) + 128;
+			pMM2S_Mem[i+52] = (chroma << 8) | y;
 		}
 	}
+	
+
+
 
 
 	// Grab the DMA Control Registers, and re-enable circular park mode.
@@ -113,7 +212,7 @@ void camera_loop(camera_config_t *config) {
 	sleep(5);
 
 	// Uncomment when using TPG for Video input
-	fmc_imageon_disable_tpg(config);
+	//fmc_imageon_disable_tpg(config);
 
 	sleep(1);
 
