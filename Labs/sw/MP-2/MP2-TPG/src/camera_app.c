@@ -128,94 +128,96 @@ void camera_loop(camera_config_t *config) {
 	//demoscaing
 	for (j = 0; j < 1000; j++){
 		for(i = 0; i < topRight + 1; i ++){
-			if(i == 0){//bottom left
-				r = pS2MM_Mem[0];
-				g = (pS2MM_Mem[1] + pS2MM_Mem[1920])/2;
-				b = pS2MM_Mem[1921];
-			}else if(i == 1919){//bottom right
-				r = pS2MM_Mem[1918];
-				g = pS2MM_Mem[1919];
-				b = pS2MM_Mem[1919 + 1920];
-			}else if(i == topLeft){//top left
-				r = pS2MM_Mem[topLeft - 1920];
-				g = pS2MM_Mem[topLeft];
-				b = pS2MM_Mem[topLeft + 1];
-			}else if(i == topRight){//top right
-				r = pS2MM_Mem[topRight - 1921];
-				g = (pS2MM_Mem[topRight -1920] + pS2MM_Mem[topRight -1])/2;
-				b = pS2MM_Mem[topRight];
-			}else if(i < 1920){//bottom edge
-				if(i%2 == 0){//red
-					r = pS2MM_Mem[i];
-					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i + 1920])/3;
-					b = (pS2MM_Mem[i+1919] + pS2MM_Mem[i+1921])/2;
-				}else{//green
-					r = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
-					g = pS2MM_Mem[i];
-					b = pS2MM_Mem[i + 1920];
-				}
-			}else if(i%1920 == 0){//left edge
-				if(i%3840 == 0){//red
-					r = pS2MM_Mem[i];
-					g = (pS2MM_Mem[i-1920] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i + 1])/3;
-					b = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1921])/2;
-				}else{//green
-					r = (pS2MM_Mem[i-1920] + pS2MM_Mem[i+1920])/2;
-					g = pS2MM_Mem[i];
-					b = pS2MM_Mem[i+1];
-				}
-			}else if(i%1920 == 1919){//right edge
-				if(i % 3840 == 1919){//green
-					r = pS2MM_Mem[i -1];
-					g = pS2MM_Mem[i];
-					b = (pS2MM_Mem[i -1920] + pS2MM_Mem[i +1920])/2;
-				}else{//blue
-					r = (pS2MM_Mem[i + 1919] + pS2MM_Mem[i - 1921])/2;
-					g = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920] + pS2MM_Mem[i -1])/3;
-					b = pS2MM_Mem[i];
-				}
-			}else if(i > topLeft){
-				if(i % 2 == 0){//green
-					r = pS2MM_Mem[i - 1920];
-					g = pS2MM_Mem[i];
-					b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
-				}else{//blue
-					r = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i-1921])/2;
-					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i - 1920])/3;
-					b = pS2MM_Mem[i];
-				}
-			}else{
-				if((i/1920)%2 == 0){//red line
-					if(i%2 == 0){//red
-						r = pS2MM_Mem[i];
-						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
-						b = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
-					}else{//green
-						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/2;
-						g = pS2MM_Mem[i];
-						b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
-					}
+//			if(i == 0){//bottom left
+//				r = pS2MM_Mem[0];
+//				g = (pS2MM_Mem[1] + pS2MM_Mem[1920])/2;
+//				b = pS2MM_Mem[1921];
+//			}else if(i == 1919){//bottom right
+//				r = pS2MM_Mem[1918];
+//				g = pS2MM_Mem[1919];
+//				b = pS2MM_Mem[1919 + 1920];
+//			}else if(i == topLeft){//top left
+//				r = pS2MM_Mem[topLeft - 1920];
+//				g = pS2MM_Mem[topLeft];
+//				b = pS2MM_Mem[topLeft + 1];
+//			}else if(i == topRight){//top right
+//				r = pS2MM_Mem[topRight - 1921];
+//				g = (pS2MM_Mem[topRight -1920] + pS2MM_Mem[topRight -1])/2;
+//				b = pS2MM_Mem[topRight];
+//			}else if(i < 1920){//bottom edge
+//				if(i%2 == 0){//red
+//					r = pS2MM_Mem[i];
+//					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i + 1920])/3;
+//					b = (pS2MM_Mem[i+1919] + pS2MM_Mem[i+1921])/2;
+//				}else{//green
+//					r = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+//					g = pS2MM_Mem[i];
+//					b = pS2MM_Mem[i + 1920];
+//				}
+//			}else if(i%1920 == 0){//left edge
+//				if(i%3840 == 0){//red
+//					r = pS2MM_Mem[i];
+//					g = (pS2MM_Mem[i-1920] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i + 1])/3;
+//					b = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1921])/2;
+//				}else{//green
+//					r = (pS2MM_Mem[i-1920] + pS2MM_Mem[i+1920])/2;
+//					g = pS2MM_Mem[i];
+//					b = pS2MM_Mem[i+1];
+//				}
+//			}else if(i%1920 == 1919){//right edge
+//				if(i % 3840 == 1919){//green
+//					r = pS2MM_Mem[i -1];
+//					g = pS2MM_Mem[i];
+//					b = (pS2MM_Mem[i -1920] + pS2MM_Mem[i +1920])/2;
+//				}else{//blue
+//					r = (pS2MM_Mem[i + 1919] + pS2MM_Mem[i - 1921])/2;
+//					g = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920] + pS2MM_Mem[i -1])/3;
+//					b = pS2MM_Mem[i];
+//				}
+//			}else if(i > topLeft){
+//				if(i % 2 == 0){//green
+//					r = pS2MM_Mem[i - 1920];
+//					g = pS2MM_Mem[i];
+//					b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+//				}else{//blue
+//					r = (pS2MM_Mem[i - 1919] + pS2MM_Mem[i-1921])/2;
+//					g = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1] + pS2MM_Mem[i - 1920])/3;
+//					b = pS2MM_Mem[i];
+//				}
+//			}else{
+//				if((i/1920)%2 == 0){//red line
+//					if(i%2 == 0){//red
+//						r = pS2MM_Mem[i];
+//						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
+//						b = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
+//					}else{//green
+//						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/2;
+//						g = pS2MM_Mem[i];
+//						b = (pS2MM_Mem[i-1] + pS2MM_Mem[i+1])/2;
+//					}
+//
+//				}else{//blue line
+//					if(i%2 == 0){//green
+//						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920])/2;
+//						g = pS2MM_Mem[i];
+//						b = (pS2MM_Mem[i + 1] + pS2MM_Mem[i - 1])/2;
+//					}else{//blue
+//						r = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
+//						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
+//						b = pS2MM_Mem[i];
+//					}
+//
+//				}
+//			}
+//			y = (0.183 *r) + (0.614 * g) + (0.062 * b) + 16;
+//			if(i%2 == 0)
+//				chroma = (-0.101 *r) + (-0.338 * g) + (0.439 * b) + 128;
+//			else
+//				chroma = (0.439 *r) + (-0.399 * g) + (-0.040 * b) + 128;
+//			pMM2S_Mem[i+52] = (chroma << 8) | y;
+//		}
 
-				}else{//blue line
-					if(i%2 == 0){//green
-						r = (pS2MM_Mem[i + 1920] + pS2MM_Mem[i -1920])/2;
-						g = pS2MM_Mem[i];
-						b = (pS2MM_Mem[i + 1] + pS2MM_Mem[i - 1])/2;
-					}else{//blue
-						r = (pS2MM_Mem[i - 1921] + pS2MM_Mem[i - 1919] + pS2MM_Mem[i + 1919] + pS2MM_Mem[i + 1921])/4;
-						g = (pS2MM_Mem[i-1] + pS2MM_Mem[i + 1] + pS2MM_Mem[i + 1920] + pS2MM_Mem[i - 1920])/4;
-						b = pS2MM_Mem[i];
-					}
-
-				}
-			}
-			y = (0.183 *r) + (0.614 * g) + (0.062 * b) + 16;
-			if(i%2 == 0)
-				chroma = (-0.101 *r) + (-0.338 * g) + (0.439 * b) + 128;
-			else
-				chroma = (0.439 *r) + (-0.399 * g) + (-0.040 * b) + 128;
-			pMM2S_Mem[i+52] = (chroma << 8) | y;
-		}
+		pMM2S_Mem[i+52] = pS2MM_Mem[i];
 		count_val = *TccVal;
 		//overflow situation
 		if (prev > count_val)
