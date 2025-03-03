@@ -34,7 +34,6 @@ int main() {
 	return 0;
 }
 
-
 // Initialize the camera configuration data structure
 void camera_config_init(camera_config_t *config) {
 
@@ -53,6 +52,19 @@ void camera_config_init(camera_config_t *config) {
     config->uDeviceId_VDMA_HdmiFrameBuffer = XPAR_AXI_VDMA_0_DEVICE_ID;         // VDMA ID
     config->uBaseAddr_MEM_HdmiFrameBuffer = XPAR_DDR_MEM_BASEADDR + 0x10000000; // VDMA base address for Frame buffers
     config->uNumFrames_HdmiFrameBuffer = XPAR_AXIVDMA_0_NUM_FSTORES;            // NUmber of VDMA Frame buffers
+
+
+	//frame counting utils
+	uint16_t *Tcc0Clk = (uint16_t *)(XPS_TTC0_BASEADDR);
+    uint16_t *Tcc0 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_CNT_CNTRL_OFFSET);
+
+    //setup counter for frame timing
+	//use internal clock for timing 111 Mhz
+	//divide by maximum prescale of 2^(15 + 1) = 65,536
+	//scaled clk = 1,693.72 Hz
+
+    *Tcc0Clk = 0x001F;
+    *Tcc0 = 0x0020;
 
     return;
 }
@@ -93,9 +105,18 @@ void camera_loop(camera_config_t *config) {
 	xil_printf("pS2MM_Mem = %X\n\r", pS2MM_Mem);
 	xil_printf("pMM2S_Mem = %X\n\r", pMM2S_Mem);
 
+	uint16_t *TccVal  = (uint16_t*)(XPS_TTC0_BASEADDR + XTTCPS_COUNT_VALUE_OFFSET); 
+
 	uint16_t r;
 	uint16_t g;
 	uint16_t b;
+	uint32_t count_val;
+
+	uint16_t value;
+	uint16_t prev;
+	uint16_t whole;
+	uint16_t thousandths;
+	float    fps;
 
 	uint8_t y;
 	uint8_t chroma;
@@ -103,6 +124,7 @@ void camera_loop(camera_config_t *config) {
 	//y%2==1 is blue line
 	//y%2 + x%2 ==1 is green pixel
 
+	prev = *TccVal;
 	//demoscaing
 	for (j = 0; j < 1000; j++){
 		for(i = 0; i < topRight + 1; i ++){
@@ -194,6 +216,22 @@ void camera_loop(camera_config_t *config) {
 				chroma = (0.439 *r) + (-0.399 * g) + (-0.040 * b) + 128;
 			pMM2S_Mem[i+52] = (chroma << 8) | y;
 		}
+		count_val = *TccVal;
+		//overflow situation
+		if (prev > count_val)
+			value = count_val + 0xFFFF - prev;
+		else {
+			//take the current value - the start value
+			value = count_val - prev;
+		}
+		// value of one frame in seconds ! 
+		// fps
+		fps = 1 / (float)(value);
+		fps *= 1695;
+		whole = fps;
+		thousandths = (fps - whole) * 1000;
+		xil_printf("fps: %X.%d\r\n", whole, thousandths);
+		prev = count_val;
 	}
 	
 

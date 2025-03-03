@@ -33,6 +33,7 @@
 #include "xvtc.h"
 #include "xaxivdma.h"
 #include "xtpg_app.h"
+#include <xttcps_hw.h>
 
 
 // Constants for library code
