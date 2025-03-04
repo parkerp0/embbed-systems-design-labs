@@ -277,7 +277,7 @@ void Xil_SErrorAbortHandler(void *CallBackRef){
 * @note		None.
 *
 ****************************************************************************/
-#define DEBUG
+
 void Xil_DataAbortHandler(void *CallBackRef){
 	(void) CallBackRef;
 #ifdef DEBUG

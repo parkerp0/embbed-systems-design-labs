@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x3E0AE3546136785F",
+      "boundary_crc": "0xE1E3F1E817B01EF3",
       "device": "xc7z020clg484-1",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
@@ -46,11 +46,13 @@
         },
         "m08_couplers": {
           "auto_cc": ""
-        }
+        },
+        "m09_couplers": {}
       },
       "v_demosaic_0": "",
       "v_proc_ss_0": "",
-      "v_proc_ss_1": ""
+      "v_proc_ss_1": "",
+      "axi_gpio_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -136,6 +138,14 @@
       "IO_VITA_CAM": {
         "mode": "Slave",
         "vlnv": "avnet.com:interface:onsemi_vita_cam_rtl:1.0"
+      },
+      "btns_5bits": {
+        "mode": "Master",
+        "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
+      },
+      "sws_8bits": {
+        "mode": "Master",
+        "vlnv": "xilinx.com:interface:gpio_rtl:1.0"
       }
     },
     "ports": {
@@ -1324,7 +1334,7 @@
         "xci_name": "design_1_ps7_0_axi_periph_1",
         "parameters": {
           "NUM_MI": {
-            "value": "9"
+            "value": "10"
           }
         },
         "interface_ports": {
@@ -1365,6 +1375,10 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M08_AXI": {
+            "mode": "Master",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+          },
+          "M09_AXI": {
             "mode": "Master",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           }
@@ -1542,6 +1556,22 @@
           "M08_ARESETN": {
             "type": "rst",
             "direction": "I"
+          },
+          "M09_ACLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "M09_AXI"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "M09_ARESETN"
+              }
+            }
+          },
+          "M09_ARESETN": {
+            "type": "rst",
+            "direction": "I"
           }
         },
         "components": {
@@ -1550,7 +1580,7 @@
             "xci_name": "design_1_xbar_1",
             "parameters": {
               "NUM_MI": {
-                "value": "9"
+                "value": "10"
               },
               "NUM_SI": {
                 "value": "1"
@@ -1572,7 +1602,8 @@
                     "M05_AXI",
                     "M06_AXI",
                     "M07_AXI",
-                    "M08_AXI"
+                    "M08_AXI",
+                    "M09_AXI"
                   ]
                 }
               }
@@ -2062,16 +2093,16 @@
               }
             },
             "interface_nets": {
-              "m06_couplers_to_auto_cc": {
-                "interface_ports": [
-                  "S_AXI",
-                  "auto_cc/S_AXI"
-                ]
-              },
               "auto_cc_to_m06_couplers": {
                 "interface_ports": [
                   "M_AXI",
                   "auto_cc/M_AXI"
+                ]
+              },
+              "m06_couplers_to_auto_cc": {
+                "interface_ports": [
+                  "S_AXI",
+                  "auto_cc/S_AXI"
                 ]
               }
             },
@@ -2305,6 +2336,60 @@
                 ]
               }
             }
+          },
+          "m09_couplers": {
+            "interface_ports": {
+              "M_AXI": {
+                "mode": "Master",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              },
+              "S_AXI": {
+                "mode": "Slave",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              }
+            },
+            "ports": {
+              "M_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "M_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "M_ARESETN"
+                  }
+                }
+              },
+              "M_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              },
+              "S_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "S_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "S_ARESETN"
+                  }
+                }
+              },
+              "S_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              }
+            },
+            "interface_nets": {
+              "m09_couplers_to_m09_couplers": {
+                "interface_ports": [
+                  "S_AXI",
+                  "M_AXI"
+                ]
+              }
+            }
           }
         },
         "interface_nets": {
@@ -2338,22 +2423,16 @@
               "m01_couplers/M_AXI"
             ]
           },
-          "xbar_to_m02_couplers": {
-            "interface_ports": [
-              "xbar/M02_AXI",
-              "m02_couplers/S_AXI"
-            ]
-          },
           "xbar_to_m01_couplers": {
             "interface_ports": [
               "xbar/M01_AXI",
               "m01_couplers/S_AXI"
             ]
           },
-          "m02_couplers_to_ps7_0_axi_periph": {
+          "xbar_to_m02_couplers": {
             "interface_ports": [
-              "M02_AXI",
-              "m02_couplers/M_AXI"
+              "xbar/M02_AXI",
+              "m02_couplers/S_AXI"
             ]
           },
           "m03_couplers_to_ps7_0_axi_periph": {
@@ -2362,16 +2441,10 @@
               "m03_couplers/M_AXI"
             ]
           },
-          "xbar_to_m03_couplers": {
+          "m02_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
-              "xbar/M03_AXI",
-              "m03_couplers/S_AXI"
-            ]
-          },
-          "m04_couplers_to_ps7_0_axi_periph": {
-            "interface_ports": [
-              "M04_AXI",
-              "m04_couplers/M_AXI"
+              "M02_AXI",
+              "m02_couplers/M_AXI"
             ]
           },
           "xbar_to_m04_couplers": {
@@ -2380,10 +2453,16 @@
               "m04_couplers/S_AXI"
             ]
           },
-          "m05_couplers_to_ps7_0_axi_periph": {
+          "m04_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
-              "M05_AXI",
-              "m05_couplers/M_AXI"
+              "M04_AXI",
+              "m04_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m03_couplers": {
+            "interface_ports": [
+              "xbar/M03_AXI",
+              "m03_couplers/S_AXI"
             ]
           },
           "xbar_to_m05_couplers": {
@@ -2392,10 +2471,10 @@
               "m05_couplers/S_AXI"
             ]
           },
-          "m06_couplers_to_ps7_0_axi_periph": {
+          "m05_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
-              "M06_AXI",
-              "m06_couplers/M_AXI"
+              "M05_AXI",
+              "m05_couplers/M_AXI"
             ]
           },
           "xbar_to_m06_couplers": {
@@ -2404,16 +2483,22 @@
               "m06_couplers/S_AXI"
             ]
           },
-          "m07_couplers_to_ps7_0_axi_periph": {
+          "m06_couplers_to_ps7_0_axi_periph": {
             "interface_ports": [
-              "M07_AXI",
-              "m07_couplers/M_AXI"
+              "M06_AXI",
+              "m06_couplers/M_AXI"
             ]
           },
           "xbar_to_m07_couplers": {
             "interface_ports": [
               "xbar/M07_AXI",
               "m07_couplers/S_AXI"
+            ]
+          },
+          "m07_couplers_to_ps7_0_axi_periph": {
+            "interface_ports": [
+              "M07_AXI",
+              "m07_couplers/M_AXI"
             ]
           },
           "m08_couplers_to_ps7_0_axi_periph": {
@@ -2426,6 +2511,18 @@
             "interface_ports": [
               "xbar/M08_AXI",
               "m08_couplers/S_AXI"
+            ]
+          },
+          "m09_couplers_to_ps7_0_axi_periph": {
+            "interface_ports": [
+              "M09_AXI",
+              "m09_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m09_couplers": {
+            "interface_ports": [
+              "xbar/M09_AXI",
+              "m09_couplers/S_AXI"
             ]
           }
         },
@@ -2443,7 +2540,8 @@
               "m05_couplers/S_ACLK",
               "m06_couplers/S_ACLK",
               "m07_couplers/S_ACLK",
-              "m08_couplers/S_ACLK"
+              "m08_couplers/S_ACLK",
+              "m09_couplers/S_ACLK"
             ]
           },
           "ps7_0_axi_periph_ARESETN_net": {
@@ -2459,7 +2557,8 @@
               "m05_couplers/S_ARESETN",
               "m06_couplers/S_ARESETN",
               "m07_couplers/S_ARESETN",
-              "m08_couplers/S_ARESETN"
+              "m08_couplers/S_ARESETN",
+              "m09_couplers/S_ARESETN"
             ]
           },
           "S00_ACLK_1": {
@@ -2580,6 +2679,18 @@
             "ports": [
               "M08_ARESETN",
               "m08_couplers/M_ARESETN"
+            ]
+          },
+          "M09_ACLK_1": {
+            "ports": [
+              "M09_ACLK",
+              "m09_couplers/M_ACLK"
+            ]
+          },
+          "M09_ARESETN_1": {
+            "ports": [
+              "M09_ARESETN",
+              "m09_couplers/M_ARESETN"
             ]
           }
         }
@@ -2748,6 +2859,21 @@
             }
           }
         }
+      },
+      "axi_gpio_0": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "xci_name": "design_1_axi_gpio_0_0",
+        "parameters": {
+          "GPIO2_BOARD_INTERFACE": {
+            "value": "sws_8bits"
+          },
+          "GPIO_BOARD_INTERFACE": {
+            "value": "btns_5bits"
+          },
+          "USE_BOARD_FLOW": {
+            "value": "true"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -2757,10 +2883,10 @@
           "processing_system7_0/FIXED_IO"
         ]
       },
-      "axis_subset_converter_0_M_AXIS": {
+      "IO_CAM_IN_0_1": {
         "interface_ports": [
-          "axi_vdma_0/S_AXIS_S2MM",
-          "axis_subset_converter_0/M_AXIS"
+          "IO_VITA_CAM",
+          "onsemi_vita_cam_0/IO_CAM_IN"
         ]
       },
       "onsemi_vita_cam_0_VID_IO_OUT": {
@@ -2769,22 +2895,16 @@
           "onsemi_vita_cam_0/VID_IO_OUT"
         ]
       },
-      "IIC_FMC_IIC": {
-        "interface_ports": [
-          "fmc_imageon_iic",
-          "fmc_imageon_iic_0/IIC"
-        ]
-      },
       "onsemi_vita_spi_0_IO_SPI_OUT": {
         "interface_ports": [
           "IO_VITA_SPI",
           "onsemi_vita_spi_0/IO_SPI_OUT"
         ]
       },
-      "IO_CAM_IN_0_1": {
+      "axis_subset_converter_0_M_AXIS": {
         "interface_ports": [
-          "IO_VITA_CAM",
-          "onsemi_vita_cam_0/IO_CAM_IN"
+          "axi_vdma_0/S_AXIS_S2MM",
+          "axis_subset_converter_0/M_AXIS"
         ]
       },
       "avnet_hdmi_out_0_IO_HDMIO": {
@@ -2799,16 +2919,34 @@
           "axi_vdma_0/M_AXI_S2MM"
         ]
       },
+      "processing_system7_0_DDR": {
+        "interface_ports": [
+          "DDR",
+          "processing_system7_0/DDR"
+        ]
+      },
       "axi_smc_M00_AXI": {
         "interface_ports": [
           "axi_smc/M00_AXI",
           "processing_system7_0/S_AXI_HP0"
         ]
       },
-      "processing_system7_0_DDR": {
+      "IIC_FMC_IIC": {
         "interface_ports": [
-          "DDR",
-          "processing_system7_0/DDR"
+          "fmc_imageon_iic",
+          "fmc_imageon_iic_0/IIC"
+        ]
+      },
+      "v_proc_ss_1_m_axis": {
+        "interface_ports": [
+          "v_proc_ss_1/m_axis",
+          "axis_subset_converter_0/S_AXIS"
+        ]
+      },
+      "v_demosaic_0_m_axis_video": {
+        "interface_ports": [
+          "v_demosaic_0/m_axis_video",
+          "v_proc_ss_0/s_axis"
         ]
       },
       "v_tc_0_vtiming_out": {
@@ -2817,64 +2955,16 @@
           "v_tc_0/vtiming_out"
         ]
       },
-      "fmc_ipmi_id_eeprom_IIC": {
+      "v_vid_in_axi4s_0_video_out": {
         "interface_ports": [
-          "fmc_ipmi_id_eeprom",
-          "fmc_ipmi_id_eeprom_0/IIC"
-        ]
-      },
-      "v_axi4s_vid_out_0_vid_io_out": {
-        "interface_ports": [
-          "avnet_hdmi_out_0/VID_IO_IN",
-          "v_axi4s_vid_out_0/vid_io_out"
-        ]
-      },
-      "axi_vdma_0_M_AXI_MM2S": {
-        "interface_ports": [
-          "axi_smc/S00_AXI",
-          "axi_vdma_0/M_AXI_MM2S"
-        ]
-      },
-      "axi_vdma_0_M_AXIS_MM2S": {
-        "interface_ports": [
-          "axi_vdma_0/M_AXIS_MM2S",
-          "v_axi4s_vid_out_0/video_in"
-        ]
-      },
-      "v_proc_ss_0_m_axis": {
-        "interface_ports": [
-          "v_proc_ss_0/m_axis",
-          "v_proc_ss_1/s_axis"
-        ]
-      },
-      "ps7_0_axi_periph_M08_AXI": {
-        "interface_ports": [
-          "ps7_0_axi_periph/M08_AXI",
-          "v_proc_ss_1/s_axi_ctrl"
+          "v_vid_in_axi4s_0/video_out",
+          "v_demosaic_0/s_axis_video"
         ]
       },
       "ps7_0_axi_periph_M06_AXI": {
         "interface_ports": [
           "ps7_0_axi_periph/M06_AXI",
           "v_demosaic_0/s_axi_CTRL"
-        ]
-      },
-      "ps7_0_axi_periph_M00_AXI": {
-        "interface_ports": [
-          "ps7_0_axi_periph/M00_AXI",
-          "axi_vdma_0/S_AXI_LITE"
-        ]
-      },
-      "ps7_0_axi_periph_M02_AXI": {
-        "interface_ports": [
-          "ps7_0_axi_periph/M02_AXI",
-          "fmc_ipmi_id_eeprom_0/S_AXI"
-        ]
-      },
-      "ps7_0_axi_periph_M04_AXI": {
-        "interface_ports": [
-          "ps7_0_axi_periph/M04_AXI",
-          "onsemi_vita_spi_0/S00_AXI"
         ]
       },
       "processing_system7_0_M_AXI_GP0": {
@@ -2889,10 +2979,40 @@
           "v_tc_0/ctrl"
         ]
       },
-      "ps7_0_axi_periph_M01_AXI": {
+      "ps7_0_axi_periph_M00_AXI": {
         "interface_ports": [
-          "ps7_0_axi_periph/M01_AXI",
-          "fmc_imageon_iic_0/S_AXI"
+          "ps7_0_axi_periph/M00_AXI",
+          "axi_vdma_0/S_AXI_LITE"
+        ]
+      },
+      "v_proc_ss_0_m_axis": {
+        "interface_ports": [
+          "v_proc_ss_0/m_axis",
+          "v_proc_ss_1/s_axis"
+        ]
+      },
+      "fmc_ipmi_id_eeprom_IIC": {
+        "interface_ports": [
+          "fmc_ipmi_id_eeprom",
+          "fmc_ipmi_id_eeprom_0/IIC"
+        ]
+      },
+      "ps7_0_axi_periph_M02_AXI": {
+        "interface_ports": [
+          "ps7_0_axi_periph/M02_AXI",
+          "fmc_ipmi_id_eeprom_0/S_AXI"
+        ]
+      },
+      "v_axi4s_vid_out_0_vid_io_out": {
+        "interface_ports": [
+          "avnet_hdmi_out_0/VID_IO_IN",
+          "v_axi4s_vid_out_0/vid_io_out"
+        ]
+      },
+      "ps7_0_axi_periph_M04_AXI": {
+        "interface_ports": [
+          "ps7_0_axi_periph/M04_AXI",
+          "onsemi_vita_spi_0/S00_AXI"
         ]
       },
       "ps7_0_axi_periph_M03_AXI": {
@@ -2901,28 +3021,52 @@
           "onsemi_vita_cam_0/S00_AXI"
         ]
       },
-      "v_vid_in_axi4s_0_video_out": {
+      "ps7_0_axi_periph_M08_AXI": {
         "interface_ports": [
-          "v_vid_in_axi4s_0/video_out",
-          "v_demosaic_0/s_axis_video"
+          "ps7_0_axi_periph/M08_AXI",
+          "v_proc_ss_1/s_axi_ctrl"
         ]
       },
-      "v_demosaic_0_m_axis_video": {
+      "axi_vdma_0_M_AXIS_MM2S": {
         "interface_ports": [
-          "v_demosaic_0/m_axis_video",
-          "v_proc_ss_0/s_axis"
-        ]
-      },
-      "v_proc_ss_1_m_axis": {
-        "interface_ports": [
-          "v_proc_ss_1/m_axis",
-          "axis_subset_converter_0/S_AXIS"
+          "axi_vdma_0/M_AXIS_MM2S",
+          "v_axi4s_vid_out_0/video_in"
         ]
       },
       "ps7_0_axi_periph_M07_AXI": {
         "interface_ports": [
           "ps7_0_axi_periph/M07_AXI",
           "v_proc_ss_0/s_axi_ctrl"
+        ]
+      },
+      "ps7_0_axi_periph_M01_AXI": {
+        "interface_ports": [
+          "ps7_0_axi_periph/M01_AXI",
+          "fmc_imageon_iic_0/S_AXI"
+        ]
+      },
+      "axi_vdma_0_M_AXI_MM2S": {
+        "interface_ports": [
+          "axi_smc/S00_AXI",
+          "axi_vdma_0/M_AXI_MM2S"
+        ]
+      },
+      "axi_gpio_0_GPIO2": {
+        "interface_ports": [
+          "sws_8bits",
+          "axi_gpio_0/GPIO2"
+        ]
+      },
+      "axi_gpio_0_GPIO": {
+        "interface_ports": [
+          "btns_5bits",
+          "axi_gpio_0/GPIO"
+        ]
+      },
+      "ps7_0_axi_periph_M09_AXI": {
+        "interface_ports": [
+          "ps7_0_axi_periph/M09_AXI",
+          "axi_gpio_0/S_AXI"
         ]
       }
     },
@@ -2990,7 +3134,9 @@
           "ps7_0_axi_periph/M02_ACLK",
           "ps7_0_axi_periph/M03_ACLK",
           "ps7_0_axi_periph/M04_ACLK",
-          "ps7_0_axi_periph/M05_ACLK"
+          "ps7_0_axi_periph/M05_ACLK",
+          "axi_gpio_0/s_axi_aclk",
+          "ps7_0_axi_periph/M09_ACLK"
         ]
       },
       "processing_system7_0_FCLK_CLK1": {
@@ -3065,7 +3211,9 @@
           "ps7_0_axi_periph/M02_ARESETN",
           "ps7_0_axi_periph/M03_ARESETN",
           "ps7_0_axi_periph/M04_ARESETN",
-          "ps7_0_axi_periph/M05_ARESETN"
+          "ps7_0_axi_periph/M05_ARESETN",
+          "axi_gpio_0/s_axi_aresetn",
+          "ps7_0_axi_periph/M09_ARESETN"
         ]
       },
       "xlconstant_1_dout": {
@@ -3108,6 +3256,11 @@
               "SEG_IIC_FMC_Reg": {
                 "address_block": "/fmc_imageon_iic_0/S_AXI/Reg",
                 "offset": "0x41600000",
+                "range": "64K"
+              },
+              "SEG_axi_gpio_0_Reg": {
+                "address_block": "/axi_gpio_0/S_AXI/Reg",
+                "offset": "0x41200000",
                 "range": "64K"
               },
               "SEG_axi_vdma_0_Reg": {

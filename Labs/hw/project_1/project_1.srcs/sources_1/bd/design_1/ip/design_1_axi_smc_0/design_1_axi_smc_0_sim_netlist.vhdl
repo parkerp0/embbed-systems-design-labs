@@ -1,10 +1,10 @@
 -- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
--- Date        : Thu Feb 27 16:07:50 2025
--- Host        : CO2041-05 running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axi_smc_0 -prefix
---               design_1_axi_smc_0_ design_1_axi_smc_0_sim_netlist.vhdl
+-- Date        : Tue Mar  4 16:02:31 2025
+-- Host        : CO2041-13 running 64-bit major release  (build 9200)
+-- Command     : write_vhdl -force -mode funcsim
+--               u:/cpre488/Labs/hw/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_sim_netlist.vhdl
 -- Design      : design_1_axi_smc_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -20,6 +20,8 @@ entity design_1_axi_smc_0_cdc_sync is
     aresetn : in STD_LOGIC;
     aclk : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_cdc_sync : entity is "cdc_sync";
 end design_1_axi_smc_0_cdc_sync;
 
 architecture STRUCTURE of design_1_axi_smc_0_cdc_sync is
@@ -107,6 +109,8 @@ entity design_1_axi_smc_0_upcnt_n is
     seq_cnt_en : in STD_LOGIC;
     aclk : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_upcnt_n : entity is "upcnt_n";
 end design_1_axi_smc_0_upcnt_n;
 
 architecture STRUCTURE of design_1_axi_smc_0_upcnt_n is
@@ -324,6 +328,8 @@ entity design_1_axi_smc_0_xpm_memory_base is
   attribute MESSAGE_CONTROL of design_1_axi_smc_0_xpm_memory_base : entity is 0;
   attribute NUM_CHAR_LOC : integer;
   attribute NUM_CHAR_LOC of design_1_axi_smc_0_xpm_memory_base : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_xpm_memory_base : entity is "xpm_memory_base";
   attribute P_ECC_MODE : string;
   attribute P_ECC_MODE of design_1_axi_smc_0_xpm_memory_base : entity is "no_ecc";
   attribute P_ENABLE_BYTE_WRITE_A : integer;
@@ -25525,6 +25531,8 @@ entity design_1_axi_smc_0_sc_axi2sc_v1_0_7_top is
   attribute LP_RUSER_INDEX of design_1_axi_smc_0_sc_axi2sc_v1_0_7_top : entity is 0;
   attribute LP_WUSER_INDEX : integer;
   attribute LP_WUSER_INDEX of design_1_axi_smc_0_sc_axi2sc_v1_0_7_top : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_axi2sc_v1_0_7_top : entity is "sc_axi2sc_v1_0_7_top";
   attribute T_SC_ADDR_WIDTH : integer;
   attribute T_SC_ADDR_WIDTH of design_1_axi_smc_0_sc_axi2sc_v1_0_7_top : entity is 32;
   attribute T_SC_ARUSER_WIDTH : integer;
@@ -30541,6 +30549,8 @@ entity design_1_axi_smc_0_sc_mmu_v1_0_9_decerr_slave is
     mr_axi_wvalid : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_mmu_v1_0_9_decerr_slave : entity is "sc_mmu_v1_0_9_decerr_slave";
 end design_1_axi_smc_0_sc_mmu_v1_0_9_decerr_slave;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_mmu_v1_0_9_decerr_slave is
@@ -31227,6 +31237,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_arb_alg_rr is
     \grant_i_reg[1]_1\ : in STD_LOGIC;
     s_sc_send : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_arb_alg_rr : entity is "sc_node_v1_0_11_arb_alg_rr";
 end design_1_axi_smc_0_sc_node_v1_0_11_arb_alg_rr;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_node_v1_0_11_arb_alg_rr is
@@ -32721,6 +32733,8 @@ entity design_1_axi_smc_0_sc_sc2axi_v1_0_7_top is
   attribute LP_RUSER_INDEX of design_1_axi_smc_0_sc_sc2axi_v1_0_7_top : entity is 0;
   attribute LP_WUSER_INDEX : integer;
   attribute LP_WUSER_INDEX of design_1_axi_smc_0_sc_sc2axi_v1_0_7_top : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_sc2axi_v1_0_7_top : entity is "sc_sc2axi_v1_0_7_top";
   attribute T_SC_ADDR_WIDTH : integer;
   attribute T_SC_ADDR_WIDTH of design_1_axi_smc_0_sc_sc2axi_v1_0_7_top : entity is 32;
   attribute T_SC_ARUSER_WIDTH : integer;
@@ -41725,6 +41739,8 @@ entity design_1_axi_smc_0_sc_transaction_regulator_v1_0_8_top is
   attribute C_WRITE_ACCEPTANCE of design_1_axi_smc_0_sc_transaction_regulator_v1_0_8_top : entity is 32;
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_axi_smc_0_sc_transaction_regulator_v1_0_8_top : entity is "yes";
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_transaction_regulator_v1_0_8_top : entity is "sc_transaction_regulator_v1_0_8_top";
   attribute P_FULLY_PIPELINED : integer;
   attribute P_FULLY_PIPELINED of design_1_axi_smc_0_sc_transaction_regulator_v1_0_8_top : entity is 2;
   attribute P_ID_BUFFER_WIDTH : integer;
@@ -52544,6 +52560,8 @@ entity design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall is
     mr_axi_awready : in STD_LOGIC;
     \gen_endpoint.w_trigger_decerr\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall : entity is "sc_util_v1_0_4_axi_reg_stall";
 end design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_util_v1_0_4_axi_reg_stall is
@@ -79274,6 +79292,8 @@ entity design_1_axi_smc_0_sc_util_v1_0_4_counter is
     s_sc_send : in STD_LOGIC_VECTOR ( 0 to 0 );
     is_zero_r_reg_1 : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_util_v1_0_4_counter : entity is "sc_util_v1_0_4_counter";
 end design_1_axi_smc_0_sc_util_v1_0_4_counter;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_util_v1_0_4_counter is
@@ -99908,6 +99928,8 @@ entity design_1_axi_smc_0_sc_util_v1_0_4_srl_rtl is
     \gen_pipelined.mesg_reg_reg[0]\ : in STD_LOGIC;
     \gen_no_wsplitter.gen_endpoint_woffset.woffset_valid\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_util_v1_0_4_srl_rtl : entity is "sc_util_v1_0_4_srl_rtl";
 end design_1_axi_smc_0_sc_util_v1_0_4_srl_rtl;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_util_v1_0_4_srl_rtl is
@@ -102252,6 +102274,8 @@ entity design_1_axi_smc_0_bd_afc3_m00s2a_0 is
     s_axi_ruser : in STD_LOGIC_VECTOR ( 15 downto 0 );
     s_axi_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00s2a_0 : entity is "bd_afc3_m00s2a_0";
 end design_1_axi_smc_0_bd_afc3_m00s2a_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00s2a_0 is
@@ -102464,6 +102488,8 @@ entity design_1_axi_smc_0_bd_afc3_s00a2s_0 is
     m_axi_arvalid : in STD_LOGIC;
     m_axi_rready : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s00a2s_0 : entity is "bd_afc3_s00a2s_0";
 end design_1_axi_smc_0_bd_afc3_s00a2s_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s00a2s_0 is
@@ -102679,6 +102705,8 @@ entity design_1_axi_smc_0_bd_afc3_s00sic_0 is
     m_axi_rlast : in STD_LOGIC;
     m_axi_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s00sic_0 : entity is "bd_afc3_s00sic_0";
 end design_1_axi_smc_0_bd_afc3_s00sic_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s00sic_0 is
@@ -102936,6 +102964,8 @@ entity design_1_axi_smc_0_bd_afc3_s00tr_0 is
     \skid_buffer_reg[1058]\ : in STD_LOGIC;
     \gen_endpoint.r_cnt_reg[4]\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s00tr_0 : entity is "bd_afc3_s00tr_0";
 end design_1_axi_smc_0_bd_afc3_s00tr_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s00tr_0 is
@@ -103162,6 +103192,8 @@ entity design_1_axi_smc_0_bd_afc3_s01a2s_0 is
     m_axi_wvalid : in STD_LOGIC;
     m_axi_bready : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s01a2s_0 : entity is "bd_afc3_s01a2s_0";
 end design_1_axi_smc_0_bd_afc3_s01a2s_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s01a2s_0 is
@@ -103388,6 +103420,8 @@ entity design_1_axi_smc_0_bd_afc3_s01tr_0 is
     \skid_buffer_reg[1057]\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \gen_endpoint.b_cnt_reg[4]\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s01tr_0 : entity is "bd_afc3_s01tr_0";
 end design_1_axi_smc_0_bd_afc3_s01tr_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s01tr_0 is
@@ -103588,6 +103622,8 @@ entity design_1_axi_smc_0_lpf is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_lpf : entity is "lpf";
 end design_1_axi_smc_0_lpf;
 
 architecture STRUCTURE of design_1_axi_smc_0_lpf is
@@ -103664,6 +103700,8 @@ entity design_1_axi_smc_0_sequence_psr is
     lpf_int : in STD_LOGIC;
     aclk : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sequence_psr : entity is "sequence_psr";
 end design_1_axi_smc_0_sequence_psr;
 
 architecture STRUCTURE of design_1_axi_smc_0_sequence_psr is
@@ -103936,6 +103974,8 @@ entity design_1_axi_smc_0_xpm_memory_sdpram is
   attribute MEMORY_SIZE of design_1_axi_smc_0_xpm_memory_sdpram : entity is 32;
   attribute MESSAGE_CONTROL : integer;
   attribute MESSAGE_CONTROL of design_1_axi_smc_0_xpm_memory_sdpram : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_xpm_memory_sdpram : entity is "xpm_memory_sdpram";
   attribute P_CLOCKING_MODE : integer;
   attribute P_CLOCKING_MODE of design_1_axi_smc_0_xpm_memory_sdpram : entity is 0;
   attribute P_ECC_MODE : integer;
@@ -109482,6 +109522,8 @@ entity design_1_axi_smc_0_sc_mmu_v1_0_9_top is
   attribute C_WRITE_ACCEPTANCE of design_1_axi_smc_0_sc_mmu_v1_0_9_top : entity is 32;
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_axi_smc_0_sc_mmu_v1_0_9_top : entity is "yes";
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_mmu_v1_0_9_top : entity is "sc_mmu_v1_0_9_top";
   attribute P_AXI3 : integer;
   attribute P_AXI3 of design_1_axi_smc_0_sc_mmu_v1_0_9_top : entity is 1;
   attribute P_AXI4 : integer;
@@ -116962,6 +117004,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_ingress is
     s_sc_handshake : in STD_LOGIC_VECTOR ( 0 to 0 );
     s_sc_aclk : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_ingress : entity is "sc_node_v1_0_11_ingress";
 end design_1_axi_smc_0_sc_node_v1_0_11_ingress;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_node_v1_0_11_ingress is
@@ -117104,6 +117148,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_si_handler is
     s_sc_send : in STD_LOGIC_VECTOR ( 0 to 0 );
     s_sc_req : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_si_handler : entity is "sc_node_v1_0_11_si_handler";
 end design_1_axi_smc_0_sc_node_v1_0_11_si_handler;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_node_v1_0_11_si_handler is
@@ -117190,6 +117236,8 @@ entity design_1_axi_smc_0_sc_switchboard_v1_0_6_top is
   attribute LP_MUX_IMPL of design_1_axi_smc_0_sc_switchboard_v1_0_6_top : entity is "32'b00000000000000000000000000000000";
   attribute LP_M_SC_SEL_MI_PIPELINE_DEPTH : string;
   attribute LP_M_SC_SEL_MI_PIPELINE_DEPTH of design_1_axi_smc_0_sc_switchboard_v1_0_6_top : entity is "32'b00000000000000000000000000000000";
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_switchboard_v1_0_6_top : entity is "sc_switchboard_v1_0_6_top";
 end design_1_axi_smc_0_sc_switchboard_v1_0_6_top;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_switchboard_v1_0_6_top is
@@ -117647,6 +117695,8 @@ entity design_1_axi_smc_0_sc_util_v1_0_4_axic_reg_srl_fifo is
     \gen_axi3.first_r_beat_n_reg_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \gen_axi3.first_r_beat_n_reg_1\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_util_v1_0_4_axic_reg_srl_fifo : entity is "sc_util_v1_0_4_axic_reg_srl_fifo";
 end design_1_axi_smc_0_sc_util_v1_0_4_axic_reg_srl_fifo;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_util_v1_0_4_axic_reg_srl_fifo is
@@ -121405,6 +121455,8 @@ entity design_1_axi_smc_0_bd_afc3_arsw_0 is
     S00_SC_AR_payld : in STD_LOGIC_VECTOR ( 136 downto 0 );
     M00_SC_AR_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_arsw_0 : entity is "bd_afc3_arsw_0";
 end design_1_axi_smc_0_bd_afc3_arsw_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_arsw_0 is
@@ -121482,6 +121534,8 @@ entity design_1_axi_smc_0_bd_afc3_awsw_0 is
     S01_SC_AW_payld : in STD_LOGIC_VECTOR ( 136 downto 0 );
     M00_SC_AW_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_awsw_0 : entity is "bd_afc3_awsw_0";
 end design_1_axi_smc_0_bd_afc3_awsw_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_awsw_0 is
@@ -121556,6 +121610,8 @@ entity design_1_axi_smc_0_bd_afc3_bsw_0 is
     S00_SC_B_payld : in STD_LOGIC_VECTOR ( 4 downto 0 );
     M01_SC_B_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_bsw_0 : entity is "bd_afc3_bsw_0";
 end design_1_axi_smc_0_bd_afc3_bsw_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_bsw_0 is
@@ -121628,6 +121684,8 @@ entity design_1_axi_smc_0_bd_afc3_rsw_0 is
     S00_SC_R_payld : in STD_LOGIC_VECTOR ( 82 downto 0 );
     M00_SC_R_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_rsw_0 : entity is "bd_afc3_rsw_0";
 end design_1_axi_smc_0_bd_afc3_rsw_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_rsw_0 is
@@ -121726,6 +121784,8 @@ entity design_1_axi_smc_0_bd_afc3_s00mmu_0 is
     s_axi_rlast : in STD_LOGIC;
     s_axi_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s00mmu_0 : entity is "bd_afc3_s00mmu_0";
 end design_1_axi_smc_0_bd_afc3_s00mmu_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s00mmu_0 is
@@ -122005,6 +122065,8 @@ entity design_1_axi_smc_0_bd_afc3_s01mmu_0 is
     s_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     s_axi_bvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s01mmu_0 : entity is "bd_afc3_s01mmu_0";
 end design_1_axi_smc_0_bd_afc3_s01mmu_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s01mmu_0 is
@@ -122254,6 +122316,8 @@ entity design_1_axi_smc_0_bd_afc3_wsw_0 is
     S01_SC_W_payld : in STD_LOGIC_VECTOR ( 86 downto 0 );
     M00_SC_W_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_wsw_0 : entity is "bd_afc3_wsw_0";
 end design_1_axi_smc_0_bd_afc3_wsw_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_wsw_0 is
@@ -122326,6 +122390,8 @@ entity design_1_axi_smc_0_proc_sys_reset is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_proc_sys_reset : entity is "proc_sys_reset";
 end design_1_axi_smc_0_proc_sys_reset;
 
 architecture STRUCTURE of design_1_axi_smc_0_proc_sys_reset is
@@ -122430,6 +122496,8 @@ entity design_1_axi_smc_0_sc_exit_v1_0_10_axi3_conv is
     \gen_axi3.first_r_beat_n_reg_1\ : in STD_LOGIC;
     mr_bvector : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_exit_v1_0_10_axi3_conv : entity is "sc_exit_v1_0_10_axi3_conv";
 end design_1_axi_smc_0_sc_exit_v1_0_10_axi3_conv;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_exit_v1_0_10_axi3_conv is
@@ -125536,6 +125604,8 @@ entity design_1_axi_smc_0_sc_exit_v1_0_10_exit is
     \gen_rsplitter.r_suppress\ : in STD_LOGIC;
     \gen_rd_b.doutb_reg_reg[1]\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_exit_v1_0_10_exit : entity is "sc_exit_v1_0_10_exit";
 end design_1_axi_smc_0_sc_exit_v1_0_10_exit;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_exit_v1_0_10_exit is
@@ -125686,6 +125756,8 @@ entity design_1_axi_smc_0_sc_si_converter_v1_0_9_splitter is
     s_axi_awlen : in STD_LOGIC_VECTOR ( 6 downto 0 );
     s_axi_awsize : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_si_converter_v1_0_9_splitter : entity is "sc_si_converter_v1_0_9_splitter";
 end design_1_axi_smc_0_sc_si_converter_v1_0_9_splitter;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_si_converter_v1_0_9_splitter is
@@ -125741,6 +125813,8 @@ entity design_1_axi_smc_0_sc_util_v1_0_4_xpm_memory_fifo is
     m_sc_recv : in STD_LOGIC_VECTOR ( 0 to 0 );
     \gen_normal_area.fifo_node_payld_empty\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_util_v1_0_4_xpm_memory_fifo : entity is "sc_util_v1_0_4_xpm_memory_fifo";
 end design_1_axi_smc_0_sc_util_v1_0_4_xpm_memory_fifo;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_util_v1_0_4_xpm_memory_fifo is
@@ -132312,6 +132386,8 @@ entity design_1_axi_smc_0_bd_afc3_psr_aclk_0 is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_psr_aclk_0 : entity is "bd_afc3_psr_aclk_0";
 end design_1_axi_smc_0_bd_afc3_psr_aclk_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_psr_aclk_0 is
@@ -132360,6 +132436,8 @@ entity design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8 is
     m_axi_rlast : in STD_LOGIC;
     m_axi_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8 : entity is "s00_entry_pipeline_imp_USCCV8";
 end design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8;
 
 architecture STRUCTURE of design_1_axi_smc_0_s00_entry_pipeline_imp_USCCV8 is
@@ -132544,6 +132622,8 @@ entity design_1_axi_smc_0_switchboards_imp_4N4PBE is
     S01_SC_W_payld : in STD_LOGIC_VECTOR ( 86 downto 0 );
     M00_SC_W_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_switchboards_imp_4N4PBE : entity is "switchboards_imp_4N4PBE";
 end design_1_axi_smc_0_switchboards_imp_4N4PBE;
 
 architecture STRUCTURE of design_1_axi_smc_0_switchboards_imp_4N4PBE is
@@ -132681,6 +132761,8 @@ entity design_1_axi_smc_0_sc_exit_v1_0_10_splitter is
     s_read_cmd_vacancy : in STD_LOGIC;
     mr_bvector : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_exit_v1_0_10_splitter : entity is "sc_exit_v1_0_10_splitter";
 end design_1_axi_smc_0_sc_exit_v1_0_10_splitter;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_exit_v1_0_10_splitter is
@@ -132781,6 +132863,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_fifo is
     m_sc_recv : in STD_LOGIC_VECTOR ( 0 to 0 );
     \gen_normal_area.fifo_node_payld_empty\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_fifo : entity is "sc_node_v1_0_11_fifo";
 end design_1_axi_smc_0_sc_node_v1_0_11_fifo;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_node_v1_0_11_fifo is
@@ -133697,6 +133781,8 @@ entity design_1_axi_smc_0_sc_si_converter_v1_0_9_top is
   attribute C_WRITE_ACCEPTANCE of design_1_axi_smc_0_sc_si_converter_v1_0_9_top : entity is 32;
   attribute C_WRITE_WATERMARK : integer;
   attribute C_WRITE_WATERMARK of design_1_axi_smc_0_sc_si_converter_v1_0_9_top : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_si_converter_v1_0_9_top : entity is "sc_si_converter_v1_0_9_top";
   attribute P_EXOK : string;
   attribute P_EXOK of design_1_axi_smc_0_sc_si_converter_v1_0_9_top : entity is "2'b01";
   attribute P_FULLY_PIPELINED : integer;
@@ -139077,6 +139163,8 @@ entity design_1_axi_smc_0_bd_afc3_s01sic_0 is
     \skid_buffer_reg[1057]\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \gen_endpoint.b_cnt_reg[4]\ : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_s01sic_0 : entity is "bd_afc3_s01sic_0";
 end design_1_axi_smc_0_bd_afc3_s01sic_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_s01sic_0 is
@@ -139306,6 +139394,8 @@ entity design_1_axi_smc_0_clk_map_imp_5Y9LOC is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_clk_map_imp_5Y9LOC : entity is "clk_map_imp_5Y9LOC";
 end design_1_axi_smc_0_clk_map_imp_5Y9LOC;
 
 architecture STRUCTURE of design_1_axi_smc_0_clk_map_imp_5Y9LOC is
@@ -139470,6 +139560,8 @@ entity design_1_axi_smc_0_sc_exit_v1_0_10_top is
   attribute C_WRITE_ACCEPTANCE of design_1_axi_smc_0_sc_exit_v1_0_10_top : entity is 32;
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_axi_smc_0_sc_exit_v1_0_10_top : entity is "yes";
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_exit_v1_0_10_top : entity is "sc_exit_v1_0_10_top";
   attribute P_BYPASS : integer;
   attribute P_BYPASS of design_1_axi_smc_0_sc_exit_v1_0_10_top : entity is 0;
   attribute P_FULLY_PIPELINED : integer;
@@ -142178,6 +142270,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_mi_handler is
     \gen_rd.fifo_empty_r_reg\ : in STD_LOGIC;
     m_sc_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_mi_handler : entity is "sc_node_v1_0_11_mi_handler";
 end design_1_axi_smc_0_sc_node_v1_0_11_mi_handler;
 
 architecture STRUCTURE of design_1_axi_smc_0_sc_node_v1_0_11_mi_handler is
@@ -143178,6 +143272,8 @@ entity design_1_axi_smc_0_bd_afc3_m00e_0 is
     M00_AXI_rlast : in STD_LOGIC;
     M00_AXI_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00e_0 : entity is "bd_afc3_m00e_0";
 end design_1_axi_smc_0_bd_afc3_m00e_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00e_0 is
@@ -143414,6 +143510,8 @@ entity design_1_axi_smc_0_s01_entry_pipeline_imp_1W4H5O0 is
     s_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     s_axi_bvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_s01_entry_pipeline_imp_1W4H5O0 : entity is "s01_entry_pipeline_imp_1W4H5O0";
 end design_1_axi_smc_0_s01_entry_pipeline_imp_1W4H5O0;
 
 architecture STRUCTURE of design_1_axi_smc_0_s01_entry_pipeline_imp_1W4H5O0 is
@@ -143716,6 +143814,8 @@ entity design_1_axi_smc_0_sc_node_v1_0_11_top is
   attribute LP_S_STATIC_DWIDTH of design_1_axi_smc_0_sc_node_v1_0_11_top : entity is 1;
   attribute LP_ZERO_ROUTE_WIDTH : integer;
   attribute LP_ZERO_ROUTE_WIDTH of design_1_axi_smc_0_sc_node_v1_0_11_top : entity is 1;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_sc_node_v1_0_11_top : entity is "sc_node_v1_0_11_top";
   attribute P_NUM_OUTSTANDING : integer;
   attribute P_NUM_OUTSTANDING of design_1_axi_smc_0_sc_node_v1_0_11_top : entity is 16;
 end design_1_axi_smc_0_sc_node_v1_0_11_top;
@@ -146290,6 +146390,8 @@ entity design_1_axi_smc_0_bd_afc3_m00arn_0 is
     M00_SC_AR_payld : in STD_LOGIC_VECTOR ( 136 downto 0 );
     M_SC_AR_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00arn_0 : entity is "bd_afc3_m00arn_0";
 end design_1_axi_smc_0_bd_afc3_m00arn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00arn_0 is
@@ -146471,6 +146573,8 @@ entity design_1_axi_smc_0_bd_afc3_m00awn_0 is
     M_SC_AW_recv : in STD_LOGIC_VECTOR ( 0 to 0 );
     s_axis_arb_tready : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00awn_0 : entity is "bd_afc3_m00awn_0";
 end design_1_axi_smc_0_bd_afc3_m00awn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00awn_0 is
@@ -146647,6 +146751,8 @@ entity design_1_axi_smc_0_bd_afc3_m00bn_0 is
     S_SC_B_payld : in STD_LOGIC_VECTOR ( 4 downto 0 );
     S00_SC_B_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00bn_0 : entity is "bd_afc3_m00bn_0";
 end design_1_axi_smc_0_bd_afc3_m00bn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00bn_0 is
@@ -146816,6 +146922,8 @@ entity design_1_axi_smc_0_bd_afc3_m00rn_0 is
     S_SC_R_payld : in STD_LOGIC_VECTOR ( 83 downto 0 );
     S00_SC_R_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00rn_0 : entity is "bd_afc3_m00rn_0";
 end design_1_axi_smc_0_bd_afc3_m00rn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00rn_0 is
@@ -146988,6 +147096,8 @@ entity design_1_axi_smc_0_bd_afc3_m00wn_0 is
     m_axis_arb_tvalid : in STD_LOGIC;
     m_axis_arb_tdata : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_m00wn_0 : entity is "bd_afc3_m00wn_0";
 end design_1_axi_smc_0_bd_afc3_m00wn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_m00wn_0 is
@@ -147160,6 +147270,8 @@ entity design_1_axi_smc_0_bd_afc3_sarn_0 is
     S_SC_AR_payld : in STD_LOGIC_VECTOR ( 69 downto 0 );
     S00_SC_AR_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_sarn_0 : entity is "bd_afc3_sarn_0";
 end design_1_axi_smc_0_bd_afc3_sarn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_sarn_0 is
@@ -147331,6 +147443,8 @@ entity design_1_axi_smc_0_bd_afc3_sawn_0 is
     S_SC_AW_payld : in STD_LOGIC_VECTOR ( 69 downto 0 );
     S01_SC_AW_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_sawn_0 : entity is "bd_afc3_sawn_0";
 end design_1_axi_smc_0_bd_afc3_sawn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_sawn_0 is
@@ -147501,6 +147615,8 @@ entity design_1_axi_smc_0_bd_afc3_sbn_0 is
     M01_SC_B_payld : in STD_LOGIC_VECTOR ( 4 downto 0 );
     M_SC_B_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_sbn_0 : entity is "bd_afc3_sbn_0";
 end design_1_axi_smc_0_bd_afc3_sbn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_sbn_0 is
@@ -147666,6 +147782,8 @@ entity design_1_axi_smc_0_bd_afc3_srn_0 is
     M00_SC_R_payld : in STD_LOGIC_VECTOR ( 82 downto 0 );
     M_SC_R_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_srn_0 : entity is "bd_afc3_srn_0";
 end design_1_axi_smc_0_bd_afc3_srn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_srn_0 is
@@ -147833,6 +147951,8 @@ entity design_1_axi_smc_0_bd_afc3_swn_0 is
     S_SC_W_payld : in STD_LOGIC_VECTOR ( 86 downto 0 );
     S01_SC_W_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3_swn_0 : entity is "bd_afc3_swn_0";
 end design_1_axi_smc_0_bd_afc3_swn_0;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3_swn_0 is
@@ -148053,6 +148173,8 @@ entity design_1_axi_smc_0_m00_exit_pipeline_imp_1TZX5BB is
     M00_AXI_rlast : in STD_LOGIC;
     M00_AXI_rvalid : in STD_LOGIC
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_m00_exit_pipeline_imp_1TZX5BB : entity is "m00_exit_pipeline_imp_1TZX5BB";
 end design_1_axi_smc_0_m00_exit_pipeline_imp_1TZX5BB;
 
 architecture STRUCTURE of design_1_axi_smc_0_m00_exit_pipeline_imp_1TZX5BB is
@@ -148171,6 +148293,8 @@ entity design_1_axi_smc_0_m00_nodes_imp_1GOYQYZ is
     M00_SC_W_payld : in STD_LOGIC_VECTOR ( 86 downto 0 );
     M_SC_W_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_m00_nodes_imp_1GOYQYZ : entity is "m00_nodes_imp_1GOYQYZ";
 end design_1_axi_smc_0_m00_nodes_imp_1GOYQYZ;
 
 architecture STRUCTURE of design_1_axi_smc_0_m00_nodes_imp_1GOYQYZ is
@@ -148272,6 +148396,8 @@ entity design_1_axi_smc_0_s00_nodes_imp_Y7M43I is
     M00_SC_R_payld : in STD_LOGIC_VECTOR ( 82 downto 0 );
     M_SC_R_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_s00_nodes_imp_Y7M43I : entity is "s00_nodes_imp_Y7M43I";
 end design_1_axi_smc_0_s00_nodes_imp_Y7M43I;
 
 architecture STRUCTURE of design_1_axi_smc_0_s00_nodes_imp_Y7M43I is
@@ -148333,6 +148459,8 @@ entity design_1_axi_smc_0_s01_nodes_imp_1RW0SI0 is
     S_SC_W_payld : in STD_LOGIC_VECTOR ( 86 downto 0 );
     S01_SC_W_recv : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_s01_nodes_imp_1RW0SI0 : entity is "s01_nodes_imp_1RW0SI0";
 end design_1_axi_smc_0_s01_nodes_imp_1RW0SI0;
 
 architecture STRUCTURE of design_1_axi_smc_0_s01_nodes_imp_1RW0SI0 is
@@ -148453,8 +148581,10 @@ entity design_1_axi_smc_0_bd_afc3 is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
-  attribute HW_HANDOFF : string;
-  attribute HW_HANDOFF of design_1_axi_smc_0_bd_afc3 : entity is "design_1_axi_smc_0.hwdef";
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_smc_0_bd_afc3 : entity is "bd_afc3";
+  attribute hw_handoff : string;
+  attribute hw_handoff of design_1_axi_smc_0_bd_afc3 : entity is "design_1_axi_smc_0.hwdef";
 end design_1_axi_smc_0_bd_afc3;
 
 architecture STRUCTURE of design_1_axi_smc_0_bd_afc3 is
@@ -148600,37 +148730,37 @@ architecture STRUCTURE of design_1_axi_smc_0_bd_afc3 is
   attribute X_CORE_INFO of s00_axi2sc : label is "sc_axi2sc_v1_0_7_top,Vivado 2020.1";
   attribute X_CORE_INFO of s01_axi2sc : label is "sc_axi2sc_v1_0_7_top,Vivado 2020.1";
   attribute X_INTERFACE_INFO : string;
-  attribute X_INTERFACE_INFO of M00_AXI_arready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARREADY";
+  attribute X_INTERFACE_INFO of M00_AXI_arready : signal is "xilinx.com:interface:aximm:1.0 M_AXI ARREADY";
   attribute X_INTERFACE_INFO of M00_AXI_arvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARVALID";
-  attribute X_INTERFACE_INFO of M00_AXI_awready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI AWREADY";
+  attribute X_INTERFACE_INFO of M00_AXI_awready : signal is "xilinx.com:interface:aximm:1.0 M_AXI AWREADY";
   attribute X_INTERFACE_INFO of M00_AXI_awvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI AWVALID";
   attribute X_INTERFACE_INFO of M00_AXI_bready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI BREADY";
-  attribute X_INTERFACE_INFO of M00_AXI_bvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI BVALID";
-  attribute X_INTERFACE_INFO of M00_AXI_rlast : signal is "xilinx.com:interface:aximm:1.0 M00_AXI RLAST";
+  attribute X_INTERFACE_INFO of M00_AXI_bvalid : signal is "xilinx.com:interface:aximm:1.0 M_AXI BVALID";
+  attribute X_INTERFACE_INFO of M00_AXI_rlast : signal is "xilinx.com:interface:aximm:1.0 M_AXI RLAST";
   attribute X_INTERFACE_INFO of M00_AXI_rready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI RREADY";
-  attribute X_INTERFACE_INFO of M00_AXI_rvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI RVALID";
+  attribute X_INTERFACE_INFO of M00_AXI_rvalid : signal is "xilinx.com:interface:aximm:1.0 M_AXI RVALID";
   attribute X_INTERFACE_INFO of M00_AXI_wlast : signal is "xilinx.com:interface:aximm:1.0 M00_AXI WLAST";
-  attribute X_INTERFACE_INFO of M00_AXI_wready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI WREADY";
+  attribute X_INTERFACE_INFO of M00_AXI_wready : signal is "xilinx.com:interface:aximm:1.0 M_AXI WREADY";
   attribute X_INTERFACE_INFO of M00_AXI_wvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI WVALID";
   attribute X_INTERFACE_INFO of S00_AXI_arready : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARREADY";
-  attribute X_INTERFACE_INFO of S00_AXI_arvalid : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARVALID";
+  attribute X_INTERFACE_INFO of S00_AXI_arvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARVALID";
   attribute X_INTERFACE_INFO of S00_AXI_rlast : signal is "xilinx.com:interface:aximm:1.0 S00_AXI RLAST";
-  attribute X_INTERFACE_INFO of S00_AXI_rready : signal is "xilinx.com:interface:aximm:1.0 S00_AXI RREADY";
+  attribute X_INTERFACE_INFO of S00_AXI_rready : signal is "xilinx.com:interface:aximm:1.0 S_AXI RREADY";
   attribute X_INTERFACE_PARAMETER : string;
   attribute X_INTERFACE_PARAMETER of S00_AXI_rready : signal is "XIL_INTERFACENAME S_AXI, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 142857132, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_ONLY, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 0, HAS_BRESP 0, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 8, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of S00_AXI_rvalid : signal is "xilinx.com:interface:aximm:1.0 S00_AXI RVALID";
   attribute X_INTERFACE_INFO of S01_AXI_awready : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWREADY";
-  attribute X_INTERFACE_INFO of S01_AXI_awvalid : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWVALID";
-  attribute X_INTERFACE_INFO of S01_AXI_bready : signal is "xilinx.com:interface:aximm:1.0 S01_AXI BREADY";
+  attribute X_INTERFACE_INFO of S01_AXI_awvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWVALID";
+  attribute X_INTERFACE_INFO of S01_AXI_bready : signal is "xilinx.com:interface:aximm:1.0 S_AXI BREADY";
   attribute X_INTERFACE_PARAMETER of S01_AXI_bready : signal is "XIL_INTERFACENAME S_AXI, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 142857132, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 8, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of S01_AXI_bvalid : signal is "xilinx.com:interface:aximm:1.0 S01_AXI BVALID";
-  attribute X_INTERFACE_INFO of S01_AXI_wlast : signal is "xilinx.com:interface:aximm:1.0 S01_AXI WLAST";
+  attribute X_INTERFACE_INFO of S01_AXI_wlast : signal is "xilinx.com:interface:aximm:1.0 S_AXI WLAST";
   attribute X_INTERFACE_INFO of S01_AXI_wready : signal is "xilinx.com:interface:aximm:1.0 S01_AXI WREADY";
-  attribute X_INTERFACE_INFO of S01_AXI_wvalid : signal is "xilinx.com:interface:aximm:1.0 S01_AXI WVALID";
-  attribute X_INTERFACE_INFO of aclk : signal is "xilinx.com:signal:clock:1.0 clock CLK";
-  attribute X_INTERFACE_PARAMETER of aclk : signal is "XIL_INTERFACENAME clock, ASSOCIATED_RESET mb_reset:bus_struct_reset:interconnect_aresetn:peripheral_aresetn:peripheral_reset, FREQ_HZ 142857132, FREQ_TOLERANCE_HZ 0, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, INSERT_VIP 0";
-  attribute X_INTERFACE_INFO of aresetn : signal is "xilinx.com:signal:reset:1.0 aux_reset RST";
-  attribute X_INTERFACE_PARAMETER of aresetn : signal is "XIL_INTERFACENAME aux_reset, POLARITY ACTIVE_LOW, INSERT_VIP 0";
+  attribute X_INTERFACE_INFO of S01_AXI_wvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI WVALID";
+  attribute X_INTERFACE_INFO of aclk : signal is "xilinx.com:signal:clock:1.0 m_sc_aclk CLK";
+  attribute X_INTERFACE_PARAMETER of aclk : signal is "XIL_INTERFACENAME m_sc_aclk, ASSOCIATED_BUSIF M_SC, ASSOCIATED_RESET m_sc_aresetn, ASSOCIATED_CLKEN m_sc_aclken, FREQ_HZ 142857132, FREQ_TOLERANCE_HZ 0, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, INSERT_VIP 0";
+  attribute X_INTERFACE_INFO of aresetn : signal is "xilinx.com:signal:reset:1.0 RST.ARESETN RST";
+  attribute X_INTERFACE_PARAMETER of aresetn : signal is "XIL_INTERFACENAME RST.ARESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW";
   attribute X_INTERFACE_INFO of M00_AXI_araddr : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARADDR";
   attribute X_INTERFACE_PARAMETER of M00_AXI_araddr : signal is "XIL_INTERFACENAME M00_AXI, ADDR_WIDTH 32, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, DATA_WIDTH 64, FREQ_HZ 142857132, HAS_BRESP 1, HAS_BURST 1, HAS_CACHE 1, HAS_LOCK 1, HAS_PROT 1, HAS_QOS 1, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 8, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0.000, PROTOCOL AXI3, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
   attribute X_INTERFACE_INFO of M00_AXI_arburst : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARBURST";
@@ -148648,34 +148778,34 @@ architecture STRUCTURE of design_1_axi_smc_0_bd_afc3 is
   attribute X_INTERFACE_INFO of M00_AXI_awprot : signal is "xilinx.com:interface:aximm:1.0 M00_AXI AWPROT";
   attribute X_INTERFACE_INFO of M00_AXI_awqos : signal is "xilinx.com:interface:aximm:1.0 M00_AXI AWQOS";
   attribute X_INTERFACE_INFO of M00_AXI_awsize : signal is "xilinx.com:interface:aximm:1.0 M00_AXI AWSIZE";
-  attribute X_INTERFACE_INFO of M00_AXI_bresp : signal is "xilinx.com:interface:aximm:1.0 M00_AXI BRESP";
-  attribute X_INTERFACE_INFO of M00_AXI_rdata : signal is "xilinx.com:interface:aximm:1.0 M00_AXI RDATA";
-  attribute X_INTERFACE_INFO of M00_AXI_rresp : signal is "xilinx.com:interface:aximm:1.0 M00_AXI RRESP";
+  attribute X_INTERFACE_INFO of M00_AXI_bresp : signal is "xilinx.com:interface:aximm:1.0 M_AXI BRESP";
+  attribute X_INTERFACE_INFO of M00_AXI_rdata : signal is "xilinx.com:interface:aximm:1.0 M_AXI RDATA";
+  attribute X_INTERFACE_INFO of M00_AXI_rresp : signal is "xilinx.com:interface:aximm:1.0 M_AXI RRESP";
   attribute X_INTERFACE_INFO of M00_AXI_wdata : signal is "xilinx.com:interface:aximm:1.0 M00_AXI WDATA";
   attribute X_INTERFACE_INFO of M00_AXI_wstrb : signal is "xilinx.com:interface:aximm:1.0 M00_AXI WSTRB";
-  attribute X_INTERFACE_INFO of S00_AXI_araddr : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARADDR";
+  attribute X_INTERFACE_INFO of S00_AXI_araddr : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARADDR";
   attribute X_INTERFACE_PARAMETER of S00_AXI_araddr : signal is "XIL_INTERFACENAME S00_AXI, ADDR_WIDTH 32, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, DATA_WIDTH 64, FREQ_HZ 142857132, HAS_BRESP 0, HAS_BURST 0, HAS_CACHE 1, HAS_LOCK 0, HAS_PROT 1, HAS_QOS 0, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 0, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 8, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0.000, PROTOCOL AXI4, READ_WRITE_MODE READ_ONLY, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
-  attribute X_INTERFACE_INFO of S00_AXI_arburst : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARBURST";
-  attribute X_INTERFACE_INFO of S00_AXI_arcache : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARCACHE";
-  attribute X_INTERFACE_INFO of S00_AXI_arlen : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARLEN";
-  attribute X_INTERFACE_INFO of S00_AXI_arlock : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARLOCK";
-  attribute X_INTERFACE_INFO of S00_AXI_arprot : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARPROT";
-  attribute X_INTERFACE_INFO of S00_AXI_arqos : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARQOS";
-  attribute X_INTERFACE_INFO of S00_AXI_arsize : signal is "xilinx.com:interface:aximm:1.0 S00_AXI ARSIZE";
+  attribute X_INTERFACE_INFO of S00_AXI_arburst : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARBURST";
+  attribute X_INTERFACE_INFO of S00_AXI_arcache : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARCACHE";
+  attribute X_INTERFACE_INFO of S00_AXI_arlen : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARLEN";
+  attribute X_INTERFACE_INFO of S00_AXI_arlock : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARLOCK";
+  attribute X_INTERFACE_INFO of S00_AXI_arprot : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARPROT";
+  attribute X_INTERFACE_INFO of S00_AXI_arqos : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARQOS";
+  attribute X_INTERFACE_INFO of S00_AXI_arsize : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARSIZE";
   attribute X_INTERFACE_INFO of S00_AXI_rdata : signal is "xilinx.com:interface:aximm:1.0 S00_AXI RDATA";
   attribute X_INTERFACE_INFO of S00_AXI_rresp : signal is "xilinx.com:interface:aximm:1.0 S00_AXI RRESP";
-  attribute X_INTERFACE_INFO of S01_AXI_awaddr : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWADDR";
+  attribute X_INTERFACE_INFO of S01_AXI_awaddr : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWADDR";
   attribute X_INTERFACE_PARAMETER of S01_AXI_awaddr : signal is "XIL_INTERFACENAME S01_AXI, ADDR_WIDTH 32, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK1, DATA_WIDTH 64, FREQ_HZ 142857132, HAS_BRESP 1, HAS_BURST 0, HAS_CACHE 1, HAS_LOCK 0, HAS_PROT 1, HAS_QOS 0, HAS_REGION 0, HAS_RRESP 0, HAS_WSTRB 1, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 8, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0.000, PROTOCOL AXI4, READ_WRITE_MODE WRITE_ONLY, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
-  attribute X_INTERFACE_INFO of S01_AXI_awburst : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWBURST";
-  attribute X_INTERFACE_INFO of S01_AXI_awcache : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWCACHE";
-  attribute X_INTERFACE_INFO of S01_AXI_awlen : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWLEN";
-  attribute X_INTERFACE_INFO of S01_AXI_awlock : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWLOCK";
-  attribute X_INTERFACE_INFO of S01_AXI_awprot : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWPROT";
-  attribute X_INTERFACE_INFO of S01_AXI_awqos : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWQOS";
-  attribute X_INTERFACE_INFO of S01_AXI_awsize : signal is "xilinx.com:interface:aximm:1.0 S01_AXI AWSIZE";
+  attribute X_INTERFACE_INFO of S01_AXI_awburst : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWBURST";
+  attribute X_INTERFACE_INFO of S01_AXI_awcache : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWCACHE";
+  attribute X_INTERFACE_INFO of S01_AXI_awlen : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWLEN";
+  attribute X_INTERFACE_INFO of S01_AXI_awlock : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWLOCK";
+  attribute X_INTERFACE_INFO of S01_AXI_awprot : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWPROT";
+  attribute X_INTERFACE_INFO of S01_AXI_awqos : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWQOS";
+  attribute X_INTERFACE_INFO of S01_AXI_awsize : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWSIZE";
   attribute X_INTERFACE_INFO of S01_AXI_bresp : signal is "xilinx.com:interface:aximm:1.0 S01_AXI BRESP";
-  attribute X_INTERFACE_INFO of S01_AXI_wdata : signal is "xilinx.com:interface:aximm:1.0 S01_AXI WDATA";
-  attribute X_INTERFACE_INFO of S01_AXI_wstrb : signal is "xilinx.com:interface:aximm:1.0 S01_AXI WSTRB";
+  attribute X_INTERFACE_INFO of S01_AXI_wdata : signal is "xilinx.com:interface:aximm:1.0 S_AXI WDATA";
+  attribute X_INTERFACE_INFO of S01_AXI_wstrb : signal is "xilinx.com:interface:aximm:1.0 S_AXI WSTRB";
 begin
   M00_AXI_arburst(1) <= \<const0>\;
   M00_AXI_arburst(0) <= \<const1>\;
@@ -149199,8 +149329,8 @@ entity design_1_axi_smc_0 is
 end design_1_axi_smc_0;
 
 architecture STRUCTURE of design_1_axi_smc_0 is
-  attribute HW_HANDOFF : string;
-  attribute HW_HANDOFF of inst : label is "design_1_axi_smc_0.hwdef";
+  attribute hw_handoff : string;
+  attribute hw_handoff of inst : label is "design_1_axi_smc_0.hwdef";
   attribute X_INTERFACE_INFO : string;
   attribute X_INTERFACE_INFO of M00_AXI_arready : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARREADY";
   attribute X_INTERFACE_INFO of M00_AXI_arvalid : signal is "xilinx.com:interface:aximm:1.0 M00_AXI ARVALID";

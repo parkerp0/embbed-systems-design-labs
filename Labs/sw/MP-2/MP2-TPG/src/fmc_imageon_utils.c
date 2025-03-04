@@ -356,8 +356,8 @@ int fmc_imageon_enable_vita( camera_config_t *config ) {
 
 
 // Uncomment for Hardware Image color Pipeline
-// XVprocSs proc_ss_RGB_YCrCb_444;  // To hold info for the Video Processing Subsystem: Color Conversion Only IP core: See xv_procss.h, and xv_csc_l2.h
-// XVprocSs_Config *Config_ptr;
+ XVprocSs proc_ss_RGB_YCrCb_444;  // To hold info for the Video Processing Subsystem: Color Conversion Only IP core: See xv_procss.h, and xv_csc_l2.h
+ XVprocSs_Config *Config_ptr;
 
 int fmc_imageon_enable_ipipe( camera_config_t *config ) {
 
@@ -371,9 +371,13 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
    // Hint 3: Set up the Demosaic IP block first. It is a good warm up.
    
    // Add assignments here
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x010), (u32)(1920));//Width
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x018), (u32)(1080));//Height
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x020), (u32)(0x01));//input format
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x028), (u32)(0x02));//output format
 
    // Uncomment as part of Re-sampler IP setup
-//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XV_HCRESAMPLER_CTRL_ADDR_AP_CTRL), (u32)(0x81));  // Control
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (XV_HCRESAMPLER_CTRL_ADDR_AP_CTRL), (u32)(0x81));  // Control
    xil_printf("4:4:4 to 4:2:2 Re-sampling IP Configuration and Enable done\r\n");
 
    // Video Processing Subsystem Hardware IP (configured for Only Color Conversion) from 24-bit RGB to YCrCb 4:4:4
@@ -381,11 +385,11 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
    // This could have been set up with direct register writes, but there are about 20 registers that need to be set for this IP block
 
    // Uncomment to setup Color Conversion IP
-//   Config_ptr = XVprocSs_LookupConfig(XPAR_XVPROCSS_0_DEVICE_ID);
-//   XVprocSs_CfgInitialize(&proc_ss_RGB_YCrCb_444, Config_ptr, XPAR_XVPROCSS_0_BASEADDR);
-//   XVprocSs_SetSubsystemConfig(&proc_ss_RGB_YCrCb_444);
-//   XV_CscSetColorspace(proc_ss_RGB_YCrCb_444.CscPtr, XVIDC_CSF_RGB, XVIDC_CSF_YCRCB_444, XVIDC_BT_709, XVIDC_BT_709, XVIDC_CR_0_255);
-//   XVprocSs_Start(&proc_ss_RGB_YCrCb_444);
+   Config_ptr = XVprocSs_LookupConfig(XPAR_XVPROCSS_0_DEVICE_ID);
+   XVprocSs_CfgInitialize(&proc_ss_RGB_YCrCb_444, Config_ptr, XPAR_XVPROCSS_0_BASEADDR);
+   XVprocSs_SetSubsystemConfig(&proc_ss_RGB_YCrCb_444);
+   XV_CscSetColorspace(proc_ss_RGB_YCrCb_444.CscPtr, XVIDC_CSF_RGB, XVIDC_CSF_YCRCB_444, XVIDC_BT_709, XVIDC_BT_709, XVIDC_CR_0_255);
+   XVprocSs_Start(&proc_ss_RGB_YCrCb_444);
    xil_printf("RGB to 4:4:4 IP Configuration and Enable done\r\n");
 
 
@@ -394,9 +398,13 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
    // Hint 1: You will need to configure 3 addition registers
 
    // Add assignment here
+   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (0x0010), (u32)(1920));//Width
+   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (0x0018), (u32)(1080));//Height
+   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (0x0028), (u32)(0x00));//Bayer
+
 
    // Uncomment as part of Demosaic IP setup
-//   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (XV_DEMOSAIC_CTRL_ADDR_AP_CTRL), (u32)(0x81));// 0b10000001 means start and freerun mode (page 16 in PG286)
+   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (XV_DEMOSAIC_CTRL_ADDR_AP_CTRL), (u32)(0x81));// 0b10000001 means start and freerun mode (page 16 in PG286)
    xil_printf("Demosaic IP Configuring and Enable done\r\n"); // RGRG sensor pattern
 
    return 0;
