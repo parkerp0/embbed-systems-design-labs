@@ -33,8 +33,9 @@ int frameCount;
 volatile Xuint16 *pS2MM_Mem;
 volatile Xuint16 *pMM2S_Mem;
 
-
-
+int zoomFactor,Xpad,Ypad,Xinterpol,Yinterpol;
+int Xvals[12] = {1,32,64,96,128,160,192,320,384,480,640,960};
+int Yvals[12] = {1,18,36,54,72,90,108,180,216,270,360,540};
 // Main function. Initializes the devices and configures VDMA
 int main() {
 	frameCount = 0;
@@ -115,13 +116,37 @@ void cameraInterface() {
 
 }
 
+//Digital zoom
+//zoom in 2x, 4x, 8x
+void zoom() {
+	if(btns & 0x00000010){
+		if(zoomFactor < 11)
+			zoomFactor++;
+		Xpad = Xvals[zoomFactor] * 2;
+		Ypad = Yvals[zoomFactor] * 2;
+		Xinterpol = 1920 / Xvals[zoomFactor];
+		Yinterpol = 1080 / Yvals[zoomFactor];
+	} else if (btns & 0x00000002) {
+		if(zoomFactor > 0)
+			zoomFactor--;
+		Xpad = Xvals[zoomFactor] * 2;
+		Ypad = Yvals[zoomFactor] * 2;
+		Xinterpol = 1920 / Xvals[zoomFactor];
+		Yinterpol = 1080 / Yvals[zoomFactor];
+	}
+}
+
 // Main (SW) processing loop. Recommended to have an explicit exit condition
 void camera_loop(camera_config_t *config) {
 
 	Xuint32 parkptr;
 
 	int i, j;
-
+	zoomFactor = 0;
+	Xpad = 0;
+	Ypad = 0;
+	Xinterpol = 0;
+	Yinterpol = 0;
 
 	xil_printf("Entering main SW processing loop\r\n");
 	Xuint32 vdma_S2MM_DMACR, vdma_MM2S_DMACR;
@@ -170,30 +195,69 @@ void camera_loop(camera_config_t *config) {
 	//y%2==0 is red line
 	//y%2==1 is blue line
 	//y%2 + x%2 ==1 is green pixel
-
+	//
 	prev = *TccVal;
 	//demoscaing
+
+	//all pairs that are even
 	for (j = 0; j < 3000; j++){
-		for(i = 0; i < topRight + 1; i ++){
-			pMM2S_Mem[i+52] = pS2MM_Mem[i];
+		zoom();
+		int X = Xpad/2;
+		int Y = Ypad/2;
+		int Xoff = 0;
+		uint8_t yTemp,chroma;
+		if(zoomFactor){
+			for(i = 0; i < topRight + 1; i ++){
+				if(((i % 1920) % Xinterpol== 0 || (i-1 % 1920) % Xinterpol == 0)   && ((i/1920) % Yinterpol == 0 || ((i/1920) + 1) % Yinterpol == 0)){//double interpol
+					yTemp = ((pS2MM_Mem[X + 1 + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[X + (1920 * (Y))] & 0x00FF))/4;
+					chroma = (((pS2MM_Mem[X + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y))] & 0xFF00))/4) >> 8;
+					pMM2S_Mem[i] = (chroma << 8) | yTemp;
+				}else if((i % 1920) % Xinterpol == 0){//vertical interpol 1
+					yTemp = ((pS2MM_Mem[X + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X - 2 + (1920 * Y)] & 0x00FF))/2;
+					chroma = (((pS2MM_Mem[X + (1920 * Y)] & 0xFF00) + (pS2MM_Mem[X - 2 + (1920 * (Y))] & 0xFF00))/2) >> 8;
+					pMM2S_Mem[i] = (chroma << 8) | yTemp;
+				}else if((i-1 % 1920) % Xinterpol == 0){//vertical interpol 2
+					yTemp = ((pS2MM_Mem[X + 1 + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X - 1 + (1920 * Y)] & 0x00FF))/2;
+					chroma = (((pS2MM_Mem[X + 1 + (1920 * Y)] & 0xFF00) + (pS2MM_Mem[X - 1 + (1920 * (Y))] & 0xFF00))/2) >> 8;
+					pMM2S_Mem[i] = (chroma << 8) | yTemp;
+				}else if((i/1080) % Yinterpol == 0 && ((i/1080) + 1) % Yinterpol == 0){//horizontal interpol
+//					yTemp = ((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0x00FF))/2;
+//					chroma = (((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0xFF00))/2) >> 8;
+					yTemp = pS2MM_Mem[Xoff - X + (1920 * Y)] & 0x00FF;
+					chroma = (pS2MM_Mem[Xoff - X + (1920 * Y)] & 0xFF00) >> 8;
+					pMM2S_Mem[i] = (chroma << 8) | yTemp;
+					Xoff++;
+				}else{//main position
+					Xoff = 0;
+					pMM2S_Mem[i] = pS2MM_Mem[X + (1920 * Y)];
+					if(X == (1919-(Xpad/2))){
+						X=Xpad/2;
+						Y++;
+					}else{
+						X++;
+					}
+				}
 			}
-			cameraInterface();
-			count_val = *TccVal;
-			//overflow situation
-			if (prev > count_val)
-				value = count_val + 0xFFFF - prev;
-			else {
-				//take the current value - the start value
-				value = count_val - prev;
-			}
-			// value of one frame in seconds !
-			// fps
-			fps = 1 / (float)(value);
-			fps *= 1695;
-			whole = fps;
-			thousandths = (fps - whole) * 1000;
-			xil_printf("fps: %X.%d\r\n", whole, thousandths);
-			prev = count_val;
+		}else{
+			memcpy(pMM2S_Mem,pS2MM_Mem,1920 * 1080 * 2);
+		}
+		cameraInterface();
+		count_val = *TccVal;
+		//overflow situation
+		if (prev > count_val)
+			value = count_val + 0xFFFF - prev;
+		else {
+			//take the current value - the start value
+			value = count_val - prev;
+		}
+		// value of one frame in seconds !
+		// fps
+		fps = 1 / (float)(value);
+		fps *= 1695;
+		whole = fps;
+		thousandths = (fps - whole) * 1000;
+		xil_printf("fps: %X.%d\r\n", whole, thousandths);
+		prev = count_val;
 	}
 	
 

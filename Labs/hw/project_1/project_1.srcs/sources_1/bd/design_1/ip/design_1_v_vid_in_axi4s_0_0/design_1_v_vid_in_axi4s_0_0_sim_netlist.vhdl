@@ -1,10 +1,10 @@
 -- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
--- Date        : Thu Feb 27 16:06:00 2025
+-- Date        : Thu Feb 27 16:05:58 2025
 -- Host        : CO2041-05 running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim
---               u:/cpre488/Labs/hw/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_v_vid_in_axi4s_0_0/design_1_v_vid_in_axi4s_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_v_vid_in_axi4s_0_0 -prefix
+--               design_1_v_vid_in_axi4s_0_0_ design_1_v_vid_in_axi4s_0_0_sim_netlist.vhdl
 -- Design      : design_1_v_vid_in_axi4s_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -37,8 +37,6 @@ entity design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_formatter is
     axis_enable : in STD_LOGIC;
     vid_data : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_formatter : entity is "v_vid_in_axi4s_v4_0_9_formatter";
 end design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_formatter;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_formatter is
@@ -568,8 +566,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_cdc_single is
   attribute DEST_SYNC_FF of design_1_v_vid_in_axi4s_0_0_xpm_cdc_single : entity is 4;
   attribute INIT_SYNC_FF : integer;
   attribute INIT_SYNC_FF of design_1_v_vid_in_axi4s_0_0_xpm_cdc_single : entity is 0;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_cdc_single : entity is "xpm_cdc_single";
   attribute SIM_ASSERT_CHK : integer;
   attribute SIM_ASSERT_CHK of design_1_v_vid_in_axi4s_0_0_xpm_cdc_single : entity is 0;
   attribute SRC_INPUT_REG : integer;
@@ -744,8 +740,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_counter_updn is
     \count_value_i_reg[0]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     wr_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_counter_updn : entity is "xpm_counter_updn";
 end design_1_v_vid_in_axi4s_0_0_xpm_counter_updn;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_xpm_counter_updn is
@@ -2942,8 +2936,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_fifo_reg_bit is
     ram_rd_en_pf_q : in STD_LOGIC;
     prog_full : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_fifo_reg_bit : entity is "xpm_fifo_reg_bit";
 end design_1_v_vid_in_axi4s_0_0_xpm_fifo_reg_bit;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_xpm_fifo_reg_bit is
@@ -3093,8 +3085,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_fifo_rst is
     read_only_q : in STD_LOGIC;
     wr_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_fifo_rst : entity is "xpm_fifo_rst";
 end design_1_v_vid_in_axi4s_0_0_xpm_fifo_rst;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_xpm_fifo_rst is
@@ -3306,8 +3296,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_memory_base is
   attribute MESSAGE_CONTROL of design_1_v_vid_in_axi4s_0_0_xpm_memory_base : entity is 0;
   attribute NUM_CHAR_LOC : integer;
   attribute NUM_CHAR_LOC of design_1_v_vid_in_axi4s_0_0_xpm_memory_base : entity is 0;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_memory_base : entity is "xpm_memory_base";
   attribute P_ECC_MODE : string;
   attribute P_ECC_MODE of design_1_v_vid_in_axi4s_0_0_xpm_memory_base : entity is "no_ecc";
   attribute P_ENABLE_BYTE_WRITE_A : integer;
@@ -3866,8 +3854,6 @@ entity design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_cdc_single is
   port (
     aclk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_cdc_single : entity is "v_vid_in_axi4s_v4_0_9_cdc_single";
 end design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_cdc_single;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_cdc_single is
@@ -4023,8 +4009,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_fifo_base is
   attribute FULL_RESET_VALUE of design_1_v_vid_in_axi4s_0_0_xpm_fifo_base : entity is 1;
   attribute FULL_RST_VAL : string;
   attribute FULL_RST_VAL of design_1_v_vid_in_axi4s_0_0_xpm_fifo_base : entity is "1'b1";
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_fifo_base : entity is "xpm_fifo_base";
   attribute PE_THRESH_ADJ : integer;
   attribute PE_THRESH_ADJ of design_1_v_vid_in_axi4s_0_0_xpm_fifo_base : entity is 8;
   attribute PE_THRESH_MAX : integer;
@@ -5404,8 +5388,6 @@ entity design_1_v_vid_in_axi4s_0_0_xpm_fifo_sync is
   attribute FIFO_WRITE_DEPTH of design_1_v_vid_in_axi4s_0_0_xpm_fifo_sync : entity is 4096;
   attribute FULL_RESET_VALUE : integer;
   attribute FULL_RESET_VALUE of design_1_v_vid_in_axi4s_0_0_xpm_fifo_sync : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_xpm_fifo_sync : entity is "xpm_fifo_sync";
   attribute PROG_EMPTY_THRESH : integer;
   attribute PROG_EMPTY_THRESH of design_1_v_vid_in_axi4s_0_0_xpm_fifo_sync : entity is 10;
   attribute PROG_FULL_THRESH : integer;
@@ -5660,8 +5642,6 @@ entity design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_fifo_sync is
     m_axis_video_tready : in STD_LOGIC;
     aclken : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_fifo_sync : entity is "v_vid_in_axi4s_v4_0_9_fifo_sync";
 end design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_fifo_sync;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_fifo_sync is
@@ -6127,8 +6107,6 @@ entity design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_coupler is
     m_axis_video_tready : in STD_LOGIC;
     aclken : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_coupler : entity is "v_vid_in_axi4s_v4_0_9_coupler";
 end design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_coupler;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9_coupler is
@@ -6267,8 +6245,6 @@ entity design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9 is
   attribute C_PIXELS_PER_CLOCK of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9 : entity is 1;
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9 : entity is "yes";
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9 : entity is "v_vid_in_axi4s_v4_0_9";
 end design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9;
 
 architecture STRUCTURE of design_1_v_vid_in_axi4s_0_0_v_vid_in_axi4s_v4_0_9 is

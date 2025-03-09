@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
-// Date        : Thu Feb 27 16:06:48 2025
+// Date        : Thu Feb 27 16:06:33 2025
 // Host        : CO2041-05 running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim
-//               u:/cpre488/Labs/hw/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_onsemi_vita_cam_0_0/design_1_onsemi_vita_cam_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_onsemi_vita_cam_0_0 -prefix
+//               design_1_onsemi_vita_cam_0_0_ design_1_onsemi_vita_cam_0_0_sim_netlist.v
 // Design      : design_1_onsemi_vita_cam_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -12,187 +12,6 @@
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CHECK_LICENSE_TYPE = "design_1_onsemi_vita_cam_0_0,onsemi_vita_cam_v3_1,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "onsemi_vita_cam_v3_1,Vivado 2020.1" *) 
-(* NotValidForBitStream *)
-module design_1_onsemi_vita_cam_0_0
-   (clk200,
-    clk,
-    reset,
-    oe,
-    io_vita_clk_pll,
-    io_vita_reset_n,
-    io_vita_trigger,
-    io_vita_monitor,
-    io_vita_clk_out_p,
-    io_vita_clk_out_n,
-    io_vita_sync_p,
-    io_vita_sync_n,
-    io_vita_data_p,
-    io_vita_data_n,
-    trigger1,
-    fsync,
-    video_vsync,
-    video_hsync,
-    video_vblank,
-    video_hblank,
-    video_active_video,
-    video_data,
-    s00_axi_aclk,
-    s00_axi_aresetn,
-    s00_axi_awaddr,
-    s00_axi_awprot,
-    s00_axi_awvalid,
-    s00_axi_awready,
-    s00_axi_wdata,
-    s00_axi_wstrb,
-    s00_axi_wvalid,
-    s00_axi_wready,
-    s00_axi_bresp,
-    s00_axi_bvalid,
-    s00_axi_bready,
-    s00_axi_araddr,
-    s00_axi_arprot,
-    s00_axi_arvalid,
-    s00_axi_arready,
-    s00_axi_rdata,
-    s00_axi_rresp,
-    s00_axi_rvalid,
-    s00_axi_rready);
-  input clk200;
-  input clk;
-  (* x_interface_info = "xilinx.com:signal:reset:1.0 CORE_RST RST" *) (* x_interface_parameter = "XIL_INTERFACENAME CORE_RST, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *) input reset;
-  input oe;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_pll" *) output io_vita_clk_pll;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN reset_n" *) output io_vita_reset_n;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN trigger" *) output [2:0]io_vita_trigger;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN monitor" *) input [1:0]io_vita_monitor;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_out_p" *) input io_vita_clk_out_p;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_out_n" *) input io_vita_clk_out_n;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN sync_p" *) input io_vita_sync_p;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN sync_n" *) input io_vita_sync_n;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN data_p" *) input [3:0]io_vita_data_p;
-  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN data_n" *) input [3:0]io_vita_data_n;
-  input trigger1;
-  (* x_interface_info = "xilinx.com:signal:video_frame_sync:1.0 FRAME_SYNC FRAME_SYNC" *) output fsync;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT VSYNC" *) output video_vsync;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT HSYNC" *) output video_hsync;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT VBLANK" *) output video_vblank;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT HBLANK" *) output video_hblank;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT ACTIVE_VIDEO" *) output video_active_video;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT DATA" *) output [7:0]video_data;
-  (* x_interface_info = "xilinx.com:signal:clock:1.0 S00_AXI_CLK CLK" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI_CLK, ASSOCIATED_BUSIF S00_AXI, ASSOCIATED_RESET s00_axi_aresetn, FREQ_HZ 76923080, FREQ_TOLERANCE_HZ 0, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK0, INSERT_VIP 0" *) input s00_axi_aclk;
-  (* x_interface_info = "xilinx.com:signal:reset:1.0 S00_AXI_RST RST" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI_RST, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s00_axi_aresetn;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWADDR" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI, DATA_WIDTH 32, NUM_REG 64, PROTOCOL AXI4LITE, FREQ_HZ 76923080, ID_WIDTH 0, ADDR_WIDTH 8, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [7:0]s00_axi_awaddr;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWPROT" *) input [2:0]s00_axi_awprot;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWVALID" *) input s00_axi_awvalid;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWREADY" *) output s00_axi_awready;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WDATA" *) input [31:0]s00_axi_wdata;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WSTRB" *) input [3:0]s00_axi_wstrb;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WVALID" *) input s00_axi_wvalid;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WREADY" *) output s00_axi_wready;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BRESP" *) output [1:0]s00_axi_bresp;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BVALID" *) output s00_axi_bvalid;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BREADY" *) input s00_axi_bready;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARADDR" *) input [7:0]s00_axi_araddr;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARPROT" *) input [2:0]s00_axi_arprot;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARVALID" *) input s00_axi_arvalid;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARREADY" *) output s00_axi_arready;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RDATA" *) output [31:0]s00_axi_rdata;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RRESP" *) output [1:0]s00_axi_rresp;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RVALID" *) output s00_axi_rvalid;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RREADY" *) input s00_axi_rready;
-
-  wire \<const0> ;
-  wire clk;
-  wire clk200;
-  wire fsync;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_clk_out_n;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_clk_out_p;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_vita_clk_pll;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire [3:0]io_vita_data_n;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire [3:0]io_vita_data_p;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_vita_reset_n;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_sync_n;
-  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_sync_p;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire [2:0]io_vita_trigger;
-  wire oe;
-  wire \onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ;
-  wire reset;
-  wire s00_axi_aclk;
-  wire [7:0]s00_axi_araddr;
-  wire s00_axi_aresetn;
-  wire s00_axi_arready;
-  wire s00_axi_arvalid;
-  wire [7:0]s00_axi_awaddr;
-  wire s00_axi_awready;
-  wire s00_axi_awvalid;
-  wire s00_axi_bready;
-  wire s00_axi_bvalid;
-  wire [31:0]s00_axi_rdata;
-  wire s00_axi_rready;
-  wire s00_axi_rvalid;
-  wire [31:0]s00_axi_wdata;
-  wire s00_axi_wready;
-  wire [3:0]s00_axi_wstrb;
-  wire s00_axi_wvalid;
-  wire trigger1;
-  wire video_active_video;
-  wire [7:0]video_data;
-  wire video_hblank;
-  wire video_hsync;
-  wire video_vblank;
-  wire video_vsync;
-
-  assign s00_axi_bresp[1] = \<const0> ;
-  assign s00_axi_bresp[0] = \<const0> ;
-  assign s00_axi_rresp[1] = \<const0> ;
-  assign s00_axi_rresp[0] = \<const0> ;
-  GND GND
-       (.G(\<const0> ));
-  design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1 U0
-       (.CLKB(\onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ),
-        .CLKb_c(\onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ),
-        .axi_arready_reg(s00_axi_arready),
-        .axi_awready_reg(s00_axi_awready),
-        .axi_rvalid_reg(s00_axi_rvalid),
-        .axi_wready_reg(s00_axi_wready),
-        .clk(clk),
-        .clk200(clk200),
-        .fsync(fsync),
-        .io_vita_clk_out_n(io_vita_clk_out_n),
-        .io_vita_clk_out_p(io_vita_clk_out_p),
-        .io_vita_clk_pll(io_vita_clk_pll),
-        .io_vita_data_n(io_vita_data_n),
-        .io_vita_data_p(io_vita_data_p),
-        .io_vita_reset_n(io_vita_reset_n),
-        .io_vita_sync_n(io_vita_sync_n),
-        .io_vita_sync_p(io_vita_sync_p),
-        .io_vita_trigger(io_vita_trigger),
-        .oe(oe),
-        .reset(reset),
-        .s00_axi_aclk(s00_axi_aclk),
-        .s00_axi_araddr(s00_axi_araddr[7:2]),
-        .s00_axi_aresetn(s00_axi_aresetn),
-        .s00_axi_arvalid(s00_axi_arvalid),
-        .s00_axi_awaddr(s00_axi_awaddr[7:2]),
-        .s00_axi_awvalid(s00_axi_awvalid),
-        .s00_axi_bready(s00_axi_bready),
-        .s00_axi_bvalid(s00_axi_bvalid),
-        .s00_axi_rdata(s00_axi_rdata),
-        .s00_axi_rready(s00_axi_rready),
-        .s00_axi_wdata(s00_axi_wdata),
-        .s00_axi_wstrb(s00_axi_wstrb),
-        .s00_axi_wvalid(s00_axi_wvalid),
-        .trigger1(trigger1),
-        .video_active_video(video_active_video),
-        .video_data(video_data),
-        .video_hblank(video_hblank),
-        .video_hsync(video_hsync),
-        .video_vblank(video_vblank),
-        .video_vsync(video_vsync));
-endmodule
-
-(* ORIG_REF_NAME = "VideoSyncGen" *) 
 module design_1_onsemi_vita_cam_0_0_VideoSyncGen
    (syncgen_hsync,
     syncgen_vsync,
@@ -2885,7 +2704,6 @@ module design_1_onsemi_vita_cam_0_0_VideoSyncGen
         .Q(\v_VSyncCount_s_reg_n_0_[9] ));
 endmodule
 
-(* ORIG_REF_NAME = "afifo_64i_16o" *) 
 module design_1_onsemi_vita_cam_0_0_afifo_64i_16o
    (dout,
     din,
@@ -2981,7 +2799,6 @@ module design_1_onsemi_vita_cam_0_0_afifo_64i_16o
         .wr_rst_busy(NLW_afifo_64i_16o_l_wr_rst_busy_UNCONNECTED));
 endmodule
 
-(* ORIG_REF_NAME = "crc_calc" *) 
 module design_1_onsemi_vita_cam_0_0_crc_calc
    (S,
     Q,
@@ -4308,7 +4125,6 @@ module design_1_onsemi_vita_cam_0_0_crc_calc_24
         .O(S[0]));
 endmodule
 
-(* ORIG_REF_NAME = "crc_checker" *) 
 module design_1_onsemi_vita_cam_0_0_crc_checker
    (CRC_PAR_DATA_IMGVALID_OUT,
     CRC_PAR_DATA_BLACKVALID_OUT,
@@ -5215,7 +5031,6 @@ module design_1_onsemi_vita_cam_0_0_crc_checker
         .Q(init));
 endmodule
 
-(* ORIG_REF_NAME = "crc_comp" *) 
 module design_1_onsemi_vita_cam_0_0_crc_comp
    (host_crc_status,
     \axi_araddr_reg[7] ,
@@ -5671,7 +5486,186 @@ module design_1_onsemi_vita_cam_0_0_crc_comp_25
         .S(S));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_clocks" *) 
+(* CHECK_LICENSE_TYPE = "design_1_onsemi_vita_cam_0_0,onsemi_vita_cam_v3_1,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "onsemi_vita_cam_v3_1,Vivado 2020.1" *) 
+(* NotValidForBitStream *)
+module design_1_onsemi_vita_cam_0_0
+   (clk200,
+    clk,
+    reset,
+    oe,
+    io_vita_clk_pll,
+    io_vita_reset_n,
+    io_vita_trigger,
+    io_vita_monitor,
+    io_vita_clk_out_p,
+    io_vita_clk_out_n,
+    io_vita_sync_p,
+    io_vita_sync_n,
+    io_vita_data_p,
+    io_vita_data_n,
+    trigger1,
+    fsync,
+    video_vsync,
+    video_hsync,
+    video_vblank,
+    video_hblank,
+    video_active_video,
+    video_data,
+    s00_axi_aclk,
+    s00_axi_aresetn,
+    s00_axi_awaddr,
+    s00_axi_awprot,
+    s00_axi_awvalid,
+    s00_axi_awready,
+    s00_axi_wdata,
+    s00_axi_wstrb,
+    s00_axi_wvalid,
+    s00_axi_wready,
+    s00_axi_bresp,
+    s00_axi_bvalid,
+    s00_axi_bready,
+    s00_axi_araddr,
+    s00_axi_arprot,
+    s00_axi_arvalid,
+    s00_axi_arready,
+    s00_axi_rdata,
+    s00_axi_rresp,
+    s00_axi_rvalid,
+    s00_axi_rready);
+  input clk200;
+  input clk;
+  (* x_interface_info = "xilinx.com:signal:reset:1.0 CORE_RST RST" *) (* x_interface_parameter = "XIL_INTERFACENAME CORE_RST, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *) input reset;
+  input oe;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_pll" *) output io_vita_clk_pll;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN reset_n" *) output io_vita_reset_n;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN trigger" *) output [2:0]io_vita_trigger;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN monitor" *) input [1:0]io_vita_monitor;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_out_p" *) input io_vita_clk_out_p;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN clk_out_n" *) input io_vita_clk_out_n;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN sync_p" *) input io_vita_sync_p;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN sync_n" *) input io_vita_sync_n;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN data_p" *) input [3:0]io_vita_data_p;
+  (* x_interface_info = "avnet.com:interface:onsemi_vita_cam:1.0 IO_CAM_IN data_n" *) input [3:0]io_vita_data_n;
+  input trigger1;
+  (* x_interface_info = "xilinx.com:signal:video_frame_sync:1.0 FRAME_SYNC FRAME_SYNC" *) output fsync;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT VSYNC" *) output video_vsync;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT HSYNC" *) output video_hsync;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT VBLANK" *) output video_vblank;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT HBLANK" *) output video_hblank;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT ACTIVE_VIDEO" *) output video_active_video;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_OUT DATA" *) output [7:0]video_data;
+  (* x_interface_info = "xilinx.com:signal:clock:1.0 S00_AXI_CLK CLK" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI_CLK, ASSOCIATED_BUSIF S00_AXI, ASSOCIATED_RESET s00_axi_aresetn, FREQ_HZ 76923080, FREQ_TOLERANCE_HZ 0, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK0, INSERT_VIP 0" *) input s00_axi_aclk;
+  (* x_interface_info = "xilinx.com:signal:reset:1.0 S00_AXI_RST RST" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI_RST, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s00_axi_aresetn;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWADDR" *) (* x_interface_parameter = "XIL_INTERFACENAME S00_AXI, DATA_WIDTH 32, NUM_REG 64, PROTOCOL AXI4LITE, FREQ_HZ 76923080, ID_WIDTH 0, ADDR_WIDTH 8, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.000, CLK_DOMAIN design_1_processing_system7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [7:0]s00_axi_awaddr;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWPROT" *) input [2:0]s00_axi_awprot;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWVALID" *) input s00_axi_awvalid;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI AWREADY" *) output s00_axi_awready;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WDATA" *) input [31:0]s00_axi_wdata;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WSTRB" *) input [3:0]s00_axi_wstrb;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WVALID" *) input s00_axi_wvalid;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI WREADY" *) output s00_axi_wready;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BRESP" *) output [1:0]s00_axi_bresp;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BVALID" *) output s00_axi_bvalid;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI BREADY" *) input s00_axi_bready;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARADDR" *) input [7:0]s00_axi_araddr;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARPROT" *) input [2:0]s00_axi_arprot;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARVALID" *) input s00_axi_arvalid;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI ARREADY" *) output s00_axi_arready;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RDATA" *) output [31:0]s00_axi_rdata;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RRESP" *) output [1:0]s00_axi_rresp;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RVALID" *) output s00_axi_rvalid;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S00_AXI RREADY" *) input s00_axi_rready;
+
+  wire \<const0> ;
+  wire clk;
+  wire clk200;
+  wire fsync;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_clk_out_n;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_clk_out_p;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_vita_clk_pll;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire [3:0]io_vita_data_n;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire [3:0]io_vita_data_p;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_vita_reset_n;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_sync_n;
+  (* DIFF_TERM *) (* IBUF_LOW_PWR *) wire io_vita_sync_p;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire [2:0]io_vita_trigger;
+  wire oe;
+  wire \onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ;
+  wire reset;
+  wire s00_axi_aclk;
+  wire [7:0]s00_axi_araddr;
+  wire s00_axi_aresetn;
+  wire s00_axi_arready;
+  wire s00_axi_arvalid;
+  wire [7:0]s00_axi_awaddr;
+  wire s00_axi_awready;
+  wire s00_axi_awvalid;
+  wire s00_axi_bready;
+  wire s00_axi_bvalid;
+  wire [31:0]s00_axi_rdata;
+  wire s00_axi_rready;
+  wire s00_axi_rvalid;
+  wire [31:0]s00_axi_wdata;
+  wire s00_axi_wready;
+  wire [3:0]s00_axi_wstrb;
+  wire s00_axi_wvalid;
+  wire trigger1;
+  wire video_active_video;
+  wire [7:0]video_data;
+  wire video_hblank;
+  wire video_hsync;
+  wire video_vblank;
+  wire video_vsync;
+
+  assign s00_axi_bresp[1] = \<const0> ;
+  assign s00_axi_bresp[0] = \<const0> ;
+  assign s00_axi_rresp[1] = \<const0> ;
+  assign s00_axi_rresp[0] = \<const0> ;
+  GND GND
+       (.G(\<const0> ));
+  design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1 U0
+       (.CLKB(\onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ),
+        .CLKb_c(\onsemi_vita_cam_v3_1_S00_AXI_inst/onsemi_vita_cam_core_inst/vita_iserdes_v5.vita_iserdes/CLKb_c ),
+        .axi_arready_reg(s00_axi_arready),
+        .axi_awready_reg(s00_axi_awready),
+        .axi_rvalid_reg(s00_axi_rvalid),
+        .axi_wready_reg(s00_axi_wready),
+        .clk(clk),
+        .clk200(clk200),
+        .fsync(fsync),
+        .io_vita_clk_out_n(io_vita_clk_out_n),
+        .io_vita_clk_out_p(io_vita_clk_out_p),
+        .io_vita_clk_pll(io_vita_clk_pll),
+        .io_vita_data_n(io_vita_data_n),
+        .io_vita_data_p(io_vita_data_p),
+        .io_vita_reset_n(io_vita_reset_n),
+        .io_vita_sync_n(io_vita_sync_n),
+        .io_vita_sync_p(io_vita_sync_p),
+        .io_vita_trigger(io_vita_trigger),
+        .oe(oe),
+        .reset(reset),
+        .s00_axi_aclk(s00_axi_aclk),
+        .s00_axi_araddr(s00_axi_araddr[7:2]),
+        .s00_axi_aresetn(s00_axi_aresetn),
+        .s00_axi_arvalid(s00_axi_arvalid),
+        .s00_axi_awaddr(s00_axi_awaddr[7:2]),
+        .s00_axi_awvalid(s00_axi_awvalid),
+        .s00_axi_bready(s00_axi_bready),
+        .s00_axi_bvalid(s00_axi_bvalid),
+        .s00_axi_rdata(s00_axi_rdata),
+        .s00_axi_rready(s00_axi_rready),
+        .s00_axi_wdata(s00_axi_wdata),
+        .s00_axi_wstrb(s00_axi_wstrb),
+        .s00_axi_wvalid(s00_axi_wvalid),
+        .trigger1(trigger1),
+        .video_active_video(video_active_video),
+        .video_data(video_data),
+        .video_hblank(video_hblank),
+        .video_hsync(video_hsync),
+        .video_vblank(video_vblank),
+        .video_vsync(video_vsync));
+endmodule
+
 module design_1_onsemi_vita_cam_0_0_iserdes_clocks
    (io_vita_clk_out_p_0,
     CLKDIV_c_0,
@@ -6527,7 +6521,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_clocks
         .Q(host_iserdes_clk_status[0]));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_compare" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_compare
    (FIFO_WREN_c,
     DELAY_WREN_c,
@@ -6647,7 +6640,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_compare
         .Q(FIFO_WREN_c));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_control" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_control
    (start_align_i_reg_0,
     end_handshake,
@@ -25370,7 +25362,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_control_8
         .Q(\windowcount_reg_n_0_[9] ));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_core" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_core
    (D,
     FIFO_DATAOUT,
@@ -26708,7 +26699,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_core_6
         .WRERR(\NLW_fifogen.blockramgen.FIFO18_inst_WRERR_UNCONNECTED ));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_datadeser" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_datadeser
    (FIFO_DATAOUT,
     out,
@@ -29023,7 +29013,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_datadeser_3
         .vita_clk(vita_clk));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_idelayctrl" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl
    (clk200,
     Q);
@@ -29043,7 +29032,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl
         .RST(Q));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_interface" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_interface
    (io_vita_clk_out_p_0,
     FIFO_DATAOUT,
@@ -29484,7 +29472,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_interface
         .vita_clk(vita_clk));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_mux" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_mux
    (\nomuxgen.IODELAY_ISERDES_RESET_reg[0]_0 ,
     \nomuxgen.IODELAY_INC_reg[0]_0 ,
@@ -30114,7 +30101,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_mux_9
         .Q(\nomuxgen.SYNC_DATA_reg[9]_0 [9]));
 endmodule
 
-(* ORIG_REF_NAME = "iserdes_sync" *) 
 module design_1_onsemi_vita_cam_0_0_iserdes_sync
    (ACK,
     FIFO_RESET,
@@ -33745,7 +33731,6 @@ module design_1_onsemi_vita_cam_0_0_iserdes_sync_7
         .O(edge_int_or_i_4__2_n_0));
 endmodule
 
-(* ORIG_REF_NAME = "onsemi_vita_cam_core" *) 
 module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core
    (io_vita_clk_out_p_0,
     host_iserdes_align_busy,
@@ -34951,7 +34936,6 @@ module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core
         .vita_clk(vita_clk));
 endmodule
 
-(* ORIG_REF_NAME = "onsemi_vita_cam_v3_1" *) 
 module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1
    (CLKb_c,
     io_vita_reset_n,
@@ -35138,7 +35122,6 @@ module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1
         .video_vsync(video_vsync));
 endmodule
 
-(* ORIG_REF_NAME = "onsemi_vita_cam_v3_1_S00_AXI" *) 
 module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI
    (io_vita_clk_out_p_0,
     io_vita_reset_n,
@@ -51226,7 +51209,6 @@ module design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI
         .O(vita_clk));
 endmodule
 
-(* ORIG_REF_NAME = "pulse_regen" *) 
 module design_1_onsemi_vita_cam_0_0_pulse_regen
    (empty,
     framestart2_regen,
@@ -51338,7 +51320,6 @@ module design_1_onsemi_vita_cam_0_0_pulse_regen
         .wr_rst_busy(NLW_pulse_regen_l_wr_rst_busy_UNCONNECTED));
 endmodule
 
-(* ORIG_REF_NAME = "remapper" *) 
 module design_1_onsemi_vita_cam_0_0_remapper
    (din,
     E,
@@ -54989,7 +54970,6 @@ module design_1_onsemi_vita_cam_0_0_remapper
         .Q(resetindex));
 endmodule
 
-(* ORIG_REF_NAME = "syncchanneldecoder" *) 
 module design_1_onsemi_vita_cam_0_0_syncchanneldecoder
    (enpipe_reg_c_1_0,
     Q,
@@ -63192,7 +63172,6 @@ module design_1_onsemi_vita_cam_0_0_syncchanneldecoder
         .Q(\windowid_reg_n_0_[4] ));
 endmodule
 
-(* ORIG_REF_NAME = "triggergenerator" *) 
 module design_1_onsemi_vita_cam_0_0_triggergenerator
    (triggen_vita_trigger,
     \DebCntr_reg[31]_0 ,
@@ -67055,10 +67034,10 @@ module design_1_onsemi_vita_cam_0_0_triggergenerator
         .Q(triggen_vita_trigger[2]));
 endmodule
 
-(* DEST_SYNC_FF = "2" *) (* INIT_SYNC_FF = "1" *) (* ORIG_REF_NAME = "xpm_cdc_gray" *) 
-(* REG_OUTPUT = "0" *) (* SIM_ASSERT_CHK = "0" *) (* SIM_LOSSLESS_GRAY_CHK = "0" *) 
-(* VERSION = "0" *) (* WIDTH = "4" *) (* XPM_MODULE = "TRUE" *) 
-(* keep_hierarchy = "true" *) (* xpm_cdc = "GRAY" *) 
+(* DEST_SYNC_FF = "2" *) (* INIT_SYNC_FF = "1" *) (* REG_OUTPUT = "0" *) 
+(* SIM_ASSERT_CHK = "0" *) (* SIM_LOSSLESS_GRAY_CHK = "0" *) (* VERSION = "0" *) 
+(* WIDTH = "4" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "true" *) 
+(* xpm_cdc = "GRAY" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_cdc_gray
    (src_clk,
     src_in_bin,
@@ -70264,9 +70243,8 @@ module design_1_onsemi_vita_cam_0_0_xpm_cdc_gray__parameterized5
 endmodule
 
 (* DEF_VAL = "1'b0" *) (* DEST_SYNC_FF = "2" *) (* INIT = "0" *) 
-(* INIT_SYNC_FF = "1" *) (* ORIG_REF_NAME = "xpm_cdc_sync_rst" *) (* SIM_ASSERT_CHK = "0" *) 
-(* VERSION = "0" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "true" *) 
-(* xpm_cdc = "SYNC_RST" *) 
+(* INIT_SYNC_FF = "1" *) (* SIM_ASSERT_CHK = "0" *) (* VERSION = "0" *) 
+(* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "true" *) (* xpm_cdc = "SYNC_RST" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst
    (src_rst,
     dest_clk,
@@ -70427,7 +70405,6 @@ module design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst__6
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "xpm_counter_updn" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_counter_updn
    (D,
     \count_value_i_reg[1]_0 ,
@@ -72870,13 +72847,12 @@ endmodule
 (* CASCADE_HEIGHT = "0" *) (* CDC_SYNC_STAGES = "2" *) (* DOUT_RESET_VALUE = "0" *) 
 (* ECC_MODE = "no_ecc" *) (* EN_ADV_FEATURE_ASYNC = "16'b0000011100000111" *) (* FIFO_MEMORY_TYPE = "auto" *) 
 (* FIFO_READ_LATENCY = "1" *) (* FIFO_WRITE_DEPTH = "16" *) (* FULL_RESET_VALUE = "0" *) 
-(* ORIG_REF_NAME = "xpm_fifo_async" *) (* PROG_EMPTY_THRESH = "8" *) (* PROG_FULL_THRESH = "8" *) 
-(* P_COMMON_CLOCK = "0" *) (* P_ECC_MODE = "0" *) (* P_FIFO_MEMORY_TYPE = "0" *) 
-(* P_READ_MODE = "1" *) (* P_WAKEUP_TIME = "2" *) (* RD_DATA_COUNT_WIDTH = "4" *) 
-(* READ_DATA_WIDTH = "1" *) (* READ_MODE = "fwft" *) (* RELATED_CLOCKS = "0" *) 
-(* SIM_ASSERT_CHK = "0" *) (* USE_ADV_FEATURES = "0707" *) (* WAKEUP_TIME = "0" *) 
-(* WRITE_DATA_WIDTH = "1" *) (* WR_DATA_COUNT_WIDTH = "4" *) (* XPM_MODULE = "TRUE" *) 
-(* dont_touch = "true" *) 
+(* PROG_EMPTY_THRESH = "8" *) (* PROG_FULL_THRESH = "8" *) (* P_COMMON_CLOCK = "0" *) 
+(* P_ECC_MODE = "0" *) (* P_FIFO_MEMORY_TYPE = "0" *) (* P_READ_MODE = "1" *) 
+(* P_WAKEUP_TIME = "2" *) (* RD_DATA_COUNT_WIDTH = "4" *) (* READ_DATA_WIDTH = "1" *) 
+(* READ_MODE = "fwft" *) (* RELATED_CLOCKS = "0" *) (* SIM_ASSERT_CHK = "0" *) 
+(* USE_ADV_FEATURES = "0707" *) (* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH = "1" *) 
+(* WR_DATA_COUNT_WIDTH = "4" *) (* XPM_MODULE = "TRUE" *) (* dont_touch = "true" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_fifo_async
    (sleep,
     rst,
@@ -73254,19 +73230,19 @@ endmodule
 (* EN_WACK = "1'b0" *) (* EN_WDC = "1'b1" *) (* FG_EQ_ASYM_DOUT = "1'b0" *) 
 (* FIFO_MEMORY_TYPE = "0" *) (* FIFO_MEM_TYPE = "0" *) (* FIFO_READ_DEPTH = "16" *) 
 (* FIFO_READ_LATENCY = "1" *) (* FIFO_SIZE = "16" *) (* FIFO_WRITE_DEPTH = "16" *) 
-(* FULL_RESET_VALUE = "0" *) (* FULL_RST_VAL = "1'b0" *) (* ORIG_REF_NAME = "xpm_fifo_base" *) 
-(* PE_THRESH_ADJ = "6" *) (* PE_THRESH_MAX = "11" *) (* PE_THRESH_MIN = "5" *) 
-(* PF_THRESH_ADJ = "6" *) (* PF_THRESH_MAX = "11" *) (* PF_THRESH_MIN = "7" *) 
-(* PROG_EMPTY_THRESH = "8" *) (* PROG_FULL_THRESH = "8" *) (* RD_DATA_COUNT_WIDTH = "4" *) 
-(* RD_DC_WIDTH_EXT = "5" *) (* RD_LATENCY = "2" *) (* RD_MODE = "1" *) 
-(* RD_PNTR_WIDTH = "4" *) (* READ_DATA_WIDTH = "1" *) (* READ_MODE = "1" *) 
-(* RELATED_CLOCKS = "0" *) (* REMOVE_WR_RD_PROT_LOGIC = "0" *) (* SIM_ASSERT_CHK = "0" *) 
-(* USE_ADV_FEATURES = "0707" *) (* VERSION = "0" *) (* WAKEUP_TIME = "0" *) 
-(* WIDTH_RATIO = "1" *) (* WRITE_DATA_WIDTH = "1" *) (* WR_DATA_COUNT_WIDTH = "4" *) 
-(* WR_DC_WIDTH_EXT = "5" *) (* WR_DEPTH_LOG = "4" *) (* WR_PNTR_WIDTH = "4" *) 
-(* WR_RD_RATIO = "0" *) (* WR_WIDTH_LOG = "0" *) (* XPM_MODULE = "TRUE" *) 
-(* both_stages_valid = "3" *) (* invalid = "0" *) (* keep_hierarchy = "soft" *) 
-(* stage1_valid = "2" *) (* stage2_valid = "1" *) 
+(* FULL_RESET_VALUE = "0" *) (* FULL_RST_VAL = "1'b0" *) (* PE_THRESH_ADJ = "6" *) 
+(* PE_THRESH_MAX = "11" *) (* PE_THRESH_MIN = "5" *) (* PF_THRESH_ADJ = "6" *) 
+(* PF_THRESH_MAX = "11" *) (* PF_THRESH_MIN = "7" *) (* PROG_EMPTY_THRESH = "8" *) 
+(* PROG_FULL_THRESH = "8" *) (* RD_DATA_COUNT_WIDTH = "4" *) (* RD_DC_WIDTH_EXT = "5" *) 
+(* RD_LATENCY = "2" *) (* RD_MODE = "1" *) (* RD_PNTR_WIDTH = "4" *) 
+(* READ_DATA_WIDTH = "1" *) (* READ_MODE = "1" *) (* RELATED_CLOCKS = "0" *) 
+(* REMOVE_WR_RD_PROT_LOGIC = "0" *) (* SIM_ASSERT_CHK = "0" *) (* USE_ADV_FEATURES = "0707" *) 
+(* VERSION = "0" *) (* WAKEUP_TIME = "0" *) (* WIDTH_RATIO = "1" *) 
+(* WRITE_DATA_WIDTH = "1" *) (* WR_DATA_COUNT_WIDTH = "4" *) (* WR_DC_WIDTH_EXT = "5" *) 
+(* WR_DEPTH_LOG = "4" *) (* WR_PNTR_WIDTH = "4" *) (* WR_RD_RATIO = "0" *) 
+(* WR_WIDTH_LOG = "0" *) (* XPM_MODULE = "TRUE" *) (* both_stages_valid = "3" *) 
+(* invalid = "0" *) (* keep_hierarchy = "soft" *) (* stage1_valid = "2" *) 
+(* stage2_valid = "1" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_fifo_base
    (sleep,
     rst,
@@ -74927,7 +74903,6 @@ module design_1_onsemi_vita_cam_0_0_xpm_fifo_base__parameterized0
         .wrst_busy(wrst_busy));
 endmodule
 
-(* ORIG_REF_NAME = "xpm_fifo_reg_bit" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit
    (rst_d1,
     reset,
@@ -75091,7 +75066,6 @@ module design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit_31
         .O(overflow_i0));
 endmodule
 
-(* ORIG_REF_NAME = "xpm_fifo_reg_vec" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec
    (D,
     Q,
@@ -76473,7 +76447,6 @@ module design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec__parameterized4
         .R(wrst_busy));
 endmodule
 
-(* ORIG_REF_NAME = "xpm_fifo_rst" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_fifo_rst
    (\gen_rst_ic.fifo_rd_rst_ic_reg_0 ,
     wrst_busy,
@@ -77288,25 +77261,24 @@ endmodule
 (* CLOCKING_MODE = "1" *) (* ECC_MODE = "0" *) (* MAX_NUM_CHAR = "0" *) 
 (* MEMORY_INIT_FILE = "none" *) (* MEMORY_INIT_PARAM = "" *) (* MEMORY_OPTIMIZATION = "true" *) 
 (* MEMORY_PRIMITIVE = "0" *) (* MEMORY_SIZE = "16" *) (* MEMORY_TYPE = "1" *) 
-(* MESSAGE_CONTROL = "0" *) (* NUM_CHAR_LOC = "0" *) (* ORIG_REF_NAME = "xpm_memory_base" *) 
-(* P_ECC_MODE = "no_ecc" *) (* P_ENABLE_BYTE_WRITE_A = "0" *) (* P_ENABLE_BYTE_WRITE_B = "0" *) 
-(* P_MAX_DEPTH_DATA = "16" *) (* P_MEMORY_OPT = "yes" *) (* P_MEMORY_PRIMITIVE = "auto" *) 
-(* P_MIN_WIDTH_DATA = "1" *) (* P_MIN_WIDTH_DATA_A = "1" *) (* P_MIN_WIDTH_DATA_B = "1" *) 
-(* P_MIN_WIDTH_DATA_ECC = "1" *) (* P_MIN_WIDTH_DATA_LDW = "1" *) (* P_MIN_WIDTH_DATA_SHFT = "5" *) 
-(* P_NUM_COLS_WRITE_A = "1" *) (* P_NUM_COLS_WRITE_B = "1" *) (* P_NUM_ROWS_READ_A = "1" *) 
-(* P_NUM_ROWS_READ_B = "1" *) (* P_NUM_ROWS_WRITE_A = "1" *) (* P_NUM_ROWS_WRITE_B = "1" *) 
-(* P_SDP_WRITE_MODE = "yes" *) (* P_WIDTH_ADDR_LSB_READ_A = "0" *) (* P_WIDTH_ADDR_LSB_READ_B = "0" *) 
-(* P_WIDTH_ADDR_LSB_WRITE_A = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_B = "0" *) (* P_WIDTH_ADDR_READ_A = "4" *) 
-(* P_WIDTH_ADDR_READ_B = "4" *) (* P_WIDTH_ADDR_WRITE_A = "4" *) (* P_WIDTH_ADDR_WRITE_B = "4" *) 
-(* P_WIDTH_COL_WRITE_A = "1" *) (* P_WIDTH_COL_WRITE_B = "1" *) (* READ_DATA_WIDTH_A = "1" *) 
-(* READ_DATA_WIDTH_B = "1" *) (* READ_LATENCY_A = "2" *) (* READ_LATENCY_B = "2" *) 
-(* READ_RESET_VALUE_A = "0" *) (* READ_RESET_VALUE_B = "0" *) (* RST_MODE_A = "SYNC" *) 
-(* RST_MODE_B = "SYNC" *) (* SIM_ASSERT_CHK = "0" *) (* USE_EMBEDDED_CONSTRAINT = "0" *) 
-(* USE_MEM_INIT = "0" *) (* USE_MEM_INIT_MMI = "0" *) (* VERSION = "0" *) 
-(* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH_A = "1" *) (* WRITE_DATA_WIDTH_B = "1" *) 
-(* WRITE_MODE_A = "2" *) (* WRITE_MODE_B = "2" *) (* WRITE_PROTECT = "1" *) 
-(* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) (* rsta_loop_iter = "4" *) 
-(* rstb_loop_iter = "4" *) 
+(* MESSAGE_CONTROL = "0" *) (* NUM_CHAR_LOC = "0" *) (* P_ECC_MODE = "no_ecc" *) 
+(* P_ENABLE_BYTE_WRITE_A = "0" *) (* P_ENABLE_BYTE_WRITE_B = "0" *) (* P_MAX_DEPTH_DATA = "16" *) 
+(* P_MEMORY_OPT = "yes" *) (* P_MEMORY_PRIMITIVE = "auto" *) (* P_MIN_WIDTH_DATA = "1" *) 
+(* P_MIN_WIDTH_DATA_A = "1" *) (* P_MIN_WIDTH_DATA_B = "1" *) (* P_MIN_WIDTH_DATA_ECC = "1" *) 
+(* P_MIN_WIDTH_DATA_LDW = "1" *) (* P_MIN_WIDTH_DATA_SHFT = "5" *) (* P_NUM_COLS_WRITE_A = "1" *) 
+(* P_NUM_COLS_WRITE_B = "1" *) (* P_NUM_ROWS_READ_A = "1" *) (* P_NUM_ROWS_READ_B = "1" *) 
+(* P_NUM_ROWS_WRITE_A = "1" *) (* P_NUM_ROWS_WRITE_B = "1" *) (* P_SDP_WRITE_MODE = "yes" *) 
+(* P_WIDTH_ADDR_LSB_READ_A = "0" *) (* P_WIDTH_ADDR_LSB_READ_B = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_A = "0" *) 
+(* P_WIDTH_ADDR_LSB_WRITE_B = "0" *) (* P_WIDTH_ADDR_READ_A = "4" *) (* P_WIDTH_ADDR_READ_B = "4" *) 
+(* P_WIDTH_ADDR_WRITE_A = "4" *) (* P_WIDTH_ADDR_WRITE_B = "4" *) (* P_WIDTH_COL_WRITE_A = "1" *) 
+(* P_WIDTH_COL_WRITE_B = "1" *) (* READ_DATA_WIDTH_A = "1" *) (* READ_DATA_WIDTH_B = "1" *) 
+(* READ_LATENCY_A = "2" *) (* READ_LATENCY_B = "2" *) (* READ_RESET_VALUE_A = "0" *) 
+(* READ_RESET_VALUE_B = "0" *) (* RST_MODE_A = "SYNC" *) (* RST_MODE_B = "SYNC" *) 
+(* SIM_ASSERT_CHK = "0" *) (* USE_EMBEDDED_CONSTRAINT = "0" *) (* USE_MEM_INIT = "0" *) 
+(* USE_MEM_INIT_MMI = "0" *) (* VERSION = "0" *) (* WAKEUP_TIME = "0" *) 
+(* WRITE_DATA_WIDTH_A = "1" *) (* WRITE_DATA_WIDTH_B = "1" *) (* WRITE_MODE_A = "2" *) 
+(* WRITE_MODE_B = "2" *) (* WRITE_PROTECT = "1" *) (* XPM_MODULE = "TRUE" *) 
+(* keep_hierarchy = "soft" *) (* rsta_loop_iter = "4" *) (* rstb_loop_iter = "4" *) 
 module design_1_onsemi_vita_cam_0_0_xpm_memory_base
    (sleep,
     clka,

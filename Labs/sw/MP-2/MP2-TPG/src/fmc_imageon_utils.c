@@ -364,6 +364,24 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
 
    xil_printf("Hardware Image Processing Pipeline (iPIPE) Initialization ...\n\r" );
 
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR) +(0x010), (u32)(1080));//Height
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR) +(0x018), (u32)(1920));//Width
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR) +(0x020), (u32)(1080));//Height out
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR) +(0x028), (u32)(65536));//line rate
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR) +(0x030), (u32)(0x02));//color mode
+//
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x010), (u32)(1080));//Height
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x018), (u32)(1920));//Width
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x020), (u32)(1920));//Width out
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x028), (u32)(0x02));//color mode
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x030), (u32)(1));//pixel rate?
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR) + (0x038), (u32)(0x02));//color mode
+//
+//
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR)+ (XPAR_V_PROC_SS_2_VSC_S_AXI_CTRL_BASEADDR), (u32)(0x81));  // Start vertical
+//   Xil_Out32((XPAR_V_PROC_SS_2_BASEADDR), (u32)(0x81));
+//   xil_printf("scaler setup complete\r\n");
+
    // Video Processing Subsystem (Only re-sampling) 4:4:4 to 4:2:2  (See IP documentation for register details)
    // TODO Add additional register assignments here to fully configure this core. See Video Processing Subsystem IP documentation for register details.
    // Hint 1: You will need to configure 4 additional registers, 

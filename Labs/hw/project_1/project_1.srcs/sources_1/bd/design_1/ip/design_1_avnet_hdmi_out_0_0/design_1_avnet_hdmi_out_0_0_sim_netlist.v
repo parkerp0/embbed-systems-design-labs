@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
-// Date        : Wed Feb 26 11:39:55 2025
+// Date        : Wed Feb 26 11:39:53 2025
 // Host        : CO2041-14 running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim
-//               u:/cpre488/Labs/hw/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_avnet_hdmi_out_0_0/design_1_avnet_hdmi_out_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_avnet_hdmi_out_0_0 -prefix
+//               design_1_avnet_hdmi_out_0_0_ design_1_avnet_hdmi_out_0_0_sim_netlist.v
 // Design      : design_1_avnet_hdmi_out_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -12,57 +12,6 @@
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CHECK_LICENSE_TYPE = "design_1_avnet_hdmi_out_0_0,avnet_hdmi_out,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "avnet_hdmi_out,Vivado 2020.1" *) 
-(* NotValidForBitStream *)
-module design_1_avnet_hdmi_out_0_0
-   (clk,
-    reset,
-    oe,
-    embed_syncs,
-    audio_spdif,
-    video_vblank,
-    video_hblank,
-    video_de,
-    video_data,
-    io_hdmio_spdif,
-    io_hdmio_video,
-    io_hdmio_clk);
-  input clk;
-  input reset;
-  input oe;
-  input embed_syncs;
-  input audio_spdif;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN VBLANK" *) input video_vblank;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN HBLANK" *) input video_hblank;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN ACTIVE_VIDEO" *) input video_de;
-  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN DATA" *) input [15:0]video_data;
-  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO SPDIF" *) output io_hdmio_spdif;
-  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO DATA" *) output [15:0]io_hdmio_video;
-  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO CLK" *) output io_hdmio_clk;
-
-  wire audio_spdif;
-  wire clk;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_hdmio_clk;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_hdmio_spdif;
-  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire [15:0]io_hdmio_video;
-  wire oe;
-  wire [15:0]video_data;
-  wire video_hblank;
-  wire video_vblank;
-
-  design_1_avnet_hdmi_out_0_0_avnet_hdmi_out U0
-       (.audio_spdif(audio_spdif),
-        .clk(clk),
-        .io_hdmio_clk(io_hdmio_clk),
-        .io_hdmio_spdif(io_hdmio_spdif),
-        .io_hdmio_video(io_hdmio_video),
-        .oe(oe),
-        .video_data(video_data),
-        .video_hblank(video_hblank),
-        .video_vblank(video_vblank));
-endmodule
-
-(* ORIG_REF_NAME = "adv7511_embed_syncs" *) 
 module design_1_avnet_hdmi_out_0_0_adv7511_embed_syncs
    (\video_data_df_reg[14]_0 ,
     \video_data_d6_reg[7]_0 ,
@@ -1096,7 +1045,6 @@ module design_1_avnet_hdmi_out_0_0_adv7511_embed_syncs
         .S(\video_data_df[13]_i_1_n_0 ));
 endmodule
 
-(* ORIG_REF_NAME = "avnet_hdmi_out" *) 
 module design_1_avnet_hdmi_out_0_0_avnet_hdmi_out
    (io_hdmio_spdif,
     io_hdmio_video,
@@ -1698,6 +1646,56 @@ module design_1_avnet_hdmi_out_0_0_avnet_hdmi_out
         .D(video_data[9]),
         .Q(video_data_d[9]),
         .R(1'b0));
+endmodule
+
+(* CHECK_LICENSE_TYPE = "design_1_avnet_hdmi_out_0_0,avnet_hdmi_out,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "avnet_hdmi_out,Vivado 2020.1" *) 
+(* NotValidForBitStream *)
+module design_1_avnet_hdmi_out_0_0
+   (clk,
+    reset,
+    oe,
+    embed_syncs,
+    audio_spdif,
+    video_vblank,
+    video_hblank,
+    video_de,
+    video_data,
+    io_hdmio_spdif,
+    io_hdmio_video,
+    io_hdmio_clk);
+  input clk;
+  input reset;
+  input oe;
+  input embed_syncs;
+  input audio_spdif;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN VBLANK" *) input video_vblank;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN HBLANK" *) input video_hblank;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN ACTIVE_VIDEO" *) input video_de;
+  (* x_interface_info = "xilinx.com:interface:vid_io:1.0 VID_IO_IN DATA" *) input [15:0]video_data;
+  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO SPDIF" *) output io_hdmio_spdif;
+  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO DATA" *) output [15:0]io_hdmio_video;
+  (* x_interface_info = "avnet.com:interface:avnet_hdmi:2.0 IO_HDMIO CLK" *) output io_hdmio_clk;
+
+  wire audio_spdif;
+  wire clk;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_hdmio_clk;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire io_hdmio_spdif;
+  (* DRIVE = "12" *) (* SLEW = "SLOW" *) wire [15:0]io_hdmio_video;
+  wire oe;
+  wire [15:0]video_data;
+  wire video_hblank;
+  wire video_vblank;
+
+  design_1_avnet_hdmi_out_0_0_avnet_hdmi_out U0
+       (.audio_spdif(audio_spdif),
+        .clk(clk),
+        .io_hdmio_clk(io_hdmio_clk),
+        .io_hdmio_spdif(io_hdmio_spdif),
+        .io_hdmio_video(io_hdmio_video),
+        .oe(oe),
+        .video_data(video_data),
+        .video_hblank(video_hblank),
+        .video_vblank(video_vblank));
 endmodule
 `ifndef GLBL
 `define GLBL

@@ -1,10 +1,10 @@
 -- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
--- Date        : Thu Feb 27 16:06:49 2025
+-- Date        : Thu Feb 27 16:06:33 2025
 -- Host        : CO2041-05 running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim
---               u:/cpre488/Labs/hw/project_1/project_1.srcs/sources_1/bd/design_1/ip/design_1_onsemi_vita_cam_0_0/design_1_onsemi_vita_cam_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_onsemi_vita_cam_0_0 -prefix
+--               design_1_onsemi_vita_cam_0_0_ design_1_onsemi_vita_cam_0_0_sim_netlist.vhdl
 -- Design      : design_1_onsemi_vita_cam_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -48,8 +48,6 @@ entity design_1_onsemi_vita_cam_0_0_VideoSyncGen is
     \FSM_sequential_VSyncState_s_reg[1]_i_5_1\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \FSM_sequential_VSyncState_s_reg[1]_i_5_2\ : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_VideoSyncGen : entity is "VideoSyncGen";
 end design_1_onsemi_vita_cam_0_0_VideoSyncGen;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_VideoSyncGen is
@@ -3734,8 +3732,6 @@ entity design_1_onsemi_vita_cam_0_0_crc_calc is
     vita_clk : in STD_LOGIC;
     \CRC_tool_reg[9]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_crc_calc : entity is "crc_calc";
 end design_1_onsemi_vita_cam_0_0_crc_calc;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_crc_calc is
@@ -5446,8 +5442,6 @@ entity design_1_onsemi_vita_cam_0_0_crc_comp is
     \axi_rdata_reg[0]_3\ : in STD_LOGIC;
     VALID : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_crc_comp : entity is "crc_comp";
 end design_1_onsemi_vita_cam_0_0_crc_comp;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_crc_comp is
@@ -5961,8 +5955,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_clocks is
     \axi_rdata_reg[24]_0\ : in STD_LOGIC;
     \axi_rdata_reg[24]_1\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_clocks : entity is "iserdes_clocks";
 end design_1_onsemi_vita_cam_0_0_iserdes_clocks;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_clocks is
@@ -7110,8 +7102,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_compare is
     \FIFO_WREN_reg[0]_1\ : in STD_LOGIC;
     \FIFO_WREN_reg[0]_2\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_compare : entity is "iserdes_compare";
 end design_1_onsemi_vita_cam_0_0_iserdes_compare;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_compare is
@@ -7288,8 +7278,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_control is
     \alignstate_reg[3]_i_9__3\ : in STD_LOGIC;
     \alignstate_reg[3]_i_9__3_0\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_control : entity is "iserdes_control";
 end design_1_onsemi_vita_cam_0_0_iserdes_control;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_control is
@@ -31539,8 +31527,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_core is
     FIFO_RESET : in STD_LOGIC;
     FIFO_WREN_SYNC : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_core : entity is "iserdes_core";
 end design_1_onsemi_vita_cam_0_0_iserdes_core;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_core is
@@ -32894,8 +32880,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl is
     clk200 : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl : entity is "iserdes_idelayctrl";
 end design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_idelayctrl is
@@ -32932,8 +32916,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_mux is
     \nomuxgen.ISERDES_BITSLIP_reg[0]_1\ : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 9 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_mux : entity is "iserdes_mux";
 end design_1_onsemi_vita_cam_0_0_iserdes_mux;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_mux is
@@ -33640,8 +33622,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_sync is
     CTRL_CE : in STD_LOGIC;
     CTRL_INC : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_sync : entity is "iserdes_sync";
 end design_1_onsemi_vita_cam_0_0_iserdes_sync;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_sync is
@@ -38039,8 +38019,6 @@ entity design_1_onsemi_vita_cam_0_0_remapper is
     CRC_START_KERNEL : in STD_LOGIC;
     CRC_KERNEL_ODD_EVEN : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_remapper : entity is "remapper";
 end design_1_onsemi_vita_cam_0_0_remapper;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_remapper is
@@ -42800,8 +42778,6 @@ entity design_1_onsemi_vita_cam_0_0_syncchanneldecoder is
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     \PAR_DATAOUT_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_syncchanneldecoder : entity is "syncchanneldecoder";
 end design_1_onsemi_vita_cam_0_0_syncchanneldecoder;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_syncchanneldecoder is
@@ -54028,8 +54004,6 @@ entity design_1_onsemi_vita_cam_0_0_triggergenerator is
     \TriggerCntr_reg[31]_5\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
     \FPScounter_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_triggergenerator : entity is "triggergenerator";
 end design_1_onsemi_vita_cam_0_0_triggergenerator;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_triggergenerator is
@@ -59313,8 +59287,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_cdc_gray is
   attribute DEST_SYNC_FF of design_1_onsemi_vita_cam_0_0_xpm_cdc_gray : entity is 2;
   attribute INIT_SYNC_FF : integer;
   attribute INIT_SYNC_FF of design_1_onsemi_vita_cam_0_0_xpm_cdc_gray : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_cdc_gray : entity is "xpm_cdc_gray";
   attribute REG_OUTPUT : integer;
   attribute REG_OUTPUT of design_1_onsemi_vita_cam_0_0_xpm_cdc_gray : entity is 0;
   attribute SIM_ASSERT_CHK : integer;
@@ -63656,8 +63628,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst is
   attribute INIT of design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst : entity is "0";
   attribute INIT_SYNC_FF : integer;
   attribute INIT_SYNC_FF of design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst : entity is "xpm_cdc_sync_rst";
   attribute SIM_ASSERT_CHK : integer;
   attribute SIM_ASSERT_CHK of design_1_onsemi_vita_cam_0_0_xpm_cdc_sync_rst : entity is 0;
   attribute VERSION : integer;
@@ -63944,8 +63914,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_counter_updn is
     \count_value_i_reg[0]_1\ : in STD_LOGIC;
     rd_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_counter_updn : entity is "xpm_counter_updn";
 end design_1_onsemi_vita_cam_0_0_xpm_counter_updn;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_xpm_counter_updn is
@@ -67197,8 +67165,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit is
     \gof.overflow_i_reg\ : in STD_LOGIC;
     wr_en : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit : entity is "xpm_fifo_reg_bit";
 end design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_bit is
@@ -67362,8 +67328,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec is
     \reg_out_i_reg[3]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     wr_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec : entity is "xpm_fifo_reg_vec";
 end design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_xpm_fifo_reg_vec is
@@ -69147,8 +69111,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_memory_base is
   attribute MESSAGE_CONTROL of design_1_onsemi_vita_cam_0_0_xpm_memory_base : entity is 0;
   attribute NUM_CHAR_LOC : integer;
   attribute NUM_CHAR_LOC of design_1_onsemi_vita_cam_0_0_xpm_memory_base : entity is 0;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_memory_base : entity is "xpm_memory_base";
   attribute P_ECC_MODE : string;
   attribute P_ECC_MODE of design_1_onsemi_vita_cam_0_0_xpm_memory_base : entity is "no_ecc";
   attribute P_ENABLE_BYTE_WRITE_A : integer;
@@ -71729,8 +71691,6 @@ entity design_1_onsemi_vita_cam_0_0_crc_checker is
     PAR_DATAOUT : in STD_LOGIC_VECTOR ( 39 downto 0 );
     PAR_SYNCOUT : in STD_LOGIC_VECTOR ( 9 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_crc_checker : entity is "crc_checker";
 end design_1_onsemi_vita_cam_0_0_crc_checker;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_crc_checker is
@@ -72865,8 +72825,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_datadeser is
     \alignstate_reg[3]_i_9_0\ : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_datadeser : entity is "iserdes_datadeser";
 end design_1_onsemi_vita_cam_0_0_iserdes_datadeser;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_datadeser is
@@ -75312,8 +75270,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_fifo_rst is
     rd_en : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_fifo_rst : entity is "xpm_fifo_rst";
 end design_1_onsemi_vita_cam_0_0_xpm_fifo_rst;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_xpm_fifo_rst is
@@ -76366,8 +76322,6 @@ entity design_1_onsemi_vita_cam_0_0_iserdes_interface is
     \axi_rdata_reg[24]_1\ : in STD_LOGIC;
     \GenCntr_reg[9]\ : in STD_LOGIC_VECTOR ( 9 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_iserdes_interface : entity is "iserdes_interface";
 end design_1_onsemi_vita_cam_0_0_iserdes_interface;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_iserdes_interface is
@@ -76820,8 +76774,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_fifo_base is
   attribute FULL_RESET_VALUE of design_1_onsemi_vita_cam_0_0_xpm_fifo_base : entity is 0;
   attribute FULL_RST_VAL : string;
   attribute FULL_RST_VAL of design_1_onsemi_vita_cam_0_0_xpm_fifo_base : entity is "1'b0";
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_fifo_base : entity is "xpm_fifo_base";
   attribute PE_THRESH_ADJ : integer;
   attribute PE_THRESH_ADJ of design_1_onsemi_vita_cam_0_0_xpm_fifo_base : entity is 6;
   attribute PE_THRESH_MAX : integer;
@@ -79232,8 +79184,6 @@ entity design_1_onsemi_vita_cam_0_0_xpm_fifo_async is
   attribute FIFO_WRITE_DEPTH of design_1_onsemi_vita_cam_0_0_xpm_fifo_async : entity is 16;
   attribute FULL_RESET_VALUE : integer;
   attribute FULL_RESET_VALUE of design_1_onsemi_vita_cam_0_0_xpm_fifo_async : entity is 0;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_xpm_fifo_async : entity is "xpm_fifo_async";
   attribute PROG_EMPTY_THRESH : integer;
   attribute PROG_EMPTY_THRESH of design_1_onsemi_vita_cam_0_0_xpm_fifo_async : entity is 8;
   attribute PROG_FULL_THRESH : integer;
@@ -79689,8 +79639,6 @@ entity design_1_onsemi_vita_cam_0_0_afifo_64i_16o is
     clk : in STD_LOGIC;
     rd_en : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_afifo_64i_16o : entity is "afifo_64i_16o";
 end design_1_onsemi_vita_cam_0_0_afifo_64i_16o;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_afifo_64i_16o is
@@ -79835,8 +79783,6 @@ entity design_1_onsemi_vita_cam_0_0_pulse_regen is
     clk : in STD_LOGIC;
     VBlank_s_reg : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_pulse_regen : entity is "pulse_regen";
 end design_1_onsemi_vita_cam_0_0_pulse_regen;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_pulse_regen is
@@ -80084,8 +80030,6 @@ entity design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core is
     \TriggerCntr_reg[31]_4\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
     \FPScounter_reg[31]\ : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core : entity is "onsemi_vita_cam_core";
 end design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_core is
@@ -81268,8 +81212,6 @@ entity design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI is
     s00_axi_wvalid : in STD_LOGIC;
     s00_axi_awvalid : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI : entity is "onsemi_vita_cam_v3_1_S00_AXI";
 end design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1_S00_AXI is
@@ -102505,8 +102447,6 @@ entity design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1 is
     s00_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axi_araddr : in STD_LOGIC_VECTOR ( 5 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1 : entity is "onsemi_vita_cam_v3_1";
 end design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1;
 
 architecture STRUCTURE of design_1_onsemi_vita_cam_0_0_onsemi_vita_cam_v3_1 is
