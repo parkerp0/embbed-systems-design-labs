@@ -204,13 +204,13 @@ void camera_loop(camera_config_t *config) {
 		zoom();
 		int X = Xpad/2;
 		int Y = Ypad/2;
-		int Xoff = 0;
+		int Xoff = Xpad/2;
 		uint8_t yTemp,chroma;
 		if(zoomFactor){
 			for(i = 0; i < topRight + 1; i ++){
 				if(((i % 1920) % Xinterpol== 0 || (i-1 % 1920) % Xinterpol == 0)   && ((i/1920) % Yinterpol == 0 || ((i/1920) + 1) % Yinterpol == 0)){//double interpol
-					yTemp = ((pS2MM_Mem[X + 1 + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[X + (1920 * (Y))] & 0x00FF))/4;
-					chroma = (((pS2MM_Mem[X + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[X + (1920 * (Y))] & 0xFF00))/4) >> 8;
+					yTemp = ((pS2MM_Mem[Xoff + 1 + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[Xoff + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[Xoff + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[Xoff + 1 + (1920 * (Y+1))] & 0x00FF))/4;
+					chroma = (((pS2MM_Mem[Xoff +  (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[Xoff + (1920 * (Y))] & 0xFF00) + (pS2MM_Mem[Xoff + 1 + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[Xoff + 1 + (1920 * (Y))] & 0xFF00))/4) >> 8;
 					pMM2S_Mem[i] = (chroma << 8) | yTemp;
 				}else if((i % 1920) % Xinterpol == 0){//vertical interpol 1
 					yTemp = ((pS2MM_Mem[X + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X - 2 + (1920 * Y)] & 0x00FF))/2;
@@ -220,15 +220,17 @@ void camera_loop(camera_config_t *config) {
 					yTemp = ((pS2MM_Mem[X + 1 + (1920 * Y)] & 0x00FF) + (pS2MM_Mem[X - 1 + (1920 * Y)] & 0x00FF))/2;
 					chroma = (((pS2MM_Mem[X + 1 + (1920 * Y)] & 0xFF00) + (pS2MM_Mem[X - 1 + (1920 * (Y))] & 0xFF00))/2) >> 8;
 					pMM2S_Mem[i] = (chroma << 8) | yTemp;
-				}else if((i/1080) % Yinterpol == 0 && ((i/1080) + 1) % Yinterpol == 0){//horizontal interpol
-//					yTemp = ((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0x00FF))/2;
-//					chroma = (((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0xFF00))/2) >> 8;
-					yTemp = pS2MM_Mem[Xoff - X + (1920 * Y)] & 0x00FF;
-					chroma = (pS2MM_Mem[Xoff - X + (1920 * Y)] & 0xFF00) >> 8;
+				}else if((i/1920) % Yinterpol == 0 || ((i/1920) + 1) % Yinterpol == 0){//lower case horizontal
+					yTemp = ((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0x00FF) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0x00FF))/2;
+					chroma = (((pS2MM_Mem[ Xoff + (1920 * (Y+1))] & 0xFF00) + (pS2MM_Mem[ Xoff + (1920 * (Y))] & 0xFF00))/2) >> 8;
+					//pMM2S_Mem[i] = pS2MM_Mem[Xoff + (1920 * Y)];
 					pMM2S_Mem[i] = (chroma << 8) | yTemp;
 					Xoff++;
-				}else{//main position
-					Xoff = 0;
+					if (Xoff > 1919-(Xpad/2)) {
+						Xoff = Xpad/2;
+					}
+				}else{//original pixels
+					Xoff = Xpad/2;
 					pMM2S_Mem[i] = pS2MM_Mem[X + (1920 * Y)];
 					if(X == (1919-(Xpad/2))){
 						X=Xpad/2;
