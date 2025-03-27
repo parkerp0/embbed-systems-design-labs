@@ -1,0 +1,35 @@
+15:29:58 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\sw\MP-3\fsbl2\temp_xsdb_launch_script.tcl
+15:29:58 INFO  : Registering command handlers for Vitis TCF services
+15:30:00 INFO  : Platform repository initialization has completed.
+15:30:00 INFO  : XSCT server has started successfully.
+15:30:01 INFO  : Successfully done setting XSCT server connection channel  
+15:30:01 INFO  : plnx-install-location is set to ''
+15:30:01 INFO  : Successfully done query RDI_DATADIR 
+15:30:01 INFO  : Successfully done setting workspace for the tool. 
+15:33:17 INFO  : Result from executing command 'getProjects': color_pipeline
+15:33:17 INFO  : Result from executing command 'getPlatforms': 
+15:33:21 INFO  : Platform 'color_pipeline' is added to custom repositories.
+15:33:48 INFO  : Platform 'color_pipeline' is added to custom repositories.
+15:36:20 INFO  : Saving repository preferences.
+15:36:21 INFO  : Reading in cores from local repositories: 
+		 U:\cpre488\Labs\sw\MP-2\ip_repo_sw
+15:36:22 INFO  : Cleaning BSP projects in the workspace.
+15:36:23 INFO  : Saving repository preferences.
+15:36:37 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+15:36:42 INFO  : (SwPlatform)  Successfully done add_library 
+15:36:42 INFO  : (SwPlatform)  Successfully done add_library 
+15:36:44 INFO  : (SwPlatform)  Successfully done add_library 
+15:37:03 INFO  : (SwPlatform)  Successfully done add_library 
+15:37:12 INFO  : (SwPlatform) Successfully done update_mss 
+15:37:14 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+15:39:36 ERROR : Failed to openhw "U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/export/color_pipeline/hw/design_1_wrapper.xsa"
+Reason: ERROR: [Common 17-39] 'hsi::open_hw_design' failed due to earlier errors.
+
+15:43:11 INFO  : Result from executing command 'getProjects': color_pipeline
+15:43:11 INFO  : Result from executing command 'getPlatforms': color_pipeline|U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/export/color_pipeline/color_pipeline.xpfm
+15:43:12 INFO  : Checking for BSP changes to sync application flags for project 'MP-3_1'...
+15:43:19 INFO  : Updating application flags with new BSP settings...
+15:43:20 INFO  : Successfully updated application flags for project MP-3_1.
+15:46:25 INFO  : Checking for BSP changes to sync application flags for project 'MP-3_1'...
+15:47:45 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+15:47:45 INFO  : No changes in MSS file content so sources will not be generated.

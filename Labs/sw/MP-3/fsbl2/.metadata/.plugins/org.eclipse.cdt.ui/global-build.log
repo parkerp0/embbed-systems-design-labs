@@ -1,0 +1,30 @@
+Nothing to build in platform 'color_pipeline'
+
+15:46:25 **** Incremental Build of configuration Debug for project MP-3_1 ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building target: MP-3_1.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/export/color_pipeline/sw/color_pipeline/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3_1.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_frame_buffer.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
+c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: MP-3_1.elf section `.text' will not fit in region `ps7_ram_0_S_AXI_BASEADDR'
+c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: address 0x48000 of MP-3_1.elf section `.mmu_tbl' is not within region `ps7_ram_0_S_AXI_BASEADDR'
+c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: address 0x48000 of MP-3_1.elf section `.mmu_tbl' is not within region `ps7_ram_0_S_AXI_BASEADDR'
+c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: region `ps7_ram_0_S_AXI_BASEADDR' overflowed by 133246304 bytes
+collect2.exe: error: ld returned 1 exit status
+'Finished building target: MP-3_1.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size MP-3_1.elf  |tee "MP-3_1.elf.size"
+arm-none-eabi-size: 'MP-3_1.elf': No such file
+'Finished building: MP-3_1.elf.size'
+' '
+15:46:31 **** Build of configuration Debug for project MP-3_1_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 62562 U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/export/color_pipeline/color_pipeline.xpfm domain_ps7_cortexa9_0 U:/cpre488/Labs/sw/MP-3/fsbl2/MP-3_1_system/Debug/system.bif
+sdcard_gen --xpfm U:/cpre488/Labs/sw/MP-3/fsbl2/color_pipeline/export/color_pipeline/color_pipeline.xpfm --sys_config color_pipeline --bif U:/cpre488/Labs/sw/MP-3/fsbl2/MP-3_1_system/Debug/system.bif --bitstream U:/cpre488/Labs/sw/MP-3/fsbl2/MP-3_1/_ide/bitstream/design_1_wrapper.bit --elf U:/cpre488/Labs/sw/MP-3/fsbl2/MP-3_1/Debug/MP-3_1.elf,ps7_cortexa9_0
+ELF does not exist: U:/cpre488/Labs/sw/MP-3/fsbl2/MP-3_1/Debug/MP-3_1.elf
+make: *** [makefile:39: package] Error 1
