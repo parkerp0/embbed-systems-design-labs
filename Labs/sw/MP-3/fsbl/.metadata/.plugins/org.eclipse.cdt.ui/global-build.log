@@ -1,0 +1,60 @@
+Nothing to build in platform 'design_1_wrapper'
+
+15:32:53 **** Incremental Build of configuration Debug for project MP-3 ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building file: ../src/camera_app.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/camera_app.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/camera_app.d" -MT"src/camera_app.o" -o "src/camera_app.o" "../src/camera_app.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/camera_app.c: In function 'camera_loop':
+../src/camera_app.c:125:9: warning: unused variable 'j' [-Wunused-variable]
+  125 |  int i, j;
+      |         ^
+../src/camera_app.c:125:6: warning: unused variable 'i' [-Wunused-variable]
+  125 |  int i, j;
+      |      ^
+'Finished building: ../src/camera_app.c'
+' '
+'Building target: MP-3.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_frame_buffer.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
+'Finished building target: MP-3.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size MP-3.elf  |tee "MP-3.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+ 118976	  13280	  78856	 211112	  338a8	MP-3.elf
+'Finished building: MP-3.elf.size'
+' '

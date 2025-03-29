@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item value="" key="MP-3-bmmFile"/>
+	<item value="Local" key="MP-3-target"/>
+	<item value="{&quot;cables&quot;:[{&quot;name&quot;:&quot;Digilent Zed 210248B9DB51&quot;,&quot;indexContextMap&quot;:{&quot;2&quot;:&quot;jsn-Zed-210248B9DB51-4ba00477-0&quot;,&quot;3&quot;:&quot;jsn-Zed-210248B9DB51-23727093-0&quot;}}]}" key="devices_info_Local"/>
+	<item value="false" key="MP-3-partial_bit"/>
+	<item value="false" key="MP-3-skip_rev_check"/>
+	<item value="MP-3" key="programfpga.sdxproject"/>
+	<item value="Auto Detect" key="MP-3-device"/>
+	<item value="_ide/bitstream/design_1_wrapper.bit" key="MP-3-bitFile"/>
+</section>

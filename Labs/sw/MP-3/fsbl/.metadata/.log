@@ -1,0 +1,829 @@
+!SESSION 2025-03-29 13:23:19.105 -----------------------------------------------
+eclipse.buildId=2020.1
+java.version=9.0.4
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+This is a continuation of log file U:\cpre488\Labs\sw\MP-3\fsbl\.metadata\.bak_0.log
+Created Time: 2025-03-29 15:26:19.160
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.164
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.181
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.188
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.197
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.202
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.218
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.224
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.235
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.242
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.261
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.267
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.278
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.284
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.300
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.305
+!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.321
+!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.330
+!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.337
+!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.346
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.363
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.370
+!MESSAGE XSCT Command: [rst -system], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.439
+!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:19.446
+!MESSAGE XSCT Command: [after 3000], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.464
+!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.479
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.489
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.495
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.514
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.520
+!MESSAGE XSCT Command: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.547
+!MESSAGE XSCT command with result: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:22.556
+!MESSAGE XSCT Command: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.931
+!MESSAGE XSCT command with result: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.949
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.961
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.965
+!MESSAGE XSCT Command: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.988
+!MESSAGE XSCT command with result: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Result: [null, design_1_wrapper_8]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.992
+!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.995
+!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:24.998
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.006
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.009
+!MESSAGE XSCT Command: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.032
+!MESSAGE XSCT command with result: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.035
+!MESSAGE XSCT Command: [ps7_init], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.256
+!MESSAGE XSCT command with result: [ps7_init], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.260
+!MESSAGE XSCT Command: [ps7_post_config], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.266
+!MESSAGE XSCT command with result: [ps7_post_config], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.269
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.277
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.281
+!MESSAGE XSCT Command: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.595
+!MESSAGE XSCT command with result: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.598
+!MESSAGE XSCT Command: [configparams force-mem-access 0], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.652
+!MESSAGE XSCT command with result: [configparams force-mem-access 0], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.697
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.716
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.719
+!MESSAGE XSCT Command: [con], Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:25.743
+!MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-29: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.723
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.752
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.754
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.763
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:26:56.765
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper_1\export\design_1_wrapper_1\sw\design_1_wrapper_1\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.768
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:26:56.774
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-10: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:31.977
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:32.016
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:32.018
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:32.029
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:27:32.031
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper_1\export\design_1_wrapper_1\sw\design_1_wrapper_1\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:32.033
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:32.039
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:43.091
+!MESSAGE XSCT Command: [disconnect tcfchan#22], Thread: Thread-2012
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:43.097
+!MESSAGE XSCT command with result: [disconnect tcfchan#22], Result: [null, ]. Thread: Thread-2012
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.132
+!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.140
+!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#23]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.146
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.157
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.162
+!MESSAGE XSCT Command: [version -server], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.167
+!MESSAGE XSCT command with result: [version -server], Result: [null, 2020.1]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.171
+!MESSAGE XSCT Command: [version], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.176
+!MESSAGE XSCT command with result: [version], Result: [null, xsct 2020.1
+SW Build 2902540 on Wed May 27 19:54:49 MDT 2020
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.181
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.190
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.194
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.209
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.213
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.221
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.226
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.240
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.245
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.253
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.258
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.271
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.276
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.283
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.287
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.301
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.307
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.315
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.319
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.332
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.337
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.345
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.350
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.364
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.368
+!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.383
+!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.389
+!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.395
+!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.400
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.412
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.416
+!MESSAGE XSCT Command: [rst -system], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.493
+!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:44.498
+!MESSAGE XSCT Command: [after 3000], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.509
+!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.524
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.534
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.539
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.554
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.561
+!MESSAGE XSCT Command: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.586
+!MESSAGE XSCT command with result: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:47.591
+!MESSAGE XSCT Command: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:49.974
+!MESSAGE XSCT command with result: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:49.993
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.005
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.010
+!MESSAGE XSCT Command: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.058
+!MESSAGE XSCT command with result: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Result: [null, design_1_wrapper_8]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.064
+!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.070
+!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.075
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.084
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.088
+!MESSAGE XSCT Command: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.122
+!MESSAGE XSCT command with result: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.128
+!MESSAGE XSCT Command: [ps7_init], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.382
+!MESSAGE XSCT command with result: [ps7_init], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.388
+!MESSAGE XSCT Command: [ps7_post_config], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.397
+!MESSAGE XSCT command with result: [ps7_post_config], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.403
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.425
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.430
+!MESSAGE XSCT Command: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.789
+!MESSAGE XSCT command with result: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.794
+!MESSAGE XSCT Command: [configparams force-mem-access 0], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.847
+!MESSAGE XSCT command with result: [configparams force-mem-access 0], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.880
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.889
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.894
+!MESSAGE XSCT Command: [con], Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:27:50.914
+!MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-19: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.781
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.829
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.833
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.840
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:28:54.843
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper_1\export\design_1_wrapper_1\sw\design_1_wrapper_1\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.848
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:28:54.854
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.907
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.934
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.938
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.945
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:29:11.949
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper_1\export\design_1_wrapper_1\sw\design_1_wrapper_1\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.955
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:11.961
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.626
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.666
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.670
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.689
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:29:34.694
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper_1\export\design_1_wrapper_1\sw\design_1_wrapper_1\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.699
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:34.709
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/sw/design_1_wrapper_1/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-21: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:41.952
+!MESSAGE XSCT Command: [disconnect tcfchan#23], Thread: Thread-2094
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:41.957
+!MESSAGE XSCT command with result: [disconnect tcfchan#23], Result: [null, ]. Thread: Thread-2094
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.017
+!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.031
+!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#24]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.051
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.089
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.096
+!MESSAGE XSCT Command: [version -server], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.105
+!MESSAGE XSCT command with result: [version -server], Result: [null, 2020.1]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.112
+!MESSAGE XSCT Command: [version], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.120
+!MESSAGE XSCT command with result: [version], Result: [null, xsct 2020.1
+SW Build 2902540 on Wed May 27 19:54:49 MDT 2020
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.138
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.171
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.180
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.199
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.206
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.233
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.262
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.280
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.288
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.310
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.317
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.351
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.358
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.369
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.375
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.401
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.411
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.449
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.457
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.493
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.504
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.538
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.545
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.565
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.584
+!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.623
+!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Digilent Zed 210248B9DB51" && level == 0}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.631
+!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.640
+!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.648
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.673
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.683
+!MESSAGE XSCT Command: [rst -system], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.802
+!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:43.810
+!MESSAGE XSCT Command: [after 3000], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.828
+!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.847
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.857
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Digilent Zed 210248B9DB51]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.864
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.884
+!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==1}], Result: [null,      2  arm_dap (idcode 4ba00477 irlen 4)
+     3  xc7z020 (idcode 23727093 irlen 6 fpga)]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.893
+!MESSAGE XSCT Command: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.927
+!MESSAGE XSCT command with result: [targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DB51" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DB51-23727093-0"}], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:46.935
+!MESSAGE XSCT Command: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.322
+!MESSAGE XSCT command with result: [fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/bitstream/design_1_wrapper.bit], Result: [null, ]. Thread: ModalContext
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.341
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.354
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.361
+!MESSAGE XSCT Command: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.417
+!MESSAGE XSCT command with result: [loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper_1/export/design_1_wrapper_1/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs], Result: [null, design_1_wrapper_8]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.424
+!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.432
+!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.440
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.451
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.458
+!MESSAGE XSCT Command: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.497
+!MESSAGE XSCT command with result: [source U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/_ide/psinit/ps7_init.tcl], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.504
+!MESSAGE XSCT Command: [ps7_init], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.748
+!MESSAGE XSCT command with result: [ps7_init], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.755
+!MESSAGE XSCT Command: [ps7_post_config], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.775
+!MESSAGE XSCT command with result: [ps7_post_config], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.782
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.793
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:49.800
+!MESSAGE XSCT Command: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.144
+!MESSAGE XSCT command with result: [dow U:/cpre488/Labs/sw/MP-3/fsbl/pleasework/Debug/pleasework.elf], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.151
+!MESSAGE XSCT Command: [configparams force-mem-access 0], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.200
+!MESSAGE XSCT command with result: [configparams force-mem-access 0], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.263
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A9*#0"}], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.279
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A9*#0"}], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.287
+!MESSAGE XSCT Command: [con], Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:29:50.319
+!MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-23: Launching Debugger_pleasework-Default
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.156
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.212
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.216
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.235
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:32:28.239
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper\export\design_1_wrapper\sw\design_1_wrapper\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.244
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:28.255
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-31: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.150
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss ], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.199
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.204
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.211
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.2",
+}]. Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2025-03-29 15:32:53.215
+!MESSAGE Generating MD5 hash for file: U:\cpre488\Labs\sw\MP-3\fsbl\design_1_wrapper\export\design_1_wrapper\sw\design_1_wrapper\domain_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.220
+!MESSAGE XSCT Command: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Thread: Worker-30: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2025-03-29 15:32:53.227
+!MESSAGE XSCT command with result: [::hsi::utils::closesw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-30: Build Project
+
+!ENTRY org.eclipse.core.resources 4 1 2025-03-29 15:34:26.024
+!MESSAGE Problems occurred refreshing resources
+!SUBENTRY 1 org.eclipse.core.resources 4 1 2025-03-29 15:34:26.024
+!MESSAGE Problem finding next change, code: 995
