@@ -1,24 +1,853 @@
-15:15:53 **** Incremental Build of configuration Debug for project MP-3 ****
+12:01:07 **** Incremental Build of configuration Debug for project MP-3 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
 ' '
 make --no-print-directory main-build
-'Building target: MP-3.elf'
-'Invoking: ARM v7 gcc linker'
-arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_frame_buffer.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
-c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: MP-3.elf section `.text' will not fit in region `ps7_ram_0_S_AXI_BASEADDR'
-c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: address 0x48000 of MP-3.elf section `.mmu_tbl' is not within region `ps7_ram_0_S_AXI_BASEADDR'
-c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: address 0x48000 of MP-3.elf section `.mmu_tbl' is not within region `ps7_ram_0_S_AXI_BASEADDR'
-c:/xilinx/vitis/2020.1/gnu/aarch32/nt/gcc-arm-none-eabi/x86_64-oesdk-mingw32/usr/bin/arm-xilinx-eabi/../../libexec/arm-xilinx-eabi/gcc/arm-xilinx-eabi/9.2.0/real-ld.exe: region `ps7_ram_0_S_AXI_BASEADDR' overflowed by 133246304 bytes
-collect2.exe: error: ld returned 1 exit status
-'Finished building target: MP-3.elf'
+'Building file: ../src/camera_app.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/camera_app.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/camera_app.d" -MT"src/camera_app.o" -o "src/camera_app.o" "../src/camera_app.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/camera_app.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.c:19:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/camera_app.c:19:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+../src/camera_app.c: In function 'camera_loop':
+../src/camera_app.c:132:12: warning: implicit declaration of function 'XAxiVdma_ReadReg'; did you mean 'XVtc_ReadReg'? [-Wimplicit-function-declaration]
+  132 |  parkptr = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET);
+      |            ^~~~~~~~~~~~~~~~
+      |            XVtc_ReadReg
+../src/camera_app.c:132:46: error: request for member 'BaseAddr' in something not a structure or union
+  132 |  parkptr = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET);
+      |                                              ^
+../src/camera_app.c:132:57: error: 'XAXIVDMA_PARKPTR_OFFSET' undeclared (first use in this function)
+  132 |  parkptr = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET);
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:132:57: note: each undeclared identifier is reported only once for each function it appears in
+../src/camera_app.c:133:14: error: 'XAXIVDMA_PARKPTR_READREF_MASK' undeclared (first use in this function)
+  133 |  parkptr &= ~XAXIVDMA_PARKPTR_READREF_MASK;
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:134:14: error: 'XAXIVDMA_PARKPTR_WRTREF_MASK' undeclared (first use in this function)
+  134 |  parkptr &= ~XAXIVDMA_PARKPTR_WRTREF_MASK;
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:136:2: warning: implicit declaration of function 'XAxiVdma_WriteReg'; did you mean 'XVtc_WriteReg'? [-Wimplicit-function-declaration]
+  136 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET, parkptr);
+      |  ^~~~~~~~~~~~~~~~~
+      |  XVtc_WriteReg
+../src/camera_app.c:136:37: error: request for member 'BaseAddr' in something not a structure or union
+  136 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET, parkptr);
+      |                                     ^
+../src/camera_app.c:140:54: error: request for member 'BaseAddr' in something not a structure or union
+  140 |  vdma_MM2S_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                      ^
+../src/camera_app.c:140:65: error: 'XAXIVDMA_TX_OFFSET' undeclared (first use in this function)
+  140 |  vdma_MM2S_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                                 ^~~~~~~~~~~~~~~~~~
+../src/camera_app.c:140:84: error: 'XAXIVDMA_CR_OFFSET' undeclared (first use in this function)
+  140 |  vdma_MM2S_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                                                    ^~~~~~~~~~~~~~~~~~
+../src/camera_app.c:141:37: error: request for member 'BaseAddr' in something not a structure or union
+  141 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET, vdma_MM2S_DMACR & ~XAXIVDMA_CR_TAIL_EN_MASK);
+      |                                     ^
+../src/camera_app.c:141:106: error: 'XAXIVDMA_CR_TAIL_EN_MASK' undeclared (first use in this function)
+  141 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET, vdma_MM2S_DMACR & ~XAXIVDMA_CR_TAIL_EN_MASK);
+      |                                                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:142:54: error: request for member 'BaseAddr' in something not a structure or union
+  142 |  vdma_S2MM_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_RX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                      ^
+../src/camera_app.c:142:65: error: 'XAXIVDMA_RX_OFFSET' undeclared (first use in this function)
+  142 |  vdma_S2MM_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_RX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                                 ^~~~~~~~~~~~~~~~~~
+../src/camera_app.c:143:37: error: request for member 'BaseAddr' in something not a structure or union
+  143 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_RX_OFFSET+XAXIVDMA_CR_OFFSET, vdma_S2MM_DMACR & ~XAXIVDMA_CR_TAIL_EN_MASK);
+      |                                     ^
+../src/camera_app.c:147:59: error: request for member 'BaseAddr' in something not a structure or union
+  147 |  pS2MM_Mem = (Xuint16 *)XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_S2MM_ADDR_OFFSET+XAXIVDMA_START_ADDR_OFFSET);
+      |                                                           ^
+../src/camera_app.c:147:70: error: 'XAXIVDMA_S2MM_ADDR_OFFSET' undeclared (first use in this function)
+  147 |  pS2MM_Mem = (Xuint16 *)XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_S2MM_ADDR_OFFSET+XAXIVDMA_START_ADDR_OFFSET);
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:147:96: error: 'XAXIVDMA_START_ADDR_OFFSET' undeclared (first use in this function)
+  147 |  pS2MM_Mem = (Xuint16 *)XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_S2MM_ADDR_OFFSET+XAXIVDMA_START_ADDR_OFFSET);
+      |                                                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:148:59: error: request for member 'BaseAddr' in something not a structure or union
+  148 |  pMM2S_Mem = (Xuint16 *)XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_MM2S_ADDR_OFFSET+XAXIVDMA_START_ADDR_OFFSET+4);
+      |                                                           ^
+../src/camera_app.c:148:70: error: 'XAXIVDMA_MM2S_ADDR_OFFSET' undeclared (first use in this function)
+  148 |  pMM2S_Mem = (Xuint16 *)XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_MM2S_ADDR_OFFSET+XAXIVDMA_START_ADDR_OFFSET+4);
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+../src/camera_app.c:206:54: error: request for member 'BaseAddr' in something not a structure or union
+  206 |  vdma_MM2S_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                      ^
+../src/camera_app.c:207:37: error: request for member 'BaseAddr' in something not a structure or union
+  207 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_TX_OFFSET+XAXIVDMA_CR_OFFSET, vdma_MM2S_DMACR | XAXIVDMA_CR_TAIL_EN_MASK);
+      |                                     ^
+../src/camera_app.c:208:54: error: request for member 'BaseAddr' in something not a structure or union
+  208 |  vdma_S2MM_DMACR = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_RX_OFFSET+XAXIVDMA_CR_OFFSET);
+      |                                                      ^
+../src/camera_app.c:209:37: error: request for member 'BaseAddr' in something not a structure or union
+  209 |  XAxiVdma_WriteReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_RX_OFFSET+XAXIVDMA_CR_OFFSET, vdma_S2MM_DMACR | XAXIVDMA_CR_TAIL_EN_MASK);
+      |                                     ^
+../src/camera_app.c:214:2: warning: implicit declaration of function 'sleep' [-Wimplicit-function-declaration]
+  214 |  sleep(5);
+      |  ^~~~~
+'Finished building: ../src/camera_app.c'
 ' '
-'Invoking: ARM v7 Print Size'
-arm-none-eabi-size MP-3.elf  |tee "MP-3.elf.size"
-arm-none-eabi-size: 'MP-3.elf': No such file
-'Finished building: MP-3.elf.size'
+'Building file: ../src/fmc_imageon_utils.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/fmc_imageon_utils.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fmc_imageon_utils.d" -MT"src/fmc_imageon_utils.o" -o "src/fmc_imageon_utils.o" "../src/fmc_imageon_utils.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/fmc_imageon_utils.c:18:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/fmc_imageon_utils.c:18:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+../src/fmc_imageon_utils.c: In function 'fmc_imageon_enable':
+../src/fmc_imageon_utils.c:44:7: warning: implicit declaration of function 'exit' [-Wimplicit-function-declaration]
+   44 |       exit(1);
+      |       ^~~~
+../src/fmc_imageon_utils.c:44:7: warning: incompatible implicit declaration of built-in function 'exit'
+../src/fmc_imageon_utils.c:20:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   19 | #include "xil_cache.h"
+  +++ |+#include <stdlib.h>
+   20 | 
+../src/fmc_imageon_utils.c:54:8: warning: incompatible implicit declaration of built-in function 'exit'
+   54 |        exit(1);
+      |        ^~~~
+../src/fmc_imageon_utils.c:54:8: note: include '<stdlib.h>' or provide a declaration of 'exit'
+../src/fmc_imageon_utils.c:62:7: warning: incompatible implicit declaration of built-in function 'exit'
+   62 |       exit(1);
+      |       ^~~~
+../src/fmc_imageon_utils.c:62:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+../src/fmc_imageon_utils.c:122:7: warning: incompatible implicit declaration of built-in function 'exit'
+  122 |       exit(0);
+      |       ^~~~
+../src/fmc_imageon_utils.c:122:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+../src/fmc_imageon_utils.c:162:4: warning: implicit declaration of function 'vfb_common_init' [-Wimplicit-function-declaration]
+  162 |    vfb_common_init(
+      |    ^~~~~~~~~~~~~~~
+../src/fmc_imageon_utils.c:166:4: warning: implicit declaration of function 'vfb_tx_init'; did you mean 'vdet_init'? [-Wimplicit-function-declaration]
+  166 |    vfb_tx_init(
+      |    ^~~~~~~~~~~
+      |    vdet_init
+../src/fmc_imageon_utils.c:183:4: warning: implicit declaration of function 'vfb_rx_init' [-Wimplicit-function-declaration]
+  183 |    vfb_rx_init(
+      |    ^~~~~~~~~~~
+../src/fmc_imageon_utils.c:218:4: warning: implicit declaration of function 'vfb_dump_registers' [-Wimplicit-function-declaration]
+  218 |    vfb_dump_registers( &(config->vdma_hdmi) );
+      |    ^~~~~~~~~~~~~~~~~~
+../src/fmc_imageon_utils.c:219:9: warning: implicit declaration of function 'vfb_check_errors' [-Wimplicit-function-declaration]
+  219 |    if ( vfb_check_errors( &(config->vdma_hdmi), 1/*clear errors, if any*/ ) ) {
+      |         ^~~~~~~~~~~~~~~~
+../src/fmc_imageon_utils.c: In function 'fmc_imageon_disable_tpg':
+../src/fmc_imageon_utils.c:297:37: warning: initialization of 'volatile unsigned int *' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  297 |    volatile unsigned int *TPG_CR  = config->uBaseAddr_TPG_PatternGenerator + 0;    // TPG Control
+      |                                     ^~~~~~
+../src/fmc_imageon_utils.c: In function 'fmc_imageon_enable_vita':
+../src/fmc_imageon_utils.c:319:4: warning: implicit declaration of function 'sleep' [-Wimplicit-function-declaration]
+  319 |    sleep(1);
+      |    ^~~~~
+../src/fmc_imageon_utils.c: In function 'reset_dcms':
+../src/fmc_imageon_utils.c:474:5: warning: implicit declaration of function 'usleep' [-Wimplicit-function-declaration]
+  474 |     usleep(200000);
+      |     ^~~~~~
+'Finished building: ../src/fmc_imageon_utils.c'
+' '
+'Building file: ../src/fsbl_hooks.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/fsbl_hooks.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fsbl_hooks.d" -MT"src/fsbl_hooks.o" -o "src/fsbl_hooks.o" "../src/fsbl_hooks.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/fsbl_hooks.c:31:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/fsbl_hooks.c:31:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+'Finished building: ../src/fsbl_hooks.c'
+' '
+'Building file: ../src/video_detector.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/video_detector.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_detector.d" -MT"src/video_detector.o" -o "src/video_detector.o" "../src/video_detector.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/video_detector.c:19:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/video_detector.c:19:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+../src/video_detector.c: In function 'vdet_init':
+../src/video_detector.c:117:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  117 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_detector.c:116:10: warning: unused variable 'Height' [-Wunused-variable]
+  116 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_detector.c:115:10: warning: unused variable 'Width' [-Wunused-variable]
+  115 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_detector.c: In function 'vdet_detect':
+../src/video_detector.c:172:2: warning: implicit declaration of function 'usleep' [-Wimplicit-function-declaration]
+  172 |  usleep(100000);
+      |  ^~~~~~
+../src/video_detector.c:169:20: warning: unused variable 'SourceSelect' [-Wunused-variable]
+  169 |  XVtc_SourceSelect SourceSelect; /* Source Selection configuration */
+      |                    ^~~~~~~~~~~~
+../src/video_detector.c:168:16: warning: unused variable 'Polarity' [-Wunused-variable]
+  168 |  XVtc_Polarity Polarity;  /* Polarity configuration */
+      |                ^~~~~~~~
+../src/video_detector.c: In function 'vdet_config':
+'Finished building: ../src/video_detector.c'
+../src/video_detector.c:227:6: warning: unused variable 'Status' [-Wunused-variable]
+  227 |  int Status;
+      |      ^~~~~~
+' '
+'Building file: ../src/video_frame_buffer.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/video_frame_buffer.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_frame_buffer.d" -MT"src/video_frame_buffer.o" -o "src/video_frame_buffer.o" "../src/video_frame_buffer.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_frame_buffer.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_frame_buffer.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_frame_buffer.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_frame_buffer.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_frame_buffer.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/video_frame_buffer.c:19:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/video_frame_buffer.c:19:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+../src/video_frame_buffer.c:25:37: error: unknown type name 'XAxiVdma'
+   25 | int vfb_common_init( u16 uDeviceId, XAxiVdma *pAxiVdma )
+      |                                     ^~~~~~~~
+../src/video_frame_buffer.c:48:18: error: unknown type name 'XAxiVdma'
+   48 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:48:38: error: unknown type name 'XAxiVdma_DmaSetup'
+   48 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/video_frame_buffer.c:75:18: error: unknown type name 'XAxiVdma'
+   75 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:75:38: error: unknown type name 'XAxiVdma_DmaSetup'
+   75 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/video_frame_buffer.c:112:18: error: unknown type name 'XAxiVdma'
+  112 | int vfb_rx_setup(XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:112:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  112 | int vfb_rx_setup(XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/video_frame_buffer.c:181:18: error: unknown type name 'XAxiVdma'
+  181 | int vfb_tx_setup(XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:181:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  181 | int vfb_tx_setup(XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames )
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/video_frame_buffer.c:250:18: error: unknown type name 'XAxiVdma'
+  250 | int vfb_rx_start(XAxiVdma *pAxiVdma)
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:265:18: error: unknown type name 'XAxiVdma'
+  265 | int vfb_tx_start(XAxiVdma *pAxiVdma)
+      |                  ^~~~~~~~
+../src/video_frame_buffer.c:280:17: error: unknown type name 'XAxiVdma'
+  280 | int vfb_rx_stop(XAxiVdma *pAxiVdma)
+      |                 ^~~~~~~~
+../src/video_frame_buffer.c:288:17: error: unknown type name 'XAxiVdma'
+  288 | int vfb_tx_stop(XAxiVdma *pAxiVdma)
+      |                 ^~~~~~~~
+../src/video_frame_buffer.c:297:24: error: unknown type name 'XAxiVdma'
+  297 | int vfb_dump_registers(XAxiVdma *pAxiVdma)
+      |                        ^~~~~~~~
+../src/video_frame_buffer.c:331:22: error: unknown type name 'XAxiVdma'
+  331 | int vfb_check_errors(XAxiVdma *pAxiVdma, u8 bClearErrors )
+      |                      ^~~~~~~~
+'Finished building: ../src/video_frame_buffer.c'
+' '
+'Building file: ../src/video_generator.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/video_generator.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_generator.d" -MT"src/video_generator.o" -o "src/video_generator.o" "../src/video_generator.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/video_generator.c:19:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/video_generator.c:19:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+../src/video_generator.c: In function 'vgen_init':
+../src/video_generator.c:138:2: warning: implicit declaration of function 'sleep' [-Wimplicit-function-declaration]
+  138 |  sleep(1);
+      |  ^~~~~
+../src/video_generator.c:118:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  118 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_generator.c:117:10: warning: unused variable 'Height' [-Wunused-variable]
+  117 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_generator.c:116:10: warning: unused variable 'Width' [-Wunused-variable]
+  116 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_generator.c: In function 'vgen_config':
+../src/video_generator.c:169:6: warning: unused variable 'Status' [-Wunused-variable]
+  169 |  int Status;
+      |      ^~~~~~
+'Finished building: ../src/video_generator.c'
+' '
+'Building file: ../src/video_resolution.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/video_resolution.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_resolution.d" -MT"src/video_resolution.o" -o "src/video_resolution.o" "../src/video_resolution.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/video_resolution.c:18:
+../src/camera_app.h:71:2: error: unknown type name 'XAxiVdma'
+   71 |  XAxiVdma vdma_hdmi;
+      |  ^~~~~~~~
+../src/camera_app.h:72:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   72 |  XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:73:2: error: unknown type name 'XAxiVdma_DmaSetup'
+   73 |  XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+      |  ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:161:37: error: unknown type name 'XAxiVdma'
+  161 | int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+      |                                     ^~~~~~~~
+../src/camera_app.h:162:18: error: unknown type name 'XAxiVdma'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:162:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  162 | int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+In file included from ../src/video_resolution.c:18:
+../src/camera_app.h:163:19: error: unknown type name 'XAxiVdma'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:163:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  163 | int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:164:19: error: unknown type name 'XAxiVdma'
+  164 | int vfb_rx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:165:19: error: unknown type name 'XAxiVdma'
+  165 | int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:166:18: error: unknown type name 'XAxiVdma'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                  ^~~~~~~~
+../src/camera_app.h:166:38: error: unknown type name 'XAxiVdma_DmaSetup'
+  166 | int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                      ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:167:19: error: unknown type name 'XAxiVdma'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                   ^~~~~~~~
+../src/camera_app.h:167:39: error: unknown type name 'XAxiVdma_DmaSetup'
+  167 | int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+      |                                       ^~~~~~~~~~~~~~~~~
+../src/camera_app.h:168:19: error: unknown type name 'XAxiVdma'
+  168 | int vfb_tx_start( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:169:19: error: unknown type name 'XAxiVdma'
+  169 | int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+      |                   ^~~~~~~~
+../src/camera_app.h:170:25: error: unknown type name 'XAxiVdma'
+  170 | int vfb_dump_registers( XAxiVdma *pAxiVdma);
+      |                         ^~~~~~~~
+../src/camera_app.h:171:23: error: unknown type name 'XAxiVdma'
+  171 | int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+      |                       ^~~~~~~~
+'Finished building: ../src/video_resolution.c'
 ' '
 
-15:15:56 Build Finished (took 3s.413ms)
+12:01:12 Build Finished (took 5s.183ms)
 

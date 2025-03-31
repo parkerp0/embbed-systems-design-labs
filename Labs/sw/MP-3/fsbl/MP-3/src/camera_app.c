@@ -23,12 +23,15 @@
 
 #define btns (*(volatile uint32_t*)XPAR_GPIO_0_BASEADDR)
 #define swts (*(volatile uint32_t*)(XPAR_GPIO_0_BASEADDR + 0x08))
+
+
+
 //finish this once wrapper finishes
 
 camera_config_t camera_config;
 
-uint16_t frameStore[32][1920*1080];
-int frameCount;
+//uint16_t frameStore[32][1920*1080];
+//int frameCount;
 
 volatile Xuint16 *pS2MM_Mem;
 volatile Xuint16 *pMM2S_Mem;
@@ -37,7 +40,8 @@ volatile Xuint16 *pMM2S_Mem;
 
 // Main function. Initializes the devices and configures VDMA
 int cam_init() {
-	frameCount = 0;
+//	frameCount = 0;
+//	xil_printf("Entering cam init\r\n");
 	camera_config_init(&camera_config);
 	fmc_imageon_enable(&camera_config);
 //	camera_loop(&camera_config);
@@ -62,71 +66,101 @@ void camera_config_init(camera_config_t *config) {
     config->uDeviceId_VTC_tpg   = XPAR_V_TC_0_DEVICE_ID;                        // Video Timer Controller (VTC) ID
     config->uDeviceId_VDMA_HdmiFrameBuffer = XPAR_AXI_VDMA_0_DEVICE_ID;         // VDMA ID
     config->uBaseAddr_MEM_HdmiFrameBuffer = XPAR_DDR_MEM_BASEADDR + 0x10000000; // VDMA base address for Frame buffers
+    //this line goes into the algo for frame buffer location
     config->uNumFrames_HdmiFrameBuffer = XPAR_AXIVDMA_0_NUM_FSTORES;            // NUmber of VDMA Frame buffers
 
 
 
 
 	//frame counting utils
-	uint16_t *Tcc0Clk = (uint16_t *)(XPS_TTC0_BASEADDR);
-    uint16_t *Tcc0 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_CNT_CNTRL_OFFSET);
+//	uint16_t *Tcc0Clk = (uint16_t *)(XPS_TTC0_BASEADDR);
+//    uint16_t *Tcc0 = (uint16_t *)(XPS_TTC0_BASEADDR + XTTCPS_CNT_CNTRL_OFFSET);
 
     //setup counter for frame timing
 	//use internal clock for timing 111 Mhz
 	//divide by maximum prescale of 2^(15 + 1) = 65,536
 	//scaled clk = 1,693.72 Hz
 
-    *Tcc0Clk = 0x001F;
-    *Tcc0 = 0x0020;
+//    *Tcc0Clk = 0x001F;
+//    *Tcc0 = 0x0020;
 
     return;
 }
 
 //Making the camera
-void cameraInterface() {
-	int displayFrame = frameCount -1;
-	while(((swts & 0x00000001) == +1) &&  frameCount > 0){
-		for(int i=0; i < topRight; i++){
-			pMM2S_Mem[i+52] = frameStore[displayFrame][i];
-		}
-		if(btns & 0x00000004){
+//void cameraInterface() {
+//	int displayFrame = frameCount -1;
+//	while(((swts & 0x00000001) == +1) &&  frameCount > 0){
+//		for(int i=0; i < topRight; i++){
+//			pMM2S_Mem[i+52] = frameStore[displayFrame][i];
+//		}
+//		if(btns & 0x00000004){
+//
+//			displayFrame--;
+//			if(displayFrame < 0)displayFrame = frameCount -1;
+//		}else if(btns & 0x00000008){
+//			displayFrame++;
+//			if(displayFrame == frameCount)displayFrame = 0;
+//		}
+//
+//	}
+//	if(btns & 0x00000001){
+//		for(int i=0; i < topRight; i++){
+//			frameStore[frameCount][i] = pS2MM_Mem[i];
+//		}
+//		for(int j=0; j < 24; j++){
+//			for(int i=0; i < topRight; i++){
+//				pMM2S_Mem[i+52] = frameStore[frameCount][i];
+//			}
+//		}
+//		if(frameCount < 32)frameCount++;
+//		else frameCount = 0;
+//	}
+//
+//
+//}
+//
+//// Main (SW) processing loop. Recommended to have an explicit exit condition
 
-			displayFrame--;
-			if(displayFrame < 0)displayFrame = frameCount -1;
-		}else if(btns & 0x00000008){
-			displayFrame++;
-			if(displayFrame == frameCount)displayFrame = 0;
-		}
+#define XAXIVDMA_TX_OFFSET      0x00000000	/**< TX channel registers base */
+#define XAXIVDMA_RX_OFFSET      0x00000030	/**< RX channel registers base */
+#define XAXIVDMA_PARKPTR_OFFSET 0x00000028  /**< Park Pointer Register */
+#define XAXIVDMA_VERSION_OFFSET 0x0000002C  /**< Version register */
 
-	}
-	if(btns & 0x00000001){
-		for(int i=0; i < topRight; i++){
-			frameStore[frameCount][i] = pS2MM_Mem[i];
-		}
-		for(int j=0; j < 24; j++){
-			for(int i=0; i < topRight; i++){
-				pMM2S_Mem[i+52] = frameStore[frameCount][i];
-			}
-		}
-		if(frameCount < 32)frameCount++;
-		else frameCount = 0;
-	}
+/* This set of registers are applicable for both channels. Use
+ * XAXIVDMA_TX_OFFSET for the TX channel, and XAXIVDMA_RX_OFFSET for the
+ * RX channel
+ */
+#define XAXIVDMA_CR_OFFSET    	0x00000000	 /**< Channel control */
+#define XAXIVDMA_SR_OFFSET    	0x00000004	 /**< Status */
+#define XAXIVDMA_CDESC_OFFSET 	0x00000008	 /**< Current descriptor pointer */
+#define XAXIVDMA_TDESC_OFFSET	0x00000010	 /**< Tail descriptor pointer */
+#define XAXIVDMA_HI_FRMBUF_OFFSET	0x00000014 	 /**< 32 FrameBuf Sel*/
+#define XAXIVDMA_FRMSTORE_OFFSET	0x00000018	 /**< Frame Store */
+#define XAXIVDMA_BUFTHRES_OFFSET	0x0000001C	 /**< Line Buffer Thres */
+#define XAXIVDMA_MM2S_ADDR_OFFSET 0x00000050 /**< MM2S channel Addr */
+#define XAXIVDMA_S2MM_ADDR_OFFSET 0x000000A0 /**< S2MM channel Addr */
+#define XAXIVDMA_VFLIP_OFFSET     0x000000EC /**< Enable Vertical Flip Register */
 
+#define XPAR_AXI_VDMA_0_BASEADDR 0x43000000
 
-}
-
-// Main (SW) processing loop. Recommended to have an explicit exit condition
 void camera_loop(camera_config_t *config) {
 
 	Xuint32 parkptr;
 
-	int i, j;
+	//int i, j;
 
 
 	xil_printf("Entering main SW processing loop\r\n");
 	Xuint32 vdma_S2MM_DMACR, vdma_MM2S_DMACR;
 
 	// Grab the DMA parkptr, and update it to ensure that when parked, the S2MM side is on frame 0, and the MM2S side on frame 1
+
+//	(volatile Xuint32*) (XPAR_AXI_VDMA_0_BASEADDR + XAXIVDMA_RX_OFFSET + XAXIVDMA_CR_OFFSET) = 0;
+//	(volatile Xuint32*) (XPAR_AXI_VDMA_0_BASEADDR + XAXIVDMA_RX_OFFSET + XAXIVDMA_S2MM_ADDR_OFFSET) = 0;
+//	(volatile Xuint32*) (XPAR_AXI_VDMA_0_BASEADDR + XAXIVDMA_RX_OFFSET + XAXIVDMA_MM2S_ADDR_OFFSET) = 0;
+
+
 	parkptr = XAxiVdma_ReadReg(config->vdma_hdmi.BaseAddr, XAXIVDMA_PARKPTR_OFFSET);
 	parkptr &= ~XAXIVDMA_PARKPTR_READREF_MASK;
 	parkptr &= ~XAXIVDMA_PARKPTR_WRTREF_MASK;
@@ -150,7 +184,7 @@ void camera_loop(camera_config_t *config) {
 	xil_printf("pS2MM_Mem = %X\n\r", pS2MM_Mem);
 	xil_printf("pMM2S_Mem = %X\n\r", pMM2S_Mem);
 
-	uint16_t *TccVal  = (uint16_t*)(XPS_TTC0_BASEADDR + XTTCPS_COUNT_VALUE_OFFSET); 
+//	uint16_t *TccVal  = (uint16_t*)(XPS_TTC0_BASEADDR + XTTCPS_COUNT_VALUE_OFFSET);
 
 //	uint16_t r;
 //	uint16_t g;
@@ -159,43 +193,43 @@ void camera_loop(camera_config_t *config) {
 //	uint8_t y;
 //	uint8_t chroma;
 
-	uint32_t count_val;
-	uint16_t value;
-	uint16_t prev;
-	uint16_t whole;
-	uint16_t thousandths;
-	float    fps;
+//	uint32_t count_val;
+//	uint16_t value;
+//	uint16_t prev;
+//	uint16_t whole;
+//	uint16_t thousandths;
+//	float    fps;
 
 
 	//y%2==0 is red line
 	//y%2==1 is blue line
 	//y%2 + x%2 ==1 is green pixel
 
-	prev = *TccVal;
+//	prev = *TccVal;
 	//demoscaing
-	for (j = 0; j < 3000; j++){
-		for(i = 0; i < topRight + 1; i ++){
-			pMM2S_Mem[i+52] = pS2MM_Mem[i];
-			}
-			cameraInterface();
-			count_val = *TccVal;
+//	for (j = 0; j < 3000; j++){
+//		for(i = 0; i < topRight + 1; i ++){
+//			pMM2S_Mem[i+52] = pS2MM_Mem[i];
+//			}
+//			cameraInterface();
+//			count_val = *TccVal;
 			//overflow situation
-			if (prev > count_val)
-				value = count_val + 0xFFFF - prev;
-			else {
-				//take the current value - the start value
-				value = count_val - prev;
-			}
-			// value of one frame in seconds !
-			// fps
-			fps = 1 / (float)(value);
-			fps *= 1695;
-			whole = fps;
-			thousandths = (fps - whole) * 1000;
-			xil_printf("fps: %X.%d\r\n", whole, thousandths);
-			prev = count_val;
-	}
-	
+//			if (prev > count_val)
+//				value = count_val + 0xFFFF - prev;
+//			else {
+//				//take the current value - the start value
+//				value = count_val - prev;
+//			}
+//			// value of one frame in seconds !
+//			// fps
+//			fps = 1 / (float)(value);
+//			fps *= 1695;
+//			whole = fps;
+//			thousandths = (fps - whole) * 1000;
+//			xil_printf("fps: %X.%d\r\n", whole, thousandths);
+//			prev = count_val;
+//	}
+
 
 
 

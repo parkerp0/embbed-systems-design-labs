@@ -175,7 +175,7 @@ int fmc_imageon_enable( camera_config_t *config )
 
    // Output static Frame buffer for 5 seconds
    xil_printf( "Output static Frame buffer for 5 seconds\n\r" );
-   sleep(3);
+   //sleep(3);
 
 
    // Initialize Input Side of AXI VDMA
@@ -209,9 +209,9 @@ int fmc_imageon_enable( camera_config_t *config )
    fmc_imageon_enable_ipipe(config);
 
 
-   // Output Video input source in Hardware mode for 10 seconds
-   xil_printf( "Output Video input source in Hardware mode for 10 seconds\n\r" );
-   sleep(2);
+   // Output Video input source in Hardware mode for 2 seconds
+   xil_printf( "Output Video input source in Hardware mode for 2 seconds\n\r" );
+   //sleep(2);
 
 
    // Status of AXI VDMA
@@ -229,65 +229,65 @@ int fmc_imageon_enable( camera_config_t *config )
 
 
 
-int fmc_imageon_enable_tpg( camera_config_t *config ) {
-   Xuint32 Reg32Value;
-   Xuint32 CurrentSpeed;
-
-   // Define convenient volatile pointers for accessing TPG registers
-   volatile unsigned int *TPG_CR       = config->uBaseAddr_TPG_PatternGenerator + 0;    // TPG Control
-   volatile unsigned int *TPG_Act_H    = config->uBaseAddr_TPG_PatternGenerator + 0x10; // Active Height
-   volatile unsigned int *TPG_Act_W    = config->uBaseAddr_TPG_PatternGenerator + 0x18; // Active Width
-   volatile unsigned int *TPG_BGP      = config->uBaseAddr_TPG_PatternGenerator + 0x20; // Background Pattern
-   volatile unsigned int *TPG_FGP      = config->uBaseAddr_TPG_PatternGenerator + 0x28; // Foreground Pattern
-   volatile unsigned int *TPG_MS       = config->uBaseAddr_TPG_PatternGenerator + 0x38; // Motion Speed
-   volatile unsigned int *TPG_CF       = config->uBaseAddr_TPG_PatternGenerator + 0x40; // TPG Color Format
-   volatile unsigned int *TPG_CHH	   = config->uBaseAddr_TPG_PatternGenerator + 0x48;
-   volatile unsigned int *TPG_CHV	   = config->uBaseAddr_TPG_PatternGenerator + 0x50;
-
-
-   xil_printf("Test Pattern Generator Initialization ...\n\r");
-
-   // Direct Memory Mapped access of TPG configuration registers
-   // See TPG data sheet for configuring the TPG for other features
-   TPG_Act_H[0]  = 0x438; // Active Height
-   TPG_Act_W[0]  = 0x780; // Active Width
-   TPG_BGP[0]    = 0x0B;  // Background Pattern
-   TPG_FGP[0]    = 0x02;  // Foreground Pattern
-   TPG_MS[0]     = 0xFF;  // Motion Speed
-   TPG_CF[0]     = 0x02;  // TPG Color Format
-   TPG_CR[0]     = 0x81;  // TPG Control
-   TPG_CHH[0]	 = 0x2F;
-   TPG_CHV[0]	 = 0x2F;
-
-
-   // (UNDER CONSTRUCTION: DO NOT USE!!) Useful portable wrapper functions for accessing TPG configuration registers
-   /*
-   // See TPG data sheet for configuring the TPG for other features
-
-   xTPG_config(config->hdmio_width, config->hdmio_height, config->uBaseAddr_TPG_PatternGenerator, 1);
-
-   // Default to Zone Plate
-   Reg32Value = XTPG_mReadSlaveReg0(config->uBaseAddr_TPG_PatternGenerator, 0);
-   XTPG_mWriteSlaveReg0(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value & 0xFFFFFFF0) | 10);
-   ZPlate_config(config->hdmio_width, config->hdmio_height, config->uBaseAddr_TPG_PatternGenerator);
-
-   // Enable motion
-   Reg32Value = XTPG_mReadSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0);
-   if ((Reg32Value & 0x00000001)==0)
-	   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value | 0x00000001));
-   else
-	   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value & 0xFFFFFFFE));
-
-   // Speed = 4
-   Reg32Value = XTPG_mReadSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0);
-   CurrentSpeed = (Reg32Value&0x000001fe)>>1;
-   CurrentSpeed = 4;
-   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (CurrentSpeed<<1)|(Reg32Value & 0x00000001));
-
-   */
-
-   return 0;
-}
+//int fmc_imageon_enable_tpg( camera_config_t *config ) {
+//   Xuint32 Reg32Value;
+//   Xuint32 CurrentSpeed;
+//
+//   // Define convenient volatile pointers for accessing TPG registers
+//   volatile unsigned int *TPG_CR       = config->uBaseAddr_TPG_PatternGenerator + 0;    // TPG Control
+//   volatile unsigned int *TPG_Act_H    = config->uBaseAddr_TPG_PatternGenerator + 0x10; // Active Height
+//   volatile unsigned int *TPG_Act_W    = config->uBaseAddr_TPG_PatternGenerator + 0x18; // Active Width
+//   volatile unsigned int *TPG_BGP      = config->uBaseAddr_TPG_PatternGenerator + 0x20; // Background Pattern
+//   volatile unsigned int *TPG_FGP      = config->uBaseAddr_TPG_PatternGenerator + 0x28; // Foreground Pattern
+//   volatile unsigned int *TPG_MS       = config->uBaseAddr_TPG_PatternGenerator + 0x38; // Motion Speed
+//   volatile unsigned int *TPG_CF       = config->uBaseAddr_TPG_PatternGenerator + 0x40; // TPG Color Format
+//   volatile unsigned int *TPG_CHH	   = config->uBaseAddr_TPG_PatternGenerator + 0x48;
+//   volatile unsigned int *TPG_CHV	   = config->uBaseAddr_TPG_PatternGenerator + 0x50;
+//
+//
+//   xil_printf("Test Pattern Generator Initialization ...\n\r");
+//
+//   // Direct Memory Mapped access of TPG configuration registers
+//   // See TPG data sheet for configuring the TPG for other features
+//   TPG_Act_H[0]  = 0x438; // Active Height
+//   TPG_Act_W[0]  = 0x780; // Active Width
+//   TPG_BGP[0]    = 0x0B;  // Background Pattern
+//   TPG_FGP[0]    = 0x02;  // Foreground Pattern
+//   TPG_MS[0]     = 0xFF;  // Motion Speed
+//   TPG_CF[0]     = 0x02;  // TPG Color Format
+//   TPG_CR[0]     = 0x81;  // TPG Control
+//   TPG_CHH[0]	 = 0x2F;
+//   TPG_CHV[0]	 = 0x2F;
+//
+//
+//   // (UNDER CONSTRUCTION: DO NOT USE!!) Useful portable wrapper functions for accessing TPG configuration registers
+//   /*
+//   // See TPG data sheet for configuring the TPG for other features
+//
+//   xTPG_config(config->hdmio_width, config->hdmio_height, config->uBaseAddr_TPG_PatternGenerator, 1);
+//
+//   // Default to Zone Plate
+//   Reg32Value = XTPG_mReadSlaveReg0(config->uBaseAddr_TPG_PatternGenerator, 0);
+//   XTPG_mWriteSlaveReg0(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value & 0xFFFFFFF0) | 10);
+//   ZPlate_config(config->hdmio_width, config->hdmio_height, config->uBaseAddr_TPG_PatternGenerator);
+//
+//   // Enable motion
+//   Reg32Value = XTPG_mReadSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0);
+//   if ((Reg32Value & 0x00000001)==0)
+//	   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value | 0x00000001));
+//   else
+//	   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (Reg32Value & 0xFFFFFFFE));
+//
+//   // Speed = 4
+//   Reg32Value = XTPG_mReadSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0);
+//   CurrentSpeed = (Reg32Value&0x000001fe)>>1;
+//   CurrentSpeed = 4;
+//   XTPG_mWriteSlaveReg1(config->uBaseAddr_TPG_PatternGenerator, 0, (CurrentSpeed<<1)|(Reg32Value & 0x00000001));
+//
+//   */
+//
+//   return 0;
+//}
 
 
 // Disable Test Pattern Generator (TPG)
@@ -356,13 +356,19 @@ int fmc_imageon_enable_vita( camera_config_t *config ) {
 
 
 // Uncomment for Hardware Image color Pipeline
- XVprocSs proc_ss_RGB_YCrCb_444;  // To hold info for the Video Processing Subsystem: Color Conversion Only IP core: See xv_procss.h, and xv_csc_l2.h
- XVprocSs_Config *Config_ptr;
+// XVprocSs proc_ss_RGB_YCrCb_444;  // To hold info for the Video Processing Subsystem: Color Conversion Only IP core: See xv_procss.h, and xv_csc_l2.h
+// XVprocSs_Config *Config_ptr;
+
+#define XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR 0x43C00000
+#define XPAR_XVPROCSS_0_BASEADDR 0x43C40000   //THIS IS COLOR SPACE CONVERSION ONLY
+#define XPAR_V_PROC_SS_1_BASEADDR 0x43C50000  //THIS IS 444-422 CHROMA RESAMPLING ONLY
+#define scale_factor 0x1000 //1<<12
+#define bpcScale 0x1 //1<<8-8=1<<0 = 1
 
 int fmc_imageon_enable_ipipe( camera_config_t *config ) {
 
 
-   xil_printf("Hardware Image Processing Pipeline (iPIPE) Initialization ...\n\r" );
+   //xil_printf("Hardware Image Processing Pipeline (iPIPE) Initialization ...\n\r" );
 
    // Video Processing Subsystem (Only re-sampling) 4:4:4 to 4:2:2  (See IP documentation for register details)
    // TODO Add additional register assignments here to fully configure this core. See Video Processing Subsystem IP documentation for register details.
@@ -377,7 +383,7 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
    Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x028), (u32)(0x02));//output format
 
    // Uncomment as part of Re-sampler IP setup
-   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (XV_HCRESAMPLER_CTRL_ADDR_AP_CTRL), (u32)(0x81));  // Control
+   Xil_Out32((XPAR_V_PROC_SS_1_BASEADDR) + (0x0), (u32)(0x81));  // Control
    xil_printf("4:4:4 to 4:2:2 Re-sampling IP Configuration and Enable done\r\n");
 
    // Video Processing Subsystem Hardware IP (configured for Only Color Conversion) from 24-bit RGB to YCrCb 4:4:4
@@ -385,13 +391,33 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
    // This could have been set up with direct register writes, but there are about 20 registers that need to be set for this IP block
 
    // Uncomment to setup Color Conversion IP
-   Config_ptr = XVprocSs_LookupConfig(XPAR_XVPROCSS_0_DEVICE_ID);
-   XVprocSs_CfgInitialize(&proc_ss_RGB_YCrCb_444, Config_ptr, XPAR_XVPROCSS_0_BASEADDR);
-   XVprocSs_SetSubsystemConfig(&proc_ss_RGB_YCrCb_444);
-   XV_CscSetColorspace(proc_ss_RGB_YCrCb_444.CscPtr, XVIDC_CSF_RGB, XVIDC_CSF_YCRCB_444, XVIDC_BT_709, XVIDC_BT_709, XVIDC_CR_0_255);
-   XVprocSs_Start(&proc_ss_RGB_YCrCb_444);
-   xil_printf("RGB to 4:4:4 IP Configuration and Enable done\r\n");
+//   Config_ptr = XVprocSs_LookupConfig(XPAR_XVPROCSS_0_DEVICE_ID); //SETUP AND ACKNLOWEDGES SUBSCORES
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x10), (u32)(0x00));  //InVideoFormat,
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x18), (u32)(0x01));  //OutVideoFormat
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x20), (u32)(1920));  //width
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x28), (u32)(1080));  //height
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x50), (s32)( 0.1826*(float)scale_factor)); //K11, 00 = scale_factor
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x58), (s32)( 0.6142*(float)scale_factor));     //K12, 01 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x60), (s32)( 0.0620*(float)scale_factor));     //K13, 02 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x68), (s32)(-0.1006*(float)scale_factor));     //K21, 10 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x70), (s32)(-0.3386*(float)scale_factor)); //K22, 11 = scale_factor
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x78), (s32)( 0.4392*(float)scale_factor));     //K23, 12 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x80), (s32)( 0.4392*(float)scale_factor));     //K31, 20 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x88), (s32)(-0.3989*(float)scale_factor));     //K32, 21 = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x90), (s32)(-0.0403*(float)scale_factor)); //K33, 22 = scale_factor
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x98), (u32)(16));     //ROffset = 16*bspFactor = 16
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0xa0), (u32)(128));     //GOffset = 128*bspFactor = 128
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0xa8), (u32)(128));     //BOffset = 128*bspFactor = 128
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0xb0), (u32)(0));     //ClampMin = 0
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0xb8), (u32)(0xFF));  //ClipMax = 0xFF
 
+//   XVprocSs_CfgInitialize(&proc_ss_RGB_YCrCb_444, Config_ptr, XPAR_XVPROCSS_0_BASEADDR); //ENABLE SUBCORES ONLY CSC
+//   XVprocSs_SetSubsystemConfig(&proc_ss_RGB_YCrCb_444); //WRITES EVENTS ? DON'T NEED ?
+//   XV_CscSetColorspace(proc_ss_RGB_YCrCb_444.CscPtr, XVIDC_CSF_RGB, XVIDC_CSF_YCRCB_444, XVIDC_BT_709, XVIDC_BT_709, XVIDC_CR_0_255);
+//   XVprocSs_Start(&proc_ss_RGB_YCrCb_444); //STARTS SUBSAMPLERS AND SUBCORES
+   Xil_Out32((XPAR_XVPROCSS_0_BASEADDR) + (0x0), (u32)(0x81));  // start
+   xil_printf("RGB to 4:4:4 IP Configuration and Enable done\r\n");
+//   usleep(1000000000);
 
    // Demosaic to convert sensor Bayer pattern into 24-bit RGB
    // TODO Add additional register assignments here to fully configure this core. See Demosaic IP documentation for register details.
@@ -404,7 +430,7 @@ int fmc_imageon_enable_ipipe( camera_config_t *config ) {
 
 
    // Uncomment as part of Demosaic IP setup
-   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (XV_DEMOSAIC_CTRL_ADDR_AP_CTRL), (u32)(0x81));// 0b10000001 means start and freerun mode (page 16 in PG286)
+   Xil_Out32((XPAR_XV_DEMOSAIC_0_S_AXI_CTRL_BASEADDR) + (0x0), (u32)(0x81));// 0b10000001 means start and freerun mode (page 16 in PG286)
    xil_printf("Demosaic IP Configuring and Enable done\r\n"); // RGRG sensor pattern
 
    return 0;

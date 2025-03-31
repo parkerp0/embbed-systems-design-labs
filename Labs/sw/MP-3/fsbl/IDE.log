@@ -1,118 +1,88 @@
-14:33:04 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\sw\MP-3\fsbl\temp_xsdb_launch_script.tcl
-14:33:04 INFO  : Registering command handlers for Vitis TCF services
-14:33:05 INFO  : XSCT server has started successfully.
-14:33:05 INFO  : Successfully done setting XSCT server connection channel  
-14:33:05 INFO  : Successfully done query RDI_DATADIR 
-14:33:05 INFO  : Successfully done setting workspace for the tool. 
-14:33:05 INFO  : plnx-install-location is set to ''
-14:33:05 INFO  : Platform repository initialization has completed.
-14:35:37 INFO  : Result from executing command 'getProjects': design_1_wrapper
-14:35:37 INFO  : Result from executing command 'getPlatforms': 
-14:35:42 INFO  : Platform 'design_1_wrapper' is added to custom repositories.
-14:36:06 INFO  : Platform 'design_1_wrapper' is added to custom repositories.
-14:46:40 INFO  : Saving repository preferences.
-14:46:41 INFO  : Reading in cores from local repositories: 
+12:32:31 INFO  : Registering command handlers for Vitis TCF services
+12:32:31 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\sw\MP-3\fsbl\temp_xsdb_launch_script.tcl
+12:32:33 INFO  : Platform repository initialization has completed.
+12:32:33 INFO  : XSCT server has started successfully.
+12:32:33 INFO  : plnx-install-location is set to ''
+12:32:33 INFO  : Successfully done setting XSCT server connection channel  
+12:32:34 INFO  : Successfully done setting workspace for the tool. 
+12:32:34 INFO  : Successfully done query RDI_DATADIR 
+12:35:24 INFO  : Result from executing command 'getProjects': design_1_wrapper
+12:35:24 INFO  : Result from executing command 'getPlatforms': 
+12:35:26 INFO  : Platform 'design_1_wrapper' is added to custom repositories.
+12:35:45 INFO  : Platform 'design_1_wrapper' is added to custom repositories.
+12:38:12 INFO  : Saving repository preferences.
+12:38:14 INFO  : Reading in cores from local repositories: 
 		 U:\cpre488\Labs\sw\MP-2\ip_repo_sw
-14:46:43 INFO  : Cleaning BSP projects in the workspace.
-14:46:44 INFO  : Saving repository preferences.
-14:47:10 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
-14:47:14 INFO  : (SwPlatform)  Successfully done add_library 
-14:47:14 INFO  : (SwPlatform)  Successfully done add_library 
-14:47:15 INFO  : (SwPlatform)  Successfully done add_library 
-14:47:16 INFO  : (SwPlatform)  Successfully done add_library 
-14:47:21 INFO  : (SwPlatform) Successfully done update_mss 
-14:47:23 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
-14:53:07 INFO  : Result from executing command 'getProjects': design_1_wrapper
-14:53:07 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
-14:53:09 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
-14:53:09 INFO  : Updating application flags with new BSP settings...
-14:53:09 INFO  : Successfully updated application flags for project MP-3.
-14:55:17 INFO  : (SwPlatform) Successfully done update_mss 
-14:55:17 INFO  : No changes in MSS file content so sources will not be generated.
-15:01:11 INFO  : Hardware specification for platform project 'design_1_wrapper' is updated.
-15:04:36 INFO  : Result from executing command 'getProjects': design_1_wrapper
-15:04:36 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
-15:04:37 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
-15:04:44 INFO  : Updating application flags with new BSP settings...
-15:04:44 ERROR : Failed to update application flags from BSP for 'MP-3'. Reason: null
+12:38:15 INFO  : Cleaning BSP projects in the workspace.
+12:38:27 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+12:38:31 INFO  : (SwPlatform)  Successfully done add_library 
+12:38:32 INFO  : (SwPlatform)  Successfully done add_library 
+12:38:32 INFO  : (SwPlatform) Successfully done removeLibrary 
+12:38:33 INFO  : (SwPlatform)  Successfully done add_library 
+12:38:33 INFO  : (SwPlatform)  Successfully done add_library 
+12:38:37 INFO  : (SwPlatform) Successfully done update_mss 
+12:38:38 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+12:42:22 INFO  : Result from executing command 'getProjects': design_1_wrapper
+12:42:22 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
+12:42:23 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+12:42:23 INFO  : Updating application flags with new BSP settings...
+12:42:23 INFO  : Successfully updated application flags for project MP-3.
+14:11:29 ERROR : Failed to openhw "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa"
+Reason: ERROR: [Common 17-39] 'hsi::open_hw_design' failed due to earlier errors.
+
+14:13:58 INFO  : Result from executing command 'getProjects': design_1_wrapper
+14:14:01 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
+14:14:02 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+14:14:43 INFO  : (SwPlatform)  Successfully done add_library 
+14:14:45 INFO  : (SwPlatform) Successfully done update_mss 
+14:14:46 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+14:16:25 ERROR : Failed to openhw "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa"
+Reason: ERROR: [Common 17-39] 'hsi::open_hw_design' failed due to earlier errors.
+
+14:18:31 INFO  : Result from executing command 'getProjects': design_1_wrapper
+14:18:31 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
+14:18:32 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+14:18:36 INFO  : Updating application flags with new BSP settings...
+14:18:38 INFO  : Successfully updated application flags for project MP-3.
+14:26:18 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+14:29:29 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+11:57:25 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\sw\MP-3\fsbl\temp_xsdb_launch_script.tcl
+11:57:27 INFO  : XSCT server has started successfully.
+11:57:29 INFO  : Successfully done setting XSCT server connection channel  
+11:57:29 INFO  : plnx-install-location is set to ''
+11:57:29 INFO  : Successfully done setting workspace for the tool. 
+11:57:30 INFO  : Platform repository initialization has completed.
+11:57:31 INFO  : Registering command handlers for Vitis TCF services
+11:57:33 INFO  : Successfully done query RDI_DATADIR 
+11:57:33 INFO  : Restoring local repository preferences: 
+		 U:\cpre488\Labs\sw\MP-2\ip_repo_sw
+12:01:05 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
+12:20:48 INFO  : Launching XSCT server: xsct.bat -n  -interactive U:\cpre488\Labs\sw\MP-3\fsbl\temp_xsdb_launch_script.tcl
+12:20:49 INFO  : XSCT server has started successfully.
+12:20:51 INFO  : plnx-install-location is set to ''
+12:20:51 INFO  : Successfully done setting XSCT server connection channel  
+12:20:51 INFO  : Successfully done setting workspace for the tool. 
+12:20:51 INFO  : Platform repository initialization has completed.
+12:20:51 INFO  : Successfully done query RDI_DATADIR 
+12:20:51 INFO  : Restoring local repository preferences: 
+		 U:\cpre488\Labs\sw\MP-2\ip_repo_sw
+12:20:52 INFO  : Registering command handlers for Vitis TCF services
+12:22:10 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+12:22:14 INFO  : (SwPlatform) Successfully done update_mss 
+12:22:14 INFO  : No changes in MSS file content so sources will not be generated.
+12:22:22 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
+12:22:22 INFO  : No changes in MSS file content so sources will not be generated.
+12:27:58 INFO  : Checking for BSP changes to sync application flags for project 'setup'...
+12:27:58 ERROR : Failed to openhw "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa"
+Reason: ERROR: [Common 17-39] 'hsi::open_hw_design' failed due to earlier errors.
+
+12:27:58 ERROR : Failed to update application flags from BSP for 'setup'. Reason: null
 java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getComponentAppCompilerFlags(SwDb.java:762)
-	at com.xilinx.sdx.sw.internal.SDxSwPlatform.getSwPlatformCompilerFlags(SDxSwPlatform.java:1155)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.inferSwPlatformFlags(AppSwBuildOptionsHelper.java:54)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.updateBuildOptions(AppSwBuildOptionsHelper.java:46)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.updateSwBuildOptions(SdkMakefileGenerationListener.java:215)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.syncAppFlags(SdkMakefileGenerationListener.java:99)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.preMakefileGeneration(SdkMakefileGenerationListener.java:48)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.notifyPreMakefileGenerationListeners(XilinxGnuMakefileGenerator.java:91)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.generateMakefiles(XilinxGnuMakefileGenerator.java:40)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performMakefileGeneration(CommonBuilder.java:1008)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performPrebuildGeneration(CommonBuilder.java:873)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:748)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:510)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:459)
-	at org.eclipse.core.internal.events.BuildManager$2.run(BuildManager.java:795)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:216)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:259)
-	at org.eclipse.core.internal.events.BuildManager$1.run(BuildManager.java:312)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:315)
-	at org.eclipse.core.internal.events.BuildManager.basicBuildLoop(BuildManager.java:367)
-	at org.eclipse.core.internal.events.BuildManager.build(BuildManager.java:388)
-	at org.eclipse.core.internal.resources.Workspace.buildInternal(Workspace.java:501)
-	at org.eclipse.core.internal.resources.Workspace.build(Workspace.java:408)
-	at org.eclipse.ui.actions.BuildAction$1.runInWorkspace(BuildAction.java:288)
-	at org.eclipse.core.internal.resources.InternalWorkspaceJob.run(InternalWorkspaceJob.java:39)
-	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:60)
-15:04:59 INFO  : The hardware specfication used by project 'MP-3' is out of sync with the platform. Resource files extracted from the hardware specfiication will be updated.
-15:04:59 INFO  : The file 'U:\cpre488\Labs\sw\MP-3\fsbl\MP-3\_ide\bitstream\design_1_wrapper.bit' stored in project is removed.
-15:05:00 INFO  : The updated bitstream files are copied from platform to folder 'U:\cpre488\Labs\sw\MP-3\fsbl\MP-3\_ide\bitstream' in project 'MP-3'.
-15:05:00 INFO  : The file 'U:\cpre488\Labs\sw\MP-3\fsbl\MP-3\_ide\psinit\ps7_init.tcl' stored in project is removed.
-15:05:06 INFO  : The updated ps init files are copied from platform to folder 'U:\cpre488\Labs\sw\MP-3\fsbl\MP-3\_ide\psinit' in project 'MP-3'.
-15:08:19 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
-15:08:19 INFO  : Updating application flags with new BSP settings...
-15:08:19 ERROR : Failed to update application flags from BSP for 'MP-3'. Reason: null
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getComponentAppCompilerFlags(SwDb.java:762)
-	at com.xilinx.sdx.sw.internal.SDxSwPlatform.getSwPlatformCompilerFlags(SDxSwPlatform.java:1155)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.inferSwPlatformFlags(AppSwBuildOptionsHelper.java:54)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.updateBuildOptions(AppSwBuildOptionsHelper.java:46)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.updateSwBuildOptions(SdkMakefileGenerationListener.java:215)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.syncAppFlags(SdkMakefileGenerationListener.java:99)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.preMakefileGeneration(SdkMakefileGenerationListener.java:48)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.notifyPreMakefileGenerationListeners(XilinxGnuMakefileGenerator.java:91)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.generateMakefiles(XilinxGnuMakefileGenerator.java:40)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performMakefileGeneration(CommonBuilder.java:1008)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performPrebuildGeneration(CommonBuilder.java:873)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:748)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:510)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:459)
-	at org.eclipse.core.internal.events.BuildManager$2.run(BuildManager.java:795)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:216)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:259)
-	at org.eclipse.core.internal.events.BuildManager$1.run(BuildManager.java:312)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:315)
-	at org.eclipse.core.internal.events.BuildManager.basicBuildLoop(BuildManager.java:367)
-	at org.eclipse.core.internal.events.BuildManager.build(BuildManager.java:388)
-	at org.eclipse.core.internal.resources.Workspace.buildInternal(Workspace.java:501)
-	at org.eclipse.core.internal.resources.Workspace.build(Workspace.java:408)
-	at org.eclipse.ui.actions.BuildAction$1.runInWorkspace(BuildAction.java:288)
-	at org.eclipse.core.internal.resources.InternalWorkspaceJob.run(InternalWorkspaceJob.java:39)
-	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:60)
-15:15:39 INFO  : Result from executing command 'getProjects': design_1_wrapper
-15:15:39 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
-15:15:40 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
-15:15:40 INFO  : Updating application flags with new BSP settings...
-15:15:40 ERROR : Failed to update application flags from BSP for 'MP-3'. Reason: null
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getComponentAppCompilerFlags(SwDb.java:762)
-	at com.xilinx.sdx.sw.internal.SDxSwPlatform.getSwPlatformCompilerFlags(SDxSwPlatform.java:1155)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.inferSwPlatformFlags(AppSwBuildOptionsHelper.java:54)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.updateBuildOptions(AppSwBuildOptionsHelper.java:46)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.updateSwBuildOptions(SdkMakefileGenerationListener.java:215)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.syncAppFlags(SdkMakefileGenerationListener.java:99)
+	at com.xilinx.sdx.sw.internal.SDxSwPlatform.<init>(SDxSwPlatform.java:302)
+	at com.xilinx.sdx.sw.internal.SDxSwPlatform.create(SDxSwPlatform.java:211)
+	at com.xilinx.sdx.sdk.core.util.SdkPlatformHelper.getSwPlatform(SdkPlatformHelper.java:60)
+	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.getSwPlatform(SdkMakefileGenerationListener.java:160)
+	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.syncAppFlags(SdkMakefileGenerationListener.java:78)
 	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.preMakefileGeneration(SdkMakefileGenerationListener.java:48)
 	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.notifyPreMakefileGenerationListeners(XilinxGnuMakefileGenerator.java:91)
 	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.regenerateMakefiles(XilinxGnuMakefileGenerator.java:75)
@@ -135,212 +105,103 @@ java.lang.NullPointerException
 	at org.eclipse.ui.actions.BuildAction$1.runInWorkspace(BuildAction.java:288)
 	at org.eclipse.core.internal.resources.InternalWorkspaceJob.run(InternalWorkspaceJob.java:39)
 	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:60)
-15:15:53 INFO  : Checking for BSP changes to sync application flags for project 'MP-3'...
-15:15:53 INFO  : Updating application flags with new BSP settings...
-15:15:53 ERROR : Failed to update application flags from BSP for 'MP-3'. Reason: null
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getComponentAppCompilerFlags(SwDb.java:762)
-	at com.xilinx.sdx.sw.internal.SDxSwPlatform.getSwPlatformCompilerFlags(SDxSwPlatform.java:1155)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.inferSwPlatformFlags(AppSwBuildOptionsHelper.java:54)
-	at com.xilinx.sdx.sdk.core.build.AppSwBuildOptionsHelper.updateBuildOptions(AppSwBuildOptionsHelper.java:46)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.updateSwBuildOptions(SdkMakefileGenerationListener.java:215)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.syncAppFlags(SdkMakefileGenerationListener.java:99)
-	at com.xilinx.sdx.sdk.core.build.SdkMakefileGenerationListener.preMakefileGeneration(SdkMakefileGenerationListener.java:48)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.notifyPreMakefileGenerationListeners(XilinxGnuMakefileGenerator.java:91)
-	at com.xilinx.sdk.managedbuilder.XilinxGnuMakefileGenerator.generateMakefiles(XilinxGnuMakefileGenerator.java:40)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performMakefileGeneration(CommonBuilder.java:1008)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.performPrebuildGeneration(CommonBuilder.java:873)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:748)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:510)
-	at org.eclipse.cdt.managedbuilder.internal.core.CommonBuilder.build(CommonBuilder.java:459)
-	at org.eclipse.core.internal.events.BuildManager$2.run(BuildManager.java:795)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:216)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:259)
-	at org.eclipse.core.internal.events.BuildManager$1.run(BuildManager.java:312)
-	at org.eclipse.core.runtime.SafeRunner.run(SafeRunner.java:42)
-	at org.eclipse.core.internal.events.BuildManager.basicBuild(BuildManager.java:315)
-	at org.eclipse.core.internal.events.BuildManager.basicBuildLoop(BuildManager.java:367)
-	at org.eclipse.core.internal.events.BuildManager.build(BuildManager.java:388)
-	at org.eclipse.core.internal.resources.Workspace.buildInternal(Workspace.java:501)
-	at org.eclipse.core.internal.resources.Workspace.build(Workspace.java:408)
-	at org.eclipse.ui.actions.BuildAction$1.runInWorkspace(BuildAction.java:288)
-	at org.eclipse.core.internal.resources.InternalWorkspaceJob.run(InternalWorkspaceJob.java:39)
-	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:60)
-15:25:53 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
-15:25:57 ERROR : Internal exception while opening bsp settings dailog.
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getDriversForHwComponent(SwDb.java:588)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriverAssignment(SwDriversPresenter.java:109)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriversFromPlatform(SwDriversPresenter.java:90)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.viewReady(SwDriversPresenter.java:55)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.viewReady(BspSettingsPresenter.java:108)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsView.createDialogArea(BspSettingsView.java:134)
-	at org.eclipse.jface.dialogs.TitleAreaDialog.createContents(TitleAreaDialog.java:158)
-	at org.eclipse.jface.window.Window.create(Window.java:426)
-	at org.eclipse.jface.dialogs.Dialog.create(Dialog.java:1096)
-	at org.eclipse.jface.window.Window.open(Window.java:783)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.open(BspSettingsPresenter.java:96)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlowInternal(BspSettingsFlow.java:76)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlow(BspSettingsFlow.java:54)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$5(ScwStandaloneBspSettingsUi.java:187)
-	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:37)
-	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:182)
-	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:3906)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3537)
-	at org.eclipse.jface.operation.ModalContext$ModalContextThread.block(ModalContext.java:165)
-	at org.eclipse.jface.operation.ModalContext.run(ModalContext.java:369)
-	at org.eclipse.jface.dialogs.ProgressMonitorDialog.run(ProgressMonitorDialog.java:471)
-	at org.eclipse.ui.internal.progress.ProgressMonitorJobsDialog.run(ProgressMonitorJobsDialog.java:237)
-	at org.eclipse.ui.internal.progress.ProgressManager.lambda$25(ProgressManager.java:820)
-	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:71)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:853)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:829)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.changeBspSettings(ScwStandaloneBspSettingsUi.java:166)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$2(ScwStandaloneBspSettingsUi.java:124)
-	at org.eclipse.swt.events.SelectionListener$1.widgetSelected(SelectionListener.java:81)
-	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:249)
-	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:86)
-	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4118)
-	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1052)
-	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:3931)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3534)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1170)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1059)
-	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
-	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:667)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:597)
-	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:148)
-	at com.xilinx.ide.application.ui.Application.start(Application.java:78)
-	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:134)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:104)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:388)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:243)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
-	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:656)
-	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:592)
-	at org.eclipse.equinox.launcher.Main.run(Main.java:1498)
-15:27:19 INFO  : Hardware specification for platform project 'design_1_wrapper' is updated.
-15:27:41 INFO  : Successfully done sdx_reload_mss "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/ps7_cortexa9_0/domain_ps7_cortexa9_0/bsp/system.mss"
-15:27:43 ERROR : Internal exception while opening bsp settings dailog.
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getDriversForHwComponent(SwDb.java:588)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriverAssignment(SwDriversPresenter.java:109)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriversFromPlatform(SwDriversPresenter.java:90)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.viewReady(SwDriversPresenter.java:55)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.viewReady(BspSettingsPresenter.java:108)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsView.createDialogArea(BspSettingsView.java:134)
-	at org.eclipse.jface.dialogs.TitleAreaDialog.createContents(TitleAreaDialog.java:158)
-	at org.eclipse.jface.window.Window.create(Window.java:426)
-	at org.eclipse.jface.dialogs.Dialog.create(Dialog.java:1096)
-	at org.eclipse.jface.window.Window.open(Window.java:783)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.open(BspSettingsPresenter.java:96)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlowInternal(BspSettingsFlow.java:76)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlow(BspSettingsFlow.java:54)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$5(ScwStandaloneBspSettingsUi.java:187)
-	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:37)
-	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:182)
-	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:3906)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3537)
-	at org.eclipse.jface.operation.ModalContext$ModalContextThread.block(ModalContext.java:165)
-	at org.eclipse.jface.operation.ModalContext.run(ModalContext.java:369)
-	at org.eclipse.jface.dialogs.ProgressMonitorDialog.run(ProgressMonitorDialog.java:471)
-	at org.eclipse.ui.internal.progress.ProgressMonitorJobsDialog.run(ProgressMonitorJobsDialog.java:237)
-	at org.eclipse.ui.internal.progress.ProgressManager.lambda$25(ProgressManager.java:820)
-	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:71)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:853)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:829)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.changeBspSettings(ScwStandaloneBspSettingsUi.java:166)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$2(ScwStandaloneBspSettingsUi.java:124)
-	at org.eclipse.swt.events.SelectionListener$1.widgetSelected(SelectionListener.java:81)
-	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:249)
-	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:86)
-	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4118)
-	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1052)
-	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:3931)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3534)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1170)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1059)
-	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
-	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:667)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:597)
-	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:148)
-	at com.xilinx.ide.application.ui.Application.start(Application.java:78)
-	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:134)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:104)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:388)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:243)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
-	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:656)
-	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:592)
-	at org.eclipse.equinox.launcher.Main.run(Main.java:1498)
-15:27:56 ERROR : Internal exception while opening bsp settings dailog.
-java.lang.NullPointerException
-	at com.xilinx.sdk.sw.internal.SwDb.getDriversForHwComponent(SwDb.java:588)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriverAssignment(SwDriversPresenter.java:109)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.createDriversFromPlatform(SwDriversPresenter.java:90)
-	at com.xilinx.sdx.sw.ui.internal.SwDriversPresenter.viewReady(SwDriversPresenter.java:55)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.viewReady(BspSettingsPresenter.java:108)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsView.createDialogArea(BspSettingsView.java:134)
-	at org.eclipse.jface.dialogs.TitleAreaDialog.createContents(TitleAreaDialog.java:158)
-	at org.eclipse.jface.window.Window.create(Window.java:426)
-	at org.eclipse.jface.dialogs.Dialog.create(Dialog.java:1096)
-	at org.eclipse.jface.window.Window.open(Window.java:783)
-	at com.xilinx.sdx.sw.ui.internal.BspSettingsPresenter.open(BspSettingsPresenter.java:96)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlowInternal(BspSettingsFlow.java:76)
-	at com.xilinx.sdx.sw.ui.BspSettingsFlow.executeFlow(BspSettingsFlow.java:54)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$5(ScwStandaloneBspSettingsUi.java:187)
-	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:37)
-	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:182)
-	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:3906)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3537)
-	at org.eclipse.jface.operation.ModalContext$ModalContextThread.block(ModalContext.java:165)
-	at org.eclipse.jface.operation.ModalContext.run(ModalContext.java:369)
-	at org.eclipse.jface.dialogs.ProgressMonitorDialog.run(ProgressMonitorDialog.java:471)
-	at org.eclipse.ui.internal.progress.ProgressMonitorJobsDialog.run(ProgressMonitorJobsDialog.java:237)
-	at org.eclipse.ui.internal.progress.ProgressManager.lambda$25(ProgressManager.java:820)
-	at org.eclipse.swt.custom.BusyIndicator.showWhile(BusyIndicator.java:71)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:853)
-	at org.eclipse.ui.internal.progress.ProgressManager.busyCursorWhile(ProgressManager.java:829)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.changeBspSettings(ScwStandaloneBspSettingsUi.java:166)
-	at com.xilinx.sdx.scw.ui.editor.ScwStandaloneBspSettingsUi.lambda$2(ScwStandaloneBspSettingsUi.java:124)
-	at org.eclipse.swt.events.SelectionListener$1.widgetSelected(SelectionListener.java:81)
-	at org.eclipse.swt.widgets.TypedListener.handleEvent(TypedListener.java:249)
-	at org.eclipse.swt.widgets.EventTable.sendEvent(EventTable.java:86)
-	at org.eclipse.swt.widgets.Display.sendEvent(Display.java:4118)
-	at org.eclipse.swt.widgets.Widget.sendEvent(Widget.java:1052)
-	at org.eclipse.swt.widgets.Display.runDeferredEvents(Display.java:3931)
-	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3534)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1170)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1059)
-	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:153)
-	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:667)
-	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:336)
-	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:597)
-	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:148)
-	at com.xilinx.ide.application.ui.Application.start(Application.java:78)
-	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:196)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:134)
-	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:104)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:388)
-	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:243)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
-	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
-	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:656)
-	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:592)
-	at org.eclipse.equinox.launcher.Main.run(Main.java:1498)
+12:30:56 INFO  : Result from executing command 'getProjects': design_1_wrapper
+12:30:56 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
+12:31:35 ERROR : Failed to openhw "U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa"
+Reason: ERROR: [Common 17-39] 'hsi::open_hw_design' failed due to earlier errors.
+
+12:33:49 INFO  : Result from executing command 'getProjects': design_1_wrapper
+12:33:49 INFO  : Result from executing command 'getPlatforms': design_1_wrapper|U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/design_1_wrapper.xpfm
+12:33:50 INFO  : Checking for BSP changes to sync application flags for project 'setup'...
+12:34:29 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:34:29 INFO  : Jtag cable 'Digilent Zed 210248B9DA75' is selected.
+12:34:29 INFO  : 'jtag frequency' command is executed.
+12:34:29 INFO  : Context for 'APU' is selected.
+12:34:30 INFO  : System reset is completed.
+12:34:33 INFO  : 'after 3000' command is executed.
+12:34:33 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA75" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA75-23727093-0"}' command is executed.
+12:34:35 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/bitstream/design_1_wrapper.bit"
+12:34:35 INFO  : Context for 'APU' is selected.
+12:34:35 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+12:34:35 INFO  : 'configparams force-mem-access 1' command is executed.
+12:34:35 INFO  : Context for 'APU' is selected.
+12:34:36 INFO  : Sourcing of 'U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/psinit/ps7_init.tcl' is done.
+12:34:36 INFO  : 'ps7_init' command is executed.
+12:34:36 INFO  : 'ps7_post_config' command is executed.
+12:34:36 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:34:36 INFO  : The application 'U:/cpre488/Labs/sw/MP-3/fsbl/setup/Debug/setup.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:34:36 INFO  : 'configparams force-mem-access 0' command is executed.
+12:34:36 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA75" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA75-23727093-0"}
+fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/sw/MP-3/fsbl/setup/Debug/setup.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:34:36 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:34:36 INFO  : 'con' command is executed.
+12:34:36 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:34:37 INFO  : Launch script is exported to file 'U:\cpre488\Labs\sw\MP-3\fsbl\.sdk\launch_scripts\single_application_debug\debugger_setup-default.tcl'
+12:35:06 INFO  : Checking for BSP changes to sync application flags for project 'setup'...
+12:35:23 INFO  : Disconnected from the channel tcfchan#6.
+12:35:24 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:35:24 INFO  : Jtag cable 'Digilent Zed 210248B9DA75' is selected.
+12:35:24 INFO  : 'jtag frequency' command is executed.
+12:35:24 INFO  : Context for 'APU' is selected.
+12:35:24 INFO  : System reset is completed.
+12:35:27 INFO  : 'after 3000' command is executed.
+12:35:27 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA75" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA75-23727093-0"}' command is executed.
+12:35:30 INFO  : FPGA configured successfully with bitstream "U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/bitstream/design_1_wrapper.bit"
+12:35:30 INFO  : Context for 'APU' is selected.
+12:35:30 INFO  : Hardware design and registers information is loaded from 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+12:35:30 INFO  : 'configparams force-mem-access 1' command is executed.
+12:35:30 INFO  : Context for 'APU' is selected.
+12:35:30 INFO  : Sourcing of 'U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/psinit/ps7_init.tcl' is done.
+12:35:30 INFO  : 'ps7_init' command is executed.
+12:35:30 INFO  : 'ps7_post_config' command is executed.
+12:35:30 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:35:31 INFO  : The application 'U:/cpre488/Labs/sw/MP-3/fsbl/setup/Debug/setup.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:35:31 INFO  : 'configparams force-mem-access 0' command is executed.
+12:35:31 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent Zed 210248B9DA75" && level==0 && jtag_device_ctx=="jsn-Zed-210248B9DA75-23727093-0"}
+fpga -file U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source U:/cpre488/Labs/sw/MP-3/fsbl/setup/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow U:/cpre488/Labs/sw/MP-3/fsbl/setup/Debug/setup.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:35:31 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:35:31 INFO  : 'con' command is executed.
+12:35:31 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:35:31 INFO  : Launch script is exported to file 'U:\cpre488\Labs\sw\MP-3\fsbl\.sdk\launch_scripts\single_application_debug\debugger_setup-default.tcl'

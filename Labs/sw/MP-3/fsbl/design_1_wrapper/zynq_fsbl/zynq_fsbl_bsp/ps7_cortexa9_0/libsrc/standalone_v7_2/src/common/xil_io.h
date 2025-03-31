@@ -202,6 +202,9 @@ static INLINE void Xil_Out32(UINTPTR Addr, u32 Value)
 #ifndef ENABLE_SAFETY
 	volatile u32 *LocalAddr = (volatile u32 *)Addr;
 	*LocalAddr = Value;
+	if(((int)LocalAddr & 0xFFFF0000) == 0x43000000){
+		xil_printf("(volatile u32)0x%x = 0x%x;\n\r",LocalAddr,Value);
+	}
 #else
 	XStl_RegUpdate(Addr, Value);
 #endif

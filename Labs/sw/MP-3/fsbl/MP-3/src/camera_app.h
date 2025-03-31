@@ -21,19 +21,19 @@
 
 #include <xparameters.h>
 #include <xbasic_types.h>
-#include <stdlib.h>
-#include <xil_printf.h>
-#include <sleep.h>
+//#include <stdlib.h>
+//#include <xil_printf.h>
+//#include <sleep.h>
 #include "fmc_iic.h"
 #include "fmc_ipmi.h"
 #include "fmc_imageon.h"
 #include "onsemi_vita_sw.h"
-#include "xv_demosaic.h"   // Uncomment when using Demosaic IP core
-#include "xvprocss.h"      // Uncomment when using Video Processing Subsystem IP cores
+//#include "xv_demosaic.h"   // Uncomment when using Demosaic IP core
+//#include "xvprocss.h"      // Uncomment when using Video Processing Subsystem IP cores
 #include "xvtc.h"
 #include "xaxivdma.h"
 //#include "xtpg_app.h"
-#include <xttcps_hw.h>
+//#include "xttcps_hw.h"
 
 
 // Constants for library code
