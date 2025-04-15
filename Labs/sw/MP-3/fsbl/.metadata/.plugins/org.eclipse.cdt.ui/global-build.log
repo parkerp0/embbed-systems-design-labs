@@ -1,6 +1,2312 @@
-Nothing to build in platform 'design_1_wrapper'
+Failed to do platform clean.
+    invoked from within
+"::tcf::eval -progress {apply {{msg} {puts $msg}}} {tcf_send_command tcfchan#0 xsdb eval s es {{platform active design_1_wrapper; platform clean}}}"
+    (procedure "::tcf::send_command" line 4)
+    invoked from within
+"tcf send_command $::xsdb::curchan xsdb eval s es [list "platform active $PLATFORM_NAME; platform clean"]"
+    invoked from within
+"if { $iswindows == 1 } {    
 
-15:32:53 **** Incremental Build of configuration Debug for project MP-3 ****
+    set XSDB_PORT [lindex $argv 0]
+    set PLATFORM_NAME [lindex $argv 1]
+    set arglen [llength $argv]
+    set lastind..."
+    (file "C:/Xilinx/Vitis/2020.1\scripts\vitis\util\buildplatform.tcl" line 11)
+
+12:38:20 Build Finished (took 11s.567ms)
+
+12:38:21 **** Clean-only build of configuration Debug for project MP-3 ****
+make clean 
+rm -rf  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_generator.o ./src/video_resolution.o  ./src/fsbl_handoff.d  ./src/camera_app.d ./src/fmc_imageon_utils.d ./src/fsbl_hooks.d ./src/image_mover.d ./src/main.d ./src/md5.d ./src/nand.d ./src/nor.d ./src/pcap.d ./src/ps7_init.d ./src/qspi.d ./src/rsa.d ./src/sd.d ./src/video_detector.d ./src/video_generator.d ./src/video_resolution.d  MP-3.elf.size  MP-3.elf
+' '
+12:38:26 **** Build of project design_1_wrapper ****
+buildplatform.bat 51300 design_1_wrapper  
+XSDB Server Channel: tcfchan#2
+Building the zynq_fsbl application.
+make -C zynq_fsbl_bsp
+
+make[1]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp'
+
+"Running Make include in ps7_cortexa9_0/libsrc/axis_switch_v1_3/src"
+
+make -C ps7_cortexa9_0/libsrc/axis_switch_v1_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axis_s
+witch_v1_3/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axis_sw
+itch_v1_3/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axivdm
+a_v6_7/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axivdma
+_v6_7/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+ard -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/coresi
+ghtps_dcc_v1_7/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/coresig
+htps_dcc_v1_7/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/cpu_co
+rtexa9_v2_9/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/cpu_cor
+texa9_v2_9/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ddrps_
+v1_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ddrps_v
+1_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/devcfg
+_v3_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/devcfg_
+v3_6/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/dmaps_
+v2_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/dmaps_v
+2_6/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/emacps
+_v3_11/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/emacps_
+v3_11/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpiops
+_v3_7/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpiops_
+v3_7/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpio_v
+4_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpio_v4
+_6/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/iic_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/iic_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/iic_v3
+_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/iic_v3_
+6/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/qspips
+_v3_7/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/qspips_
+v3_7/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scugic
+_v4_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scugic_
+v4_2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scutim
+er_v2_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scutime
+r_v2_2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scuwdt
+_v2_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scuwdt_
+v2_2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/sdps_v
+3_9/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/sdps_v3
+_9/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standa
+lone_v7_2/src'
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standa
+lone_v7_2/src/profile'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standal
+one_v7_2/src/profile'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standal
+one_v7_2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ttcps_
+v3_11/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ttcps_v
+3_11/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/uartps
+_v3_9/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/uartps_
+v3_9/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/usbps_
+v2_5/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/usbps_v
+2_5/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/video_common_v4_9/src"
+
+make -C ps7_cortexa9_0/libsrc/video_common_v4_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/video_
+common_v4_9/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/video_c
+ommon_v4_9/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/vprocss_v2_7/src"
+
+make -C ps7_cortexa9_0/libsrc/vprocss_v2_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vprocs
+s_v2_7/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vprocss
+_v2_7/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8
+_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8_
+2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_csc_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/v_csc_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_
+v2_4/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_v
+2_4/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-
+eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=ha
+rd -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_dein
+terlacer_v7_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_deint
+erlacer_v7_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demo
+saic_v1_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demos
+aic_v1_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+d -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcre
+sampler_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcres
+ampler_v3_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hsca
+ler_v3_3/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hscal
+er_v3_3/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lett
+erbox_v2_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lette
+rbox_v2_2/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+d -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcre
+sampler_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcres
+ampler_v3_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vsca
+ler_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vscal
+er_v3_1/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xadcps
+_v2_4/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xadcps_
+v2_4/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/xilffs_v4_3/src"
+
+make -C ps7_cortexa9_0/libsrc/xilffs_v4_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilffs
+_v4_3/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilffs_
+v4_3/src'
+
+"Running Make include in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilrsa
+_v1_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilrsa_
+v1_6/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/axis_switch_v1_3/src"
+
+make -C ps7_cortexa9_0/libsrc/axis_switch_v1_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axis_s
+witch_v1_3/src'
+
+"Compiling axis_switch"
+
+arm-none-eabi-ar: creating ../../../lib/libxil.a
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axis_sw
+itch_v1_3/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axivdm
+a_v6_7/src'
+
+"Compiling axivdma"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/axivdma
+_v6_7/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/coresi
+ghtps_dcc_v1_7/src'
+
+"Compiling coresightps_dcc"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/coresig
+htps_dcc_v1_7/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/cpu_co
+rtexa9_v2_9/src'
+
+"Compiling cpu_cortexa9"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/cpu_cor
+texa9_v2_9/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ddrps_
+v1_1/src'
+
+"Compiling ddrps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ddrps_v
+1_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/devcfg
+_v3_6/src'
+
+"Compiling devcfg"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/devcfg_
+v3_6/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/dmaps_
+v2_6/src'
+
+"Compiling dmaps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/dmaps_v
+2_6/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/emacps
+_v3_11/src'
+
+"Compiling emacps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/emacps_
+v3_11/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpiops
+_v3_7/src'
+
+"Compiling gpiops"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpiops_
+v3_7/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+les -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpio_v
+4_6/src'
+
+"Compiling gpio"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/gpio_v4
+_6/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/iic_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/iic_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+es -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/iic_v3
+_6/src'
+
+"Compiling iic"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/iic_v3_
+6/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/qspips
+_v3_7/src'
+
+"Compiling qspips"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/qspips_
+v3_7/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scugic
+_v4_2/src'
+
+"Compiling scugic"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scugic_
+v4_2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scutim
+er_v2_2/src'
+
+"Compiling scutimer"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scutime
+r_v2_2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scuwdt
+_v2_2/src'
+
+"Compiling scuwdt"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/scuwdt_
+v2_2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+les -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/sdps_v
+3_9/src'
+
+"Compiling sdps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/sdps_v3
+_9/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standa
+lone_v7_2/src'
+
+"Compiling standalone"
+
+In file included from usleep.c:34:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from xil_sleeptimer.c:32:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from xtime_l.c:27:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from sleep.c:31:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standa
+lone_v7_2/src/profile'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standal
+one_v7_2/src/profile'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/standal
+one_v7_2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ttcps_
+v3_11/src'
+
+"Compiling ttcps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/ttcps_v
+3_11/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/uartps
+_v3_9/src'
+
+"Compiling uartps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/uartps_
+v3_9/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/usbps_
+v2_5/src'
+
+"Compiling usbps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/usbps_v
+2_5/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/video_common_v4_9/src"
+
+make -C ps7_cortexa9_0/libsrc/video_common_v4_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/video_
+common_v4_9/src'
+
+"Compiling video_common"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/video_c
+ommon_v4_9/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/vprocss_v2_7/src"
+
+make -C ps7_cortexa9_0/libsrc/vprocss_v2_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vprocs
+s_v2_7/src'
+
+"Compiling Video Processing Subsystem"
+
+In file included from ../../../include/xstatus.h:29,
+                 from xvprocss.h:198,
+                 from xvprocss.c:46:
+xvprocss.c: In function 'XVprocSs_GetPictureGain':
+xvprocss.c:2021:27: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2021 |   Xil_AssertNonvoid((ChId >= XVPROCSS_COLOR_CH_Y_RED) &&
+      |                           ^~
+../../../include/xil_assert.h:106:9: note: in definition of macro 'Xil_AssertNonvoid'
+  106 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureGain':
+xvprocss.c:2068:24: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2068 |   Xil_AssertVoid((ChId >= XVPROCSS_COLOR_CH_Y_RED) &&
+      |                        ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorStdIn':
+xvprocss.c:2164:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2164 |   Xil_AssertVoid((NewVal >= XVIDC_BT_2020) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorStdOut':
+xvprocss.c:2200:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2200 |   Xil_AssertVoid((NewVal >= XVIDC_BT_2020) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorRange':
+xvprocss.c:2260:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2260 |   Xil_AssertVoid((NewVal >= XVIDC_CR_16_235) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPIPBackgroundColor':
+xvprocss.c:2347:27: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2347 |   Xil_AssertVoid((ColorId >= XLBOX_BKGND_BLACK) &&
+      |                           ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vprocss
+_v2_7/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+es -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8
+_2/src'
+
+"Compiling video timing controller"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8
+_2/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8_
+2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/vtc_v8_
+2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_csc_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/v_csc_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_
+v2_4/src'
+
+"Compiling v_csc"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_
+v2_4/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_v
+2_4/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_csc_v
+2_4/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_dein
+terlacer_v7_1/src'
+
+"Compiling v_deinterlacer"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_dein
+terlacer_v7_1/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_deint
+erlacer_v7_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_deint
+erlacer_v7_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demo
+saic_v1_1/src'
+
+"Compiling v_demosaic"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demo
+saic_v1_1/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demos
+aic_v1_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_demos
+aic_v1_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcre
+sampler_v3_1/src'
+
+"Compiling v_hcresampler"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcre
+sampler_v3_1/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcres
+ampler_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hcres
+ampler_v3_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hsca
+ler_v3_3/src'
+
+"Compiling v_hscaler"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hsca
+ler_v3_3/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hscal
+er_v3_3/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_hscal
+er_v3_3/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lett
+erbox_v2_2/src'
+
+"Compiling v_letterbox"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lett
+erbox_v2_2/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lette
+rbox_v2_2/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_lette
+rbox_v2_2/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcre
+sampler_v3_1/src'
+
+"Compiling v_vcresampler"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcre
+sampler_v3_1/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcres
+ampler_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vcres
+ampler_v3_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vsca
+ler_v3_1/src'
+
+"Compiling v_vscaler"
+
+make[3]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vsca
+ler_v3_1/src'
+
+make[3]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vscal
+er_v3_1/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/v_vscal
+er_v3_1/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xadcps
+_v2_4/src'
+
+"Compiling xadcps"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xadcps_
+v2_4/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xilffs_v4_3/src"
+
+make -C ps7_cortexa9_0/libsrc/xilffs_v4_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilffs
+_v4_3/src'
+
+"Compiling XilFFs Library"
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilffs_
+v4_3/src'
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+make[2]: Entering directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilrsa
+_v1_6/src'
+
+make[2]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp/ps7_cortexa9_0/libsrc/xilrsa_
+v1_6/src'
+
+'Finished building libraries'
+
+make[1]: Leaving directory 'U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/zynq_fsbl/zynq_fsbl_bsp'
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c sd.c -o sd.o -Izynq_fsbl_bsp/ps7_cort
+exa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c nand.c -o nand.o -Izynq_fsbl_bsp/ps7_
+cortexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c image_mover.c -o image_mover.o -Izynq
+_fsbl_bsp/ps7_cortexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c md5.c -o md5.o -Izynq_fsbl_bsp/ps7_co
+rtexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c fsbl_hooks.c -o fsbl_hooks.o -Izynq_f
+sbl_bsp/ps7_cortexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c main.c -o main.o -Izynq_fsbl_bsp/ps7_
+cortexa9_0/include -I.
+
+In file included from main.c:115:
+zynq_fsbl_bsp/ps7_cortexa9_0/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c rsa.c -o rsa.o -Izynq_fsbl_bsp/ps7_co
+rtexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c nor.c -o nor.o -Izynq_fsbl_bsp/ps7_co
+rtexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c qspi.c -o qspi.o -Izynq_fsbl_bsp/ps7_
+cortexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c ps7_init.c -o ps7_init.o -Izynq_fsbl_
+bsp/ps7_cortexa9_0/include -I.
+
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c pcap.c -o pcap.o -Izynq_fsbl_bsp/ps7_
+cortexa9_0/include -I.
+
+In file included from pcap.c:78:
+zynq_fsbl_bsp/ps7_cortexa9_0/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+arm-none-eabi-gcc -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -O2 -c -c fsbl_handoff.S -o fsbl_handoff.o -Izy
+nq_fsbl_bsp/ps7_cortexa9_0/include -I.
+
+arm-none-eabi-gcc -o executable.elf  sd.o  nand.o  image_mover.o  md5.o  fsbl_hooks.o  main.o  rsa.o  nor.o  qspi.o  ps7_init.o
+  pcap.o  fsbl_handoff.o -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=
+hard -Wl,-build-id=none -specs=Xilinx.spec  -lrsa -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxi
+l,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group                                              -Wl,--
+gc-sections -Lzynq_fsbl_bsp/ps7_cortexa9_0/lib -L./ -Tlscript.ld
+
+Building the BSP Library for domain  - domain_ps7_cortexa9_0 on processor ps7_cortexa9_0
+"Running Make include in ps7_cortexa9_0/libsrc/axis_switch_v1_3/src"
+
+make -C ps7_cortexa9_0/libsrc/axis_switch_v1_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+ard -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/fmc_iic_sw_v2_03_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_iic_sw_v2_03_a/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+d -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/fmc_imageon_sw_v2_01_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_imageon_sw_v2_01_a/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-no
+ne-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi
+=hard -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/fmc_ipmi_sw_v2_02_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_ipmi_sw_v2_02_a/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-
+eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=ha
+rd -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/iic_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/iic_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/onsemi_vita_sw_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/onsemi_vita_sw_v3_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-
+eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=ha
+rd -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/video_common_v4_9/src"
+
+make -C ps7_cortexa9_0/libsrc/video_common_v4_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/vprocss_v2_7/src"
+
+make -C ps7_cortexa9_0/libsrc/vprocss_v2_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_csc_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/v_csc_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-
+eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=ha
+rd -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+d -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+d -nostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/xilffs_v4_3/src"
+
+make -C ps7_cortexa9_0/libsrc/xilffs_v4_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make include in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/axis_switch_v1_3/src"
+
+make -C ps7_cortexa9_0/libsrc/axis_switch_v1_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+"Compiling axis_switch"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/axivdma_v6_7/src"
+
+make -C ps7_cortexa9_0/libsrc/axivdma_v6_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+"Compiling axivdma"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src"
+
+make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+ -nostartfiles -g -Wall -Wextra"
+
+"Compiling coresightps_dcc"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src"
+
+make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+"Compiling cpu_cortexa9"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/ddrps_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/ddrps_v1_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+"Compiling ddrps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/devcfg_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/devcfg_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling devcfg"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/dmaps_v2_6/src"
+
+make -C ps7_cortexa9_0/libsrc/dmaps_v2_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+"Compiling dmaps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/emacps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/emacps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+"Compiling emacps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/fmc_iic_sw_v2_03_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_iic_sw_v2_03_a/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+"Compiling fmc_iic_sw"
+
+fmc_iic_axi.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_iic_axi.c:61:
+fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_iic.h:57,
+                 from fmc_iic_axi.c:61:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+fmc_iic_axi.c: In function 'fmc_iic_axi_IicRead':
+fmc_iic_axi.c:299:11: warning: unused variable 'TestStatus' [-Wunused-variable]
+  299 |   XStatus TestStatus=XST_FAILURE;
+      |           ^~~~~~~~~~
+fmc_iic_axi.c: In function 'fmc_iic_axi_IicERead':
+fmc_iic_axi.c:432:11: warning: unused variable 'TestStatus' [-Wunused-variable]
+  432 |   XStatus TestStatus=XST_FAILURE;
+      |           ^~~~~~~~~~
+fmc_iic_sg.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_iic_sg.c:61:
+fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_iic.h:57,
+                 from fmc_iic_sg.c:61:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+"Running Make libs in ps7_cortexa9_0/libsrc/fmc_imageon_sw_v2_01_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_imageon_sw_v2_01_a/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-
+eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=ha
+rd -nostartfiles -g -Wall -Wextra"
+
+"Compiling fmc_imageon_sw"
+
+fmc_imageon.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_imageon.c:76:
+../../../include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../../../include/fmc_iic.h:57,
+                 from fmc_imageon.c:76:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from fmc_imageon.c:77:
+fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+fmc_imageon.c: In function 'fmc_imageon_init':
+fmc_imageon.c:99:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+   99 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_iic_mux':
+fmc_imageon.c:208:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  208 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_iic_config2':
+fmc_imageon.c:277:19: warning: comparison of integer expressions of different signedness: 'int' and 'Xuint32' {aka 'long unsigned int'} [-Wsign-compare]
+  277 |    for ( i = 0; i < ConfigLength; i++ )
+      |                   ^
+fmc_imageon.c:274:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  274 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_iic_config3':
+fmc_imageon.c:302:19: warning: comparison of integer expressions of different signedness: 'int' and 'Xuint32' {aka 'long unsigned int'} [-Wsign-compare]
+  302 |    for ( i = 0; i < ConfigLength; i++ )
+      |                   ^
+fmc_imageon.c:299:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  299 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: At top level:
+fmc_imageon.c:316:1: warning: missing braces around initializer [-Wmissing-braces]
+  316 | {
+      | ^
+  317 |    0x00, 0x81, // Byte 00 - 10000001
+      |    {         }
+  318 |    0x01, 0x01, // Byte 01 - 00000000
+      |    {         }
+......
+  322 |    0x02, 0xB4, // [  7] = M1 = 1 (PLL1 Clock)
+      |    {         }
+  323 |                // [1:0] = PDIV1[9:8] =
+  324 |    0x03, 0x02, // [7:0] = PDIV1[7:0] = 2
+      |    {         }
+  325 |    0x04, 0x02, // Byte 04 - 00000010
+      |    {         }
+  326 |    0x05, 0x50, // Byte 05 - 01010000
+      |    {         }
+  327 |    0x06, 0x60, // Byte 06 - 01100000
+      |    {         }
+  328 |    0x07, 0x00, // Byte 07 - 00000000
+      |    {         }
+  329 |    0x08, 0x00, // Byte 08 - 00000000
+      |    {         }
+  330 |    0x09, 0x00, // Byte 09 - 00000000
+      |    {         }
+  331 |    0x0A, 0x00, // Byte 10 - 00000000
+      |    {         }
+  332 |    0x0B, 0x00, // Byte 11 - 00000000
+      |    {         }
+  333 |    0x0C, 0x00, // Byte 12 - 00000000
+      |    {         }
+  334 |    0x0D, 0x00, // Byte 13 - 00000000
+      |    {         }
+  335 |    0x0E, 0x00, // Byte 14 - 00000000
+      |    {         }
+  336 |    0x0F, 0x00, // Byte 15 - 00000000
+      |    {         }
+  337 |    0x10, 0x00, // Byte 16 - 00000000
+      |    {         }
+  338 |    0x11, 0x00, // Byte 17 - 00000000
+      |    {         }
+  339 |    0x12, 0x00, // Byte 18 - 00000000
+      |    {         }
+  340 |    0x13, 0x00, // Byte 19 - 00000000
+      |    {         }
+  341 |    //0x14, 0xED, // Byte 20 - 11101101
+  342 |    0x14, 0x6D, // [  7] = MUX1 = 0 (PLL1)
+      |    {         }
+......
+  345 |    0x15, 0x02, // Byte 21 - 00000010
+      |    {         }
+......
+  348 |    0x16, 0x00, // [6:0] = PDIV2 = 0 (reset and stand-by)
+      |    {         }
+  349 |    0x17, 0x00, // [6:0] = PDIV3 = 0 (reset and stand-by)
+      |    {         }
+......
+  360 |    0x18, 0x00, // [7:0] = PLL1_0N[11:4] = 00000000
+      |    {         }
+  361 |    0x19, 0xB0, // [7:4] = PLL1_0N[3:0] = 1011
+      |    {         }
+  362 |                // [3:0] = PLL1_0R[8:5] = 0000
+  363 |    0x1A, 0x02, // [7:3] = PLL1_0R[4:0] = 00000
+      |    {         }
+  364 |                // [2:0] = PLL1_0Q[5:3] = 010
+  365 |    0x1B, 0xC9, // [7:5] = PLL1_0Q[2:0] = 110
+      |    {         }
+......
+  378 |    0x1C, 0x00, // [7:0] = PLL1_1N[11:4] = 00000000
+      |    {         }
+  379 |    0x1D, 0xB0, // [7:4] = PLL1_1N[3:0] = 1011
+      |    {         }
+  380 |                // [3:0] = PLL1_1R[8:5] = 0000
+  381 |    0x1E, 0x02, // [7:3] = PLL1_1R[4:0] = 00000
+      |    {         }
+  382 |                // [2:0] = PLL1_1Q[5:3] = 010
+  383 |    0x1F, 0xC9  // [7:5] = PLL1_1Q[2:0] = 110
+      |    {
+......
+  386 | };
+      | }
+fmc_imageon.c:401:1: warning: missing braces around initializer [-Wmissing-braces]
+  401 | {
+      | ^
+  402 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  403 |                  // [1:0] = Pdiv1[9:8]
+  404 |    0x03, 0x04,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  405 |    0x18, 0x3E,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  406 |    0x19, 0xF7,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  407 |                  // [3:0] = PLL1_0R[8:5]
+  408 |    0x1A, 0x13,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  409 |                  // [2:0] = PLL1_0Q[5:3]
+  410 |    0x1B, 0xAC    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  413 | };
+      | }
+fmc_imageon.c:428:1: warning: missing braces around initializer [-Wmissing-braces]
+  428 | {
+      | ^
+  429 |    0x02, 0x34,   // [  7] = M1 = 0 (PLL1 bypassed)
+      |    {         }
+  430 |                  // [1:0] = Pdiv1[9:8]
+  431 |    0x03, 0x01,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  432 |    0x18, 0x00,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  433 |    0x19, 0x10,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  434 |                  // [3:0] = PLL1_0R[8:5]
+  435 |    0x1A, 0x02,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  436 |                  // [2:0] = PLL1_0Q[5:3]
+  437 |    0x1B, 0x10    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  440 | };
+      | }
+fmc_imageon.c:456:1: warning: missing braces around initializer [-Wmissing-braces]
+  456 | {
+      | ^
+  457 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  458 |                  // [1:0] = Pdiv1[9:8]
+  459 |    0x03, 0x02,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  460 |    0x18, 0x05,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  461 |    0x19, 0x00,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  462 |                  // [3:0] = PLL1_0R[8:5]
+  463 |    0x1A, 0x9A,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  464 |                  // [2:0] = PLL1_0Q[5:3]
+  465 |    0x1B, 0xEC    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  468 | };
+      | }
+fmc_imageon.c:483:1: warning: missing braces around initializer [-Wmissing-braces]
+  483 | {
+      | ^
+  484 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  485 |                  // [1:0] = Pdiv1[9:8]
+  486 |    0x03, 0x02,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  487 |    0x18, 0x08,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  488 |    0x19, 0x20,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  489 |                  // [3:0] = PLL1_0R[8:5]
+  490 |    0x1A, 0x3A,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  491 |                  // [2:0] = PLL1_0Q[5:3]
+  492 |    0x1B, 0x69    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  495 | };
+      | }
+fmc_imageon.c:510:1: warning: missing braces around initializer [-Wmissing-braces]
+  510 | {
+      | ^
+  511 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  512 |                  // [1:0] = Pdiv1[9:8]
+  513 |    0x03, 0x02,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  514 |    0x18, 0x00,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  515 |    0x19, 0xB0,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  516 |                  // [3:0] = PLL1_0R[8:5]
+  517 |    0x1A, 0x02,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  518 |                  // [2:0] = PLL1_0Q[5:3]
+  519 |    0x1B, 0xC9    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  522 | };
+      | }
+fmc_imageon.c:537:1: warning: missing braces around initializer [-Wmissing-braces]
+  537 | {
+      | ^
+  538 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  539 |                  // [1:0] = Pdiv1[9:8]
+  540 |    0x03, 0x01,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  541 |    0x18, 0x06,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  542 |    0x19, 0xE0,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  543 |                  // [3:0] = PLL1_0R[8:5]
+  544 |    0x1A, 0x42,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  545 |                  // [2:0] = PLL1_0Q[5:3]
+  546 |    0x1B, 0x08    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  549 | };
+      | }
+fmc_imageon.c:564:1: warning: missing braces around initializer [-Wmissing-braces]
+  564 | {
+      | ^
+  565 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  566 |                  // [1:0] = Pdiv1[9:8]
+  567 |    0x03, 0x01,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  568 |    0x18, 0x00,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  569 |    0x19, 0xB0,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  570 |                  // [3:0] = PLL1_0R[8:5]
+  571 |    0x1A, 0x02,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  572 |                  // [2:0] = PLL1_0Q[5:3]
+  573 |    0x1B, 0xC9    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  576 | };
+      | }
+fmc_imageon.c:591:1: warning: missing braces around initializer [-Wmissing-braces]
+  591 | {
+      | ^
+  592 |    0x02, 0xB4,   // [  7] = M1 = 1 (PLL1 clock)
+      |    {         }
+  593 |                  // [1:0] = Pdiv1[9:8]
+  594 |    0x03, 0x01,   // [7:0] = Pdiv1[7:0]
+      |    {         }
+  595 |    0x18, 0x00,   // [7:0] = PLL1_0N[11:4]
+      |    {         }
+  596 |    0x19, 0x60,   // [7:4] = PLL1_0N[3:0]
+      |    {         }
+  597 |                  // [3:0] = PLL1_0R[8:5]
+  598 |    0x1A, 0x03,   // [7:3] = PLL1_0R[4:0]
+      |    {         }
+  599 |                  // [2:0] = PLL1_0Q[5:3]
+  600 |    0x1B, 0x0A    // [7:5] = PLL1_0Q[2:0]
+      |    {
+......
+  603 | };
+      | }
+fmc_imageon.c: In function 'fmc_imageon_vclk_init':
+fmc_imageon.c:624:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  624 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c:623:11: warning: unused variable 'xdata' [-Wunused-variable]
+  623 |    Xuint8 xdata;
+      |           ^~~~~
+fmc_imageon.c:622:8: warning: unused variable 'dev' [-Wunused-variable]
+  622 |    int dev;
+      |        ^~~
+fmc_imageon.c: In function 'fmc_imageon_vclk_config':
+fmc_imageon.c:659:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  659 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c:658:8: warning: unused variable 'dev' [-Wunused-variable]
+  658 |    int dev;
+      |        ^~~
+fmc_imageon.c: At top level:
+fmc_imageon.c:731:1: warning: missing braces around initializer [-Wmissing-braces]
+  731 | {
+      | ^
+fmc_imageon.c:737:1: warning: missing braces around initializer [-Wmissing-braces]
+  737 | {
+      | ^
+fmc_imageon.c:750:1: warning: missing braces around initializer [-Wmissing-braces]
+  750 | {
+      | ^
+fmc_imageon.c:755:1: warning: missing braces around initializer [-Wmissing-braces]
+  755 | {
+      | ^
+fmc_imageon.c:765:1: warning: missing braces around initializer [-Wmissing-braces]
+  765 | {
+      | ^
+fmc_imageon.c:817:1: warning: missing braces around initializer [-Wmissing-braces]
+  817 | {
+      | ^
+fmc_imageon.c: In function 'fmc_imageon_hdmii_init':
+fmc_imageon.c:857:12: warning: unused variable 'reg' [-Wunused-variable]
+  857 |    Xuint32 reg;
+      |            ^~~
+fmc_imageon.c:856:11: warning: unused variable 'num_bytes' [-Wunused-variable]
+  856 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c:855:11: warning: unused variable 'i2c_data' [-Wunused-variable]
+  855 |    Xuint8 i2c_data;
+      |           ^~~~~~~~
+fmc_imageon.c:854:11: warning: unused variable 'i2c_address' [-Wunused-variable]
+  854 |    Xuint8 i2c_address;
+      |           ^~~~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_set_hpd':
+fmc_imageon.c:932:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  932 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_set_rst':
+fmc_imageon.c:965:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  965 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_get_int':
+fmc_imageon.c:998:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+  998 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_get_lock':
+fmc_imageon.c:1021:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+ 1021 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_get_timing':
+fmc_imageon.c:1063:12: warning: variable 'Field1TotalHeight' set but not used [-Wunused-but-set-variable]
+ 1063 |    Xuint32 Field1TotalHeight;
+      |            ^~~~~~~~~~~~~~~~~
+fmc_imageon.c:1062:12: warning: variable 'Field1BackPorch' set but not used [-Wunused-but-set-variable]
+ 1062 |    Xuint32 Field1BackPorch;
+      |            ^~~~~~~~~~~~~~~
+fmc_imageon.c:1061:12: warning: variable 'Field1SyncWidth' set but not used [-Wunused-but-set-variable]
+ 1061 |    Xuint32 Field1SyncWidth;
+      |            ^~~~~~~~~~~~~~~
+fmc_imageon.c:1060:12: warning: variable 'Field1FrontPorch' set but not used [-Wunused-but-set-variable]
+ 1060 |    Xuint32 Field1FrontPorch;
+      |            ^~~~~~~~~~~~~~~~
+fmc_imageon.c:1059:12: warning: variable 'Field1Height' set but not used [-Wunused-but-set-variable]
+ 1059 |    Xuint32 Field1Height;
+      |            ^~~~~~~~~~~~
+fmc_imageon.c:1058:12: warning: variable 'Field0TotalHeight' set but not used [-Wunused-but-set-variable]
+ 1058 |    Xuint32 Field0TotalHeight;
+      |            ^~~~~~~~~~~~~~~~~
+fmc_imageon.c:1053:12: warning: variable 'TotalLineWidth' set but not used [-Wunused-but-set-variable]
+ 1053 |    Xuint32 TotalLineWidth;
+      |            ^~~~~~~~~~~~~~
+fmc_imageon.c:1042:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+ 1042 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: At top level:
+fmc_imageon.c:1134:1: warning: missing braces around initializer [-Wmissing-braces]
+ 1134 | {
+      | ^
+fmc_imageon.c:1222:1: warning: missing braces around initializer [-Wmissing-braces]
+ 1222 | {
+      | ^
+fmc_imageon.c: In function 'fmc_imageon_hdmio_init':
+fmc_imageon.c:1280:46: warning: implicit declaration of function 'xil_printf'; did you mean 'viprintf'? [-Wimplicit-function-declaration]
+ 1280 |                    if ( pContext->bVerbose ) xil_printf( "\tSetting I2C config sequence for HDMI Mode\n\r" );
+      |                                              ^~~~~~~~~~
+      |                                              viprintf
+fmc_imageon.c: In function 'fmc_imageon_hdmio_set_pd':
+fmc_imageon.c:1375:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+ 1375 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmio_get_hpd':
+fmc_imageon.c:1408:11: warning: variable 'num_bytes' set but not used [-Wunused-but-set-variable]
+ 1408 |    Xuint8 num_bytes;
+      |           ^~~~~~~~~
+fmc_imageon.c: In function 'fmc_imageon_hdmii_init2':
+fmc_imageon.c:851:1: warning: control reaches end of non-void function [-Wreturn-type]
+  851 | }
+      | ^
+"Running Make libs in ps7_cortexa9_0/libsrc/fmc_ipmi_sw_v2_02_a/src"
+
+make -C ps7_cortexa9_0/libsrc/fmc_ipmi_sw_v2_02_a/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+"Compiling fmc_ipmi_sw"
+
+fmc_ipmi.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_ipmi.c:54:
+../../../include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../../../include/fmc_iic.h:57,
+                 from fmc_ipmi.c:54:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from fmc_ipmi.c:56:
+fmc_ipmi_fru.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+fmc_ipmi.c: In function 'fmc_ipmi_detect':
+fmc_ipmi.c:112:4: warning: implicit declaration of function 'xil_printf'; did you mean 'viprintf'? [-Wimplicit-function-declaration]
+  112 |    xil_printf("FMC Module Validation\n\r" );
+      |    ^~~~~~~~~~
+      |    viprintf
+fmc_ipmi.c:130:13: warning: implicit declaration of function 'strcmp' [-Wimplicit-function-declaration]
+  130 |       if ( !strcmp( board_info.prod, szExpected ) )
+      |             ^~~~~~
+fmc_ipmi_fru.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_ipmi_fru.c:76:
+fmc_ipmi_fru.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from fmc_ipmi_fru.h:53,
+                 from fmc_ipmi_fru.c:76:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from fmc_ipmi_fru.h:201,
+                 from fmc_ipmi_fru.c:76:
+../../../include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+fmc_ipmi_fru.c: In function 'fmc_ipmi_get_common_info':
+fmc_ipmi_fru.c:103:10: warning: implicit declaration of function 'xil_printf'; did you mean 'viprintf'? [-Wimplicit-function-declaration]
+  103 |          xil_printf( "[fmc_ipmi_get_common_info] FRU_I2C_ERROR (idx=%d)\n\r", idx );
+      |          ^~~~~~~~~~
+      |          viprintf
+fmc_ipmi_fru.c: In function 'fmc_ipmi_get_board_info':
+fmc_ipmi_fru.c:273:20: warning: pointer targets in assignment from 'Xuint8 *' {aka 'unsigned char *'} to 'char *' differ in signedness [-Wpointer-sign]
+  273 |    board_info->mfg = &board_info->area_data[idx+1];
+      |                    ^
+fmc_ipmi_fru.c:276:21: warning: pointer targets in assignment from 'Xuint8 *' {aka 'unsigned char *'} to 'char *' differ in signedness [-Wpointer-sign]
+  276 |    board_info->prod = &board_info->area_data[idx+1];
+      |                     ^
+fmc_ipmi_fru.c:279:23: warning: pointer targets in assignment from 'Xuint8 *' {aka 'unsigned char *'} to 'char *' differ in signedness [-Wpointer-sign]
+  279 |    board_info->serial = &board_info->area_data[idx+1];
+      |                       ^
+fmc_ipmi_fru.c:282:21: warning: pointer targets in assignment from 'Xuint8 *' {aka 'unsigned char *'} to 'char *' differ in signedness [-Wpointer-sign]
+  282 |    board_info->part = &board_info->area_data[idx+1];
+      |                     ^
+fmc_ipmi_fru.c:285:20: warning: pointer targets in assignment from 'Xuint8 *' {aka 'unsigned char *'} to 'char *' differ in signedness [-Wpointer-sign]
+  285 |    board_info->fru = &board_info->area_data[idx+1];
+      |                    ^
+fmc_ipmi_fru.c:152:8: warning: unused variable 'timeout' [-Wunused-variable]
+  152 |    int timeout;
+      |        ^~~~~~~
+fmc_ipmi_fru.c:148:11: warning: unused variable 'data' [-Wunused-variable]
+  148 |    Xuint8 data;
+      |           ^~~~
+fmc_ipmi_fru.c: In function 'get_fru_area_str':
+fmc_ipmi_fru.c:542:24: warning: pointer targets in passing argument 1 of 'buf2str' differ in signedness [-Wpointer-sign]
+  542 |   strncpy(str, buf2str(&data[off], len), len*2);
+      |                        ^~~~~~~~~~
+      |                        |
+      |                        Xuint8 * {aka unsigned char *}
+fmc_ipmi_fru.c:476:29: note: expected 'char *' but argument is of type 'Xuint8 *' {aka 'unsigned char *'}
+  476 | static char *buf2str( char *buf, int len )
+      |                       ~~~~~~^~~
+At top level:
+fmc_ipmi_fru.c:489:14: warning: 'get_fru_area_str' defined but not used [-Wunused-function]
+  489 | static char *get_fru_area_str(uint8_t * data, uint32_t * offset)
+      |              ^~~~~~~~~~~~~~~~
+"Running Make libs in ps7_cortexa9_0/libsrc/gpiops_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/gpiops_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling gpiops"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/gpio_v4_6/src"
+
+make -C ps7_cortexa9_0/libsrc/gpio_v4_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+les -g -Wall -Wextra"
+
+"Compiling gpio"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/iic_v3_6/src"
+
+make -C ps7_cortexa9_0/libsrc/iic_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+es -g -Wall -Wextra"
+
+"Compiling iic"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/onsemi_vita_sw_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/onsemi_vita_sw_v3_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+"Compiling ON Semiconductor VITA Camera Receiver Library..."
+
+onsemi_vita_sw.c:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from onsemi_vita_sw.c:85:
+../../../include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../../../include/onsemi_vita_sw.h:89,
+                 from onsemi_vita_sw.c:85:
+../../../include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+../../../include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+onsemi_vita_sw.c: In function 'onsemi_vita_spi_write':
+onsemi_vita_sw.c:672:12: warning: unused variable 'uResponse' [-Wunused-variable]
+  672 |    Xuint32 uResponse;
+      |            ^~~~~~~~~
+onsemi_vita_sw.c: In function 'onsemi_vita_spi_nop':
+onsemi_vita_sw.c:712:12: warning: unused variable 'uResponse' [-Wunused-variable]
+  712 |    Xuint32 uResponse;
+      |            ^~~~~~~~~
+onsemi_vita_sw.c: In function 'onsemi_vita_spi_write_sequence':
+onsemi_vita_sw.c:757:19: warning: comparison of integer expressions of different signedness: 'int' and 'Xuint32' {aka 'long unsigned int'} [-Wsign-compare]
+  757 |    for ( i = 0; i < uLength; i++ )
+      |                   ^
+onsemi_vita_sw.c:780:7: warning: implicit declaration of function 'usleep' [-Wimplicit-function-declaration]
+  780 |       usleep(100); // 100 usec
+      |       ^~~~~~
+onsemi_vita_sw.c:755:8: warning: unused variable 'j' [-Wunused-variable]
+  755 |    int j;
+      |        ^
+onsemi_vita_sw.c: In function 'onsemi_vita_spi_display_sequence':
+onsemi_vita_sw.c:804:19: warning: comparison of integer expressions of different signedness: 'int' and 'Xuint32' {aka 'long unsigned int'} [-Wsign-compare]
+  804 |    for ( i = 0; i < uLength; i++ )
+      |                   ^
+onsemi_vita_sw.c:802:8: warning: unused variable 'j' [-Wunused-variable]
+  802 |    int j;
+      |        ^
+onsemi_vita_sw.c: In function 'onsemi_vita_sensor_initialize':
+onsemi_vita_sw.c:966:7: warning: implicit declaration of function 'sleep' [-Wimplicit-function-declaration]
+  966 |       sleep(1); // 1 sec (time to get clocks to lock)
+      |       ^~~~~
+onsemi_vita_sw.c:860:7: warning: unused variable 'i' [-Wunused-variable]
+  860 |   int i;
+      |       ^
+onsemi_vita_sw.c: In function 'onsemi_vita_sensor_1080P60':
+onsemi_vita_sw.c:1404:15: warning: unused variable 'trigFramesPerSec' [-Wunused-variable]
+ 1404 |       Xuint32 trigFramesPerSec = 60;
+      |               ^~~~~~~~~~~~~~~~
+onsemi_vita_sw.c: In function 'onsemi_vita_set_analog_gain':
+onsemi_vita_sw.c:1497:12: warning: assignment to 'Xuint16 **' {aka 'short unsigned int **'} from incompatible pointer type 'Xuint16 *' {aka 'short unsigned int *'} [-Wincompatible-pointer-types]
+ 1497 |    seqData = &(vita_spi_again_values[id][0]);
+      |            ^
+onsemi_vita_sw.c:1503:51: warning: passing argument 2 of 'onsemi_vita_spi_display_sequence' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1503 |       onsemi_vita_spi_display_sequence( pContext, seqData, seqLen );
+      |                                                   ^~~~~~~
+      |                                                   |
+      |                                                   Xuint16 ** {aka short unsigned int **}
+onsemi_vita_sw.c:798:72: note: expected 'Xuint16 (*)[3]' {aka 'short unsigned int (*)[3]'} but argument is of type 'Xuint16 **' {aka 'short unsigned int **'}
+  798 | int onsemi_vita_spi_display_sequence( onsemi_vita_t *pContext, Xuint16 pConfig[][3], Xuint32 uLength )
+      |                                                                ~~~~~~~~^~~~~~~~~~~~
+onsemi_vita_sw.c:1505:46: warning: passing argument 2 of 'onsemi_vita_spi_write_sequence' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1505 |    onsemi_vita_spi_write_sequence( pContext, seqData, seqLen );
+      |                                              ^~~~~~~
+      |                                              |
+      |                                              Xuint16 ** {aka short unsigned int **}
+onsemi_vita_sw.c:751:70: note: expected 'Xuint16 (*)[3]' {aka 'short unsigned int (*)[3]'} but argument is of type 'Xuint16 **' {aka 'short unsigned int **'}
+  751 | int onsemi_vita_spi_write_sequence( onsemi_vita_t *pContext, Xuint16 pConfig[][3], Xuint32 uLength )
+      |                                                              ~~~~~~~~^~~~~~~~~~~~
+onsemi_vita_sw.c: In function 'onsemi_vita_set_digital_gain':
+onsemi_vita_sw.c:1534:12: warning: assignment to 'Xuint16 **' {aka 'short unsigned int **'} from incompatible pointer type 'Xuint16 *' {aka 'short unsigned int *'} [-Wincompatible-pointer-types]
+ 1534 |    seqData = &(vita_spi_dgain_values[0][0]);
+      |            ^
+onsemi_vita_sw.c:1540:48: warning: passing argument 2 of 'onsemi_vita_spi_display_sequence' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1540 |    onsemi_vita_spi_display_sequence( pContext, seqData, seqLen );
+      |                                                ^~~~~~~
+      |                                                |
+      |                                                Xuint16 ** {aka short unsigned int **}
+onsemi_vita_sw.c:798:72: note: expected 'Xuint16 (*)[3]' {aka 'short unsigned int (*)[3]'} but argument is of type 'Xuint16 **' {aka 'short unsigned int **'}
+  798 | int onsemi_vita_spi_display_sequence( onsemi_vita_t *pContext, Xuint16 pConfig[][3], Xuint32 uLength )
+      |                                                                ~~~~~~~~^~~~~~~~~~~~
+onsemi_vita_sw.c:1542:46: warning: passing argument 2 of 'onsemi_vita_spi_write_sequence' from incompatible pointer type [-Wincompatible-pointer-types]
+ 1542 |    onsemi_vita_spi_write_sequence( pContext, seqData, seqLen );
+      |                                              ^~~~~~~
+      |                                              |
+      |                                              Xuint16 ** {aka short unsigned int **}
+onsemi_vita_sw.c:751:70: note: expected 'Xuint16 (*)[3]' {aka 'short unsigned int (*)[3]'} but argument is of type 'Xuint16 **' {aka 'short unsigned int **'}
+  751 | int onsemi_vita_spi_write_sequence( onsemi_vita_t *pContext, Xuint16 pConfig[][3], Xuint32 uLength )
+      |                                                              ~~~~~~~~^~~~~~~~~~~~
+"Running Make libs in ps7_cortexa9_0/libsrc/qspips_v3_7/src"
+
+make -C ps7_cortexa9_0/libsrc/qspips_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling qspips"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scugic_v4_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scugic_v4_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling scugic"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scutimer_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scutimer_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+rtfiles -g -Wall -Wextra"
+
+"Compiling scutimer"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/scuwdt_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/scuwdt_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling scuwdt"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/sdps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/sdps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARC
+HIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfi
+les -g -Wall -Wextra"
+
+"Compiling sdps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/standalone_v7_2/src"
+
+make -C ps7_cortexa9_0/libsrc/standalone_v7_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+"Compiling standalone"
+
+In file included from usleep.c:34:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from xil_sleeptimer.c:32:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from xtime_l.c:27:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+In file included from sleep.c:31:
+xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+"Running Make libs in ps7_cortexa9_0/libsrc/ttcps_v3_11/src"
+
+make -C ps7_cortexa9_0/libsrc/ttcps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling ttcps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/uartps_v3_9/src"
+
+make -C ps7_cortexa9_0/libsrc/uartps_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling uartps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/usbps_v2_5/src"
+
+make -C ps7_cortexa9_0/libsrc/usbps_v2_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+"Compiling usbps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/video_common_v4_9/src"
+
+make -C ps7_cortexa9_0/libsrc/video_common_v4_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-
+as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -n
+ostartfiles -g -Wall -Wextra"
+
+"Compiling video_common"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/vprocss_v2_7/src"
+
+make -C ps7_cortexa9_0/libsrc/vprocss_v2_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+tfiles -g -Wall -Wextra"
+
+"Compiling Video Processing Subsystem"
+
+In file included from ../../../include/xstatus.h:29,
+                 from xvprocss.h:198,
+                 from xvprocss.c:46:
+xvprocss.c: In function 'XVprocSs_GetPictureGain':
+xvprocss.c:2021:27: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2021 |   Xil_AssertNonvoid((ChId >= XVPROCSS_COLOR_CH_Y_RED) &&
+      |                           ^~
+../../../include/xil_assert.h:106:9: note: in definition of macro 'Xil_AssertNonvoid'
+  106 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureGain':
+xvprocss.c:2068:24: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2068 |   Xil_AssertVoid((ChId >= XVPROCSS_COLOR_CH_Y_RED) &&
+      |                        ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorStdIn':
+xvprocss.c:2164:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2164 |   Xil_AssertVoid((NewVal >= XVIDC_BT_2020) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorStdOut':
+xvprocss.c:2200:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2200 |   Xil_AssertVoid((NewVal >= XVIDC_BT_2020) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPictureColorRange':
+xvprocss.c:2260:26: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2260 |   Xil_AssertVoid((NewVal >= XVIDC_CR_16_235) &&
+      |                          ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+xvprocss.c: In function 'XVprocSs_SetPIPBackgroundColor':
+xvprocss.c:2347:27: warning: comparison is always true due to limited range of data type [-Wtype-limits]
+ 2347 |   Xil_AssertVoid((ColorId >= XLBOX_BKGND_BLACK) &&
+      |                           ^~
+../../../include/xil_assert.h:81:9: note: in definition of macro 'Xil_AssertVoid'
+   81 |     if (Expression) {                              \
+      |         ^~~~~~~~~~
+"Running Make libs in ps7_cortexa9_0/libsrc/vtc_v8_2/src"
+
+make -C ps7_cortexa9_0/libsrc/vtc_v8_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+es -g -Wall -Wextra"
+
+"Compiling video timing controller"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_csc_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/v_csc_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+iles -g -Wall -Wextra"
+
+"Compiling v_csc"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_deinterlacer_v7_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eab
+i-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard 
+-nostartfiles -g -Wall -Wextra"
+
+"Compiling v_deinterlacer"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_demosaic_v1_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+tartfiles -g -Wall -Wextra"
+
+"Compiling v_demosaic"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hcresampler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+"Compiling v_hcresampler"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src"
+
+make -C ps7_cortexa9_0/libsrc/v_hscaler_v3_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Compiling v_hscaler"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src"
+
+make -C ps7_cortexa9_0/libsrc/v_letterbox_v2_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+startfiles -g -Wall -Wextra"
+
+"Compiling v_letterbox"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vcresampler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+nostartfiles -g -Wall -Wextra"
+
+"Compiling v_vcresampler"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src"
+
+make -C ps7_cortexa9_0/libsrc/v_vscaler_v3_1/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+ "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+artfiles -g -Wall -Wextra"
+
+"Compiling v_vscaler"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xadcps_v2_4/src"
+
+make -C ps7_cortexa9_0/libsrc/xadcps_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling xadcps"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xilffs_v4_3/src"
+
+make -C ps7_cortexa9_0/libsrc/xilffs_v4_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+"Compiling XilFFs Library"
+
+"Running Make libs in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+files -g -Wall -Wextra"
+
+'Finished building libraries'
+
+12:41:53 **** Build of configuration Debug for project MP-3 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -38,23 +2344,288 @@ In file included from ../src/camera_app.h:30,
 U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
     3 | //     /     \
       | ^
-../src/camera_app.c: In function 'camera_loop':
-../src/camera_app.c:125:9: warning: unused variable 'j' [-Wunused-variable]
-  125 |  int i, j;
-      |         ^
-../src/camera_app.c:125:6: warning: unused variable 'i' [-Wunused-variable]
-  125 |  int i, j;
-      |      ^
 'Finished building: ../src/camera_app.c'
+' '
+'Building file: ../src/fmc_imageon_utils.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fmc_imageon_utils.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fmc_imageon_utils.d" -MT"src/fmc_imageon_utils.o" -o "src/fmc_imageon_utils.o" "../src/fmc_imageon_utils.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/fmc_imageon_utils.c: In function 'fmc_imageon_disable_tpg':
+../src/fmc_imageon_utils.c:319:37: warning: initialization of 'volatile unsigned int *' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  319 |    volatile unsigned int *TPG_CR  = config->uBaseAddr_TPG_PatternGenerator + 0;    // TPG Control
+      |                                     ^~~~~~
+'Finished building: ../src/fmc_imageon_utils.c'
+' '
+'Building file: ../src/fsbl_handoff.S'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fsbl_handoff.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fsbl_handoff.d" -MT"src/fsbl_handoff.o" -o "src/fsbl_handoff.o" "../src/fsbl_handoff.S"
+'Finished building: ../src/fsbl_handoff.S'
+' '
+'Building file: ../src/fsbl_hooks.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fsbl_hooks.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fsbl_hooks.d" -MT"src/fsbl_hooks.o" -o "src/fsbl_hooks.o" "../src/fsbl_hooks.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+'Finished building: ../src/fsbl_hooks.c'
+' '
+'Building file: ../src/image_mover.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/image_mover.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/image_mover.d" -MT"src/image_mover.o" -o "src/image_mover.o" "../src/image_mover.c"
+'Finished building: ../src/image_mover.c'
+' '
+'Building file: ../src/main.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:115:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+'Finished building: ../src/main.c'
+' '
+'Building file: ../src/md5.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/md5.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/md5.d" -MT"src/md5.o" -o "src/md5.o" "../src/md5.c"
+'Finished building: ../src/md5.c'
+' '
+'Building file: ../src/nand.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/nand.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/nand.d" -MT"src/nand.o" -o "src/nand.o" "../src/nand.c"
+'Finished building: ../src/nand.c'
+' '
+'Building file: ../src/nor.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/nor.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/nor.d" -MT"src/nor.o" -o "src/nor.o" "../src/nor.c"
+'Finished building: ../src/nor.c'
+' '
+'Building file: ../src/pcap.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/pcap.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/pcap.d" -MT"src/pcap.o" -o "src/pcap.o" "../src/pcap.c"
+In file included from ../src/pcap.c:78:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+'Finished building: ../src/pcap.c'
+' '
+'Building file: ../src/ps7_init.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/ps7_init.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/ps7_init.d" -MT"src/ps7_init.o" -o "src/ps7_init.o" "../src/ps7_init.c"
+'Finished building: ../src/ps7_init.c'
+' '
+'Building file: ../src/qspi.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/qspi.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/qspi.d" -MT"src/qspi.o" -o "src/qspi.o" "../src/qspi.c"
+'Finished building: ../src/qspi.c'
+' '
+'Building file: ../src/rsa.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/rsa.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/rsa.d" -MT"src/rsa.o" -o "src/rsa.o" "../src/rsa.c"
+'Finished building: ../src/rsa.c'
+' '
+'Building file: ../src/sd.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/sd.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/sd.d" -MT"src/sd.o" -o "src/sd.o" "../src/sd.c"
+'Finished building: ../src/sd.c'
+' '
+'Building file: ../src/video_detector.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_detector.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_detector.d" -MT"src/video_detector.o" -o "src/video_detector.o" "../src/video_detector.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/video_detector.c: In function 'vdet_init':
+../src/video_detector.c:117:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  117 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_detector.c:116:10: warning: unused variable 'Height' [-Wunused-variable]
+  116 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_detector.c:115:10: warning: unused variable 'Width' [-Wunused-variable]
+  115 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_detector.c: In function 'vdet_detect':
+../src/video_detector.c:169:20: warning: unused variable 'SourceSelect' [-Wunused-variable]
+  169 |  XVtc_SourceSelect SourceSelect; /* Source Selection configuration */
+      |                    ^~~~~~~~~~~~
+../src/video_detector.c:168:16: warning: unused variable 'Polarity' [-Wunused-variable]
+  168 |  XVtc_Polarity Polarity;  /* Polarity configuration */
+      |                ^~~~~~~~
+../src/video_detector.c: In function 'vdet_config':
+../src/video_detector.c:227:6: warning: unused variable 'Status' [-Wunused-variable]
+  227 |  int Status;
+      |      ^~~~~~
+'Finished building: ../src/video_detector.c'
+' '
+'Building file: ../src/video_generator.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_generator.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_generator.d" -MT"src/video_generator.o" -o "src/video_generator.o" "../src/video_generator.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/video_generator.c: In function 'vgen_init':
+../src/video_generator.c:118:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  118 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_generator.c:117:10: warning: unused variable 'Height' [-Wunused-variable]
+  117 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_generator.c:116:10: warning: unused variable 'Width' [-Wunused-variable]
+  116 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_generator.c: In function 'vgen_config':
+../src/video_generator.c:169:6: warning: unused variable 'Status' [-Wunused-variable]
+  169 |  int Status;
+      |      ^~~~~~
+'Finished building: ../src/video_generator.c'
+' '
+'Building file: ../src/video_resolution.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_resolution.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_resolution.d" -MT"src/video_resolution.o" -o "src/video_resolution.o" "../src/video_resolution.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+'Finished building: ../src/video_resolution.c'
 ' '
 'Building target: MP-3.elf'
 'Invoking: ARM v7 gcc linker'
-arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_frame_buffer.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
 'Finished building target: MP-3.elf'
 ' '
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size MP-3.elf  |tee "MP-3.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 118976	  13280	  78856	 211112	  338a8	MP-3.elf
+ 109852	  13152	  76040	 199044	  30984	MP-3.elf
 'Finished building: MP-3.elf.size'
 ' '

@@ -112,3 +112,53 @@ timestamp=[2025-03-29 15:29:15], mode=BUILD, duration=0:00:03.640, duration_ms=3
 timestamp=[2025-03-29 15:29:35], mode=BUILD, duration=0:00:00.517, duration_ms=517, data={name=pleasework, configuration=Debug, clean_build=false}
 timestamp=[2025-03-29 15:32:36], mode=BUILD, duration=0:00:08.055, duration_ms=8055, data={name=MP-3, configuration=Debug, clean_build=false}
 timestamp=[2025-03-29 15:32:57], mode=BUILD, duration=0:00:04.390, duration_ms=4390, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 12:44:25], mode=WORKBENCH_START, duration=0:00:09.604, duration_ms=9604, data={}
+timestamp=[2025-03-31 12:44:25], mode=WORKBENCH_UI_INIT, duration=0:00:00.300, duration_ms=300, data={editors_count=4, platform_editors_count=0, projects_count=9, platform_projects_count=2, active_platform_editor=false, projects=MP-3,MP-3_system,RemoteSystemsTempFiles,design_1_wrapper,design_1_wrapper_1,pleasework,pleasework_system,sacrifice,sacrifice_system}
+timestamp=[2025-03-31 12:44:26], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.230, duration_ms=230, data={}
+timestamp=[2025-03-31 12:47:00], mode=WORKBENCH_START, duration=0:00:06.239, duration_ms=6239, data={}
+timestamp=[2025-03-31 12:47:00], mode=WORKBENCH_UI_INIT, duration=0:00:00.329, duration_ms=329, data={editors_count=4, platform_editors_count=0, projects_count=9, platform_projects_count=2, active_platform_editor=false, projects=MP-3,MP-3_system,RemoteSystemsTempFiles,design_1_wrapper,design_1_wrapper_1,pleasework,pleasework_system,sacrifice,sacrifice_system}
+timestamp=[2025-03-31 12:47:01], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.244, duration_ms=244, data={}
+timestamp=[2025-03-31 12:47:54], mode=APP_CREATION, duration=0:00:13.774, duration_ms=13774, data={name=workplease, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=design_1_wrapper, application_type=application}
+timestamp=[2025-03-31 12:51:28], mode=PLATFORM_GENERATION, duration=0:00:18.603, duration_ms=18603, data={name=design_1_wrapper_1}
+timestamp=[2025-03-31 12:54:58], mode=PLATFORM_GENERATION, duration=0:02:14.517, duration_ms=134517, data={name=design_1_wrapper}
+timestamp=[2025-03-31 12:55:15], mode=BUILD, duration=0:00:12.469, duration_ms=12469, data={name=workplease, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 12:59:16], mode=BUILD, duration=0:00:03.042, duration_ms=3042, data={name=workplease, configuration=Debug, clean_build=true}
+timestamp=[2025-03-31 12:59:21], mode=BUILD, duration=0:00:04.842, duration_ms=4842, data={name=workplease, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:04:07], mode=BUILD, duration=0:00:12.384, duration_ms=12384, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:04:32], mode=PLATFORM_GENERATION, duration=0:00:02.003, duration_ms=2003, data={name=design_1_wrapper_1}
+timestamp=[2025-03-31 13:07:58], mode=PLATFORM_GENERATION, duration=0:03:18.475, duration_ms=198475, data={name=design_1_wrapper_1}
+timestamp=[2025-03-31 13:08:06], mode=BUILD, duration=0:00:05.518, duration_ms=5518, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:09:04], mode=BUILD, duration=0:00:04.739, duration_ms=4739, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:12:18], mode=BUILD, duration=0:00:01.042, duration_ms=1042, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:12:48], mode=BUILD, duration=0:00:01.045, duration_ms=1045, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:14:56], mode=BUILD, duration=0:00:01.041, duration_ms=1041, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:15:34], mode=BUILD, duration=0:00:00.993, duration_ms=993, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:15:53], mode=BUILD, duration=0:00:01.049, duration_ms=1049, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:17:13], mode=BUILD, duration=0:00:00.984, duration_ms=984, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:18:25], mode=BUILD, duration=0:00:02.861, duration_ms=2861, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:19:58], mode=BUILD, duration=0:00:03.156, duration_ms=3156, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:20:21], mode=BUILD, duration=0:00:02.729, duration_ms=2729, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:20:40], mode=BUILD, duration=0:00:01.884, duration_ms=1884, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:21:21], mode=BUILD, duration=0:00:00.568, duration_ms=568, data={name=pleasework, configuration=Debug, clean_build=true}
+timestamp=[2025-03-31 13:21:24], mode=BUILD, duration=0:00:03.387, duration_ms=3387, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:23:31], mode=BUILD, duration=0:00:03.049, duration_ms=3049, data={name=MP-3, configuration=Debug, clean_build=true}
+timestamp=[2025-03-31 13:23:41], mode=BUILD, duration=0:00:09.853, duration_ms=9853, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:24:06], mode=BUILD, duration=0:00:04.019, duration_ms=4019, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:33:15], mode=PLATFORM_GENERATION, duration=0:01:58.386, duration_ms=118386, data={name=design_1_wrapper_1}
+timestamp=[2025-03-31 13:41:02], mode=BUILD, duration=0:00:08.061, duration_ms=8061, data={name=pleasework, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:42:50], mode=BUILD, duration=0:00:00.638, duration_ms=638, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-03-31 13:43:06], mode=PLATFORM_GENERATION, duration=0:00:12.387, duration_ms=12387, data={name=design_1_wrapper}
+timestamp=[2025-03-31 13:43:09], mode=BUILD, duration=0:00:02.935, duration_ms=2935, data={name=MP-3, configuration=Debug, clean_build=true}
+timestamp=[2025-03-31 13:45:51], mode=PLATFORM_GENERATION, duration=0:02:39.332, duration_ms=159332, data={name=design_1_wrapper}
+timestamp=[2025-03-31 13:46:04], mode=BUILD, duration=0:00:10.031, duration_ms=10031, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-04-02 11:31:14], mode=WORKBENCH_START, duration=0:00:08.402, duration_ms=8402, data={}
+timestamp=[2025-04-02 11:31:15], mode=WORKBENCH_UI_INIT, duration=0:00:00.547, duration_ms=547, data={editors_count=16, platform_editors_count=10, projects_count=11, platform_projects_count=2, active_platform_editor=false, projects=MP-3,MP-3_system,RemoteSystemsTempFiles,design_1_wrapper,design_1_wrapper_1,pleasework,pleasework_system,sacrifice,sacrifice_system,workplease,workplease_system}
+timestamp=[2025-04-02 11:31:15], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.236, duration_ms=236, data={}
+timestamp=[2025-04-02 12:38:01], mode=BUILD, duration=0:00:01.057, duration_ms=1057, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-04-02 12:38:21], mode=PLATFORM_GENERATION, duration=0:00:12.666, duration_ms=12666, data={name=design_1_wrapper}
+timestamp=[2025-04-02 12:38:26], mode=BUILD, duration=0:00:04.889, duration_ms=4889, data={name=MP-3, configuration=Debug, clean_build=true}
+timestamp=[2025-04-02 12:41:53], mode=PLATFORM_GENERATION, duration=0:03:27.121, duration_ms=207121, data={name=design_1_wrapper}
+timestamp=[2025-04-02 12:42:04], mode=BUILD, duration=0:00:11.070, duration_ms=11070, data={name=MP-3, configuration=Debug, clean_build=false}
+timestamp=[2025-04-03 16:58:43], mode=WORKBENCH_START, duration=0:00:07.231, duration_ms=7231, data={}
+timestamp=[2025-04-03 16:58:43], mode=WORKBENCH_UI_INIT, duration=0:00:00.631, duration_ms=631, data={editors_count=16, platform_editors_count=10, projects_count=11, platform_projects_count=2, active_platform_editor=false, projects=MP-3,MP-3_system,RemoteSystemsTempFiles,design_1_wrapper,design_1_wrapper_1,pleasework,pleasework_system,sacrifice,sacrifice_system,workplease,workplease_system}
+timestamp=[2025-04-03 16:58:43], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.211, duration_ms=211, data={}

@@ -159,35 +159,57 @@ int fmc_imageon_enable( camera_config_t *config )
 
    // Initialize Output Side of AXI VDMA
    xil_printf( "Video DMA (Output Side) Initialization ...\n\r" );
-   vfb_common_init(
-      config->uDeviceId_VDMA_HdmiFrameBuffer, // uDeviceId
-      &(config->vdma_hdmi)                    // pAxiVdma
-      );
-   vfb_tx_init(
-      &(config->vdma_hdmi),                   // pAxiVdma
-      &(config->vdmacfg_hdmi_read),           // pReadCfg
-      config->hdmio_resolution,               // uVideoResolution
-      config->hdmio_resolution,               // uStorageResolution
-      config->uBaseAddr_MEM_HdmiFrameBuffer,  // uMemAddr
-      config->uNumFrames_HdmiFrameBuffer      // uNumFrames
-      );
+//   vfb_common_init(
+//      config->uDeviceId_VDMA_HdmiFrameBuffer, // uDeviceId
+//      &(config->vdma_hdmi)                    // pAxiVdma
+//      );
+//   vfb_tx_init(
+//      &(config->vdma_hdmi),                   // pAxiVdma
+//      &(config->vdmacfg_hdmi_read),           // pReadCfg
+//      config->hdmio_resolution,               // uVideoResolution
+//      config->hdmio_resolution,               // uStorageResolution
+//      config->uBaseAddr_MEM_HdmiFrameBuffer,  // uMemAddr
+//      config->uNumFrames_HdmiFrameBuffer      // uNumFrames
+//      );
+   *(volatile u32*)0x43000000 = 0x4;
+   *(volatile u32*)0x43000030 = 0x4;
+   *(volatile u32*)0x43000000 = 0x1018A;
+   *(volatile u32*)0x43000054 = 0xF00;
+   *(volatile u32*)0x43000058 = 0xF00;
+   *(volatile u32*)0x4300005C = 0x10000000;
+   *(volatile u32*)0x43000060 = 0x103F4800;
+   *(volatile u32*)0x43000064 = 0x107E9000;
+   *(volatile u32*)0x43000000 = 0x1018B;
+   *(volatile u32*)0x43000050 = 0x438;
+
 
 
    // Output static Frame buffer for 5 seconds
    xil_printf( "Output static Frame buffer for 5 seconds\n\r" );
-   sleep(3);
+   //sleep(3);
 
 
    // Initialize Input Side of AXI VDMA
    xil_printf( "Video DMA (Input Side) Initialization ...\n\r" );
-   vfb_rx_init(
-      &(config->vdma_hdmi),                   // pAxiVdma
-      &(config->vdmacfg_hdmi_write),          // pWriteCfg
-      config->hdmio_resolution,               // uVideoResolution
-      config->hdmio_resolution,               // uStorageResolution
-      config->uBaseAddr_MEM_HdmiFrameBuffer,  // uMemAddr
-      config->uNumFrames_HdmiFrameBuffer      // uNumFrames
-      );
+//   vfb_rx_init(
+//      &(config->vdma_hdmi),                   // pAxiVdma
+//      &(config->vdmacfg_hdmi_write),          // pWriteCfg
+//      config->hdmio_resolution,               // uVideoResolution
+//      config->hdmio_resolution,               // uStorageResolution
+//      config->uBaseAddr_MEM_HdmiFrameBuffer,  // uMemAddr
+//      config->uNumFrames_HdmiFrameBuffer      // uNumFrames
+//      );
+
+   *(volatile u32*)0x43000030 = 0x1018A;
+   *(volatile u32*)0x430000A4 = 0xF00;
+   *(volatile u32*)0x430000A8 = 0xF00;
+   *(volatile u32*)0x430000AC = 0x10000000;
+   *(volatile u32*)0x430000B0 = 0x103F4800;
+   *(volatile u32*)0x430000B4 = 0x107E9000;
+   *(volatile u32*)0x43000030 = 0x1018B;
+   *(volatile u32*)0x430000A0 = 0x438;
+   *(volatile u32*)0x43000030 = 0x101CB;
+
 
 
    // Choose Video Source  ( 1. TPG or 2. onsemi VITA Camera)
@@ -211,14 +233,14 @@ int fmc_imageon_enable( camera_config_t *config )
 
    // Output Video input source in Hardware mode for 2 seconds
    xil_printf( "Output Video input source in Hardware mode for 2 seconds\n\r" );
-   sleep(2);
+   //sleep(2);
 
 
    // Status of AXI VDMA
-   vfb_dump_registers( &(config->vdma_hdmi) );
-   if ( vfb_check_errors( &(config->vdma_hdmi), 1/*clear errors, if any*/ ) ) {
-      vfb_dump_registers( &(config->vdma_hdmi) );
-   }
+//   vfb_dump_registers( &(config->vdma_hdmi) );
+//   if ( vfb_check_errors( &(config->vdma_hdmi), 1/*clear errors, if any*/ ) ) {
+//      vfb_dump_registers( &(config->vdma_hdmi) );
+//   }
 
    xil_printf("\n\r");
    xil_printf( "Done\n\r" );

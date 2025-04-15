@@ -1,4 +1,4 @@
-15:32:53 **** Incremental Build of configuration Debug for project MP-3 ****
+12:41:53 **** Build of configuration Debug for project MP-3 ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -36,26 +36,291 @@ In file included from ../src/camera_app.h:30,
 U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
     3 | //     /     \
       | ^
-../src/camera_app.c: In function 'camera_loop':
-../src/camera_app.c:125:9: warning: unused variable 'j' [-Wunused-variable]
-  125 |  int i, j;
-      |         ^
-../src/camera_app.c:125:6: warning: unused variable 'i' [-Wunused-variable]
-  125 |  int i, j;
-      |      ^
 'Finished building: ../src/camera_app.c'
+' '
+'Building file: ../src/fmc_imageon_utils.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fmc_imageon_utils.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fmc_imageon_utils.d" -MT"src/fmc_imageon_utils.o" -o "src/fmc_imageon_utils.o" "../src/fmc_imageon_utils.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fmc_imageon_utils.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/fmc_imageon_utils.c: In function 'fmc_imageon_disable_tpg':
+../src/fmc_imageon_utils.c:319:37: warning: initialization of 'volatile unsigned int *' from 'long unsigned int' makes pointer from integer without a cast [-Wint-conversion]
+  319 |    volatile unsigned int *TPG_CR  = config->uBaseAddr_TPG_PatternGenerator + 0;    // TPG Control
+      |                                     ^~~~~~
+'Finished building: ../src/fmc_imageon_utils.c'
+' '
+'Building file: ../src/fsbl_handoff.S'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fsbl_handoff.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fsbl_handoff.d" -MT"src/fsbl_handoff.o" -o "src/fsbl_handoff.o" "../src/fsbl_handoff.S"
+'Finished building: ../src/fsbl_handoff.S'
+' '
+'Building file: ../src/fsbl_hooks.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/fsbl_hooks.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/fsbl_hooks.d" -MT"src/fsbl_hooks.o" -o "src/fsbl_hooks.o" "../src/fsbl_hooks.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/fsbl_hooks.c:31:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+'Finished building: ../src/fsbl_hooks.c'
+' '
+'Building file: ../src/image_mover.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/image_mover.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/image_mover.d" -MT"src/image_mover.o" -o "src/image_mover.o" "../src/image_mover.c"
+'Finished building: ../src/image_mover.c'
+' '
+'Building file: ../src/main.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+In file included from ../src/main.c:115:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+'Finished building: ../src/main.c'
+' '
+'Building file: ../src/md5.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/md5.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/md5.d" -MT"src/md5.o" -o "src/md5.o" "../src/md5.c"
+'Finished building: ../src/md5.c'
+' '
+'Building file: ../src/nand.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/nand.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/nand.d" -MT"src/nand.o" -o "src/nand.o" "../src/nand.c"
+'Finished building: ../src/nand.c'
+' '
+'Building file: ../src/nor.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/nor.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/nor.d" -MT"src/nor.o" -o "src/nor.o" "../src/nor.c"
+'Finished building: ../src/nor.c'
+' '
+'Building file: ../src/pcap.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/pcap.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/pcap.d" -MT"src/pcap.o" -o "src/pcap.o" "../src/pcap.c"
+In file included from ../src/pcap.c:78:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xtime_l.h:65:9: note: #pragma message: For the sleep routines, Global timer is being used
+   65 | #pragma message ("For the sleep routines, Global timer is being used")
+      |         ^~~~~~~
+'Finished building: ../src/pcap.c'
+' '
+'Building file: ../src/ps7_init.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/ps7_init.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/ps7_init.d" -MT"src/ps7_init.o" -o "src/ps7_init.o" "../src/ps7_init.c"
+'Finished building: ../src/ps7_init.c'
+' '
+'Building file: ../src/qspi.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/qspi.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/qspi.d" -MT"src/qspi.o" -o "src/qspi.o" "../src/qspi.c"
+'Finished building: ../src/qspi.c'
+' '
+'Building file: ../src/rsa.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/rsa.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/rsa.d" -MT"src/rsa.o" -o "src/rsa.o" "../src/rsa.c"
+'Finished building: ../src/rsa.c'
+' '
+'Building file: ../src/sd.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/sd.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/sd.d" -MT"src/sd.o" -o "src/sd.o" "../src/sd.c"
+'Finished building: ../src/sd.c'
+' '
+'Building file: ../src/video_detector.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_detector.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_detector.d" -MT"src/video_detector.o" -o "src/video_detector.o" "../src/video_detector.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_detector.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/video_detector.c: In function 'vdet_init':
+../src/video_detector.c:117:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  117 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_detector.c:116:10: warning: unused variable 'Height' [-Wunused-variable]
+  116 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_detector.c:115:10: warning: unused variable 'Width' [-Wunused-variable]
+  115 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_detector.c: In function 'vdet_detect':
+../src/video_detector.c:169:20: warning: unused variable 'SourceSelect' [-Wunused-variable]
+  169 |  XVtc_SourceSelect SourceSelect; /* Source Selection configuration */
+      |                    ^~~~~~~~~~~~
+../src/video_detector.c:168:16: warning: unused variable 'Polarity' [-Wunused-variable]
+  168 |  XVtc_Polarity Polarity;  /* Polarity configuration */
+      |                ^~~~~~~~
+../src/video_detector.c: In function 'vdet_config':
+../src/video_detector.c:227:6: warning: unused variable 'Status' [-Wunused-variable]
+  227 |  int Status;
+      |      ^~~~~~
+'Finished building: ../src/video_detector.c'
+' '
+'Building file: ../src/video_generator.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_generator.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_generator.d" -MT"src/video_generator.o" -o "src/video_generator.o" "../src/video_generator.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_generator.c:19:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+../src/video_generator.c: In function 'vgen_init':
+../src/video_generator.c:118:6: warning: unused variable 'ResolutionId' [-Wunused-variable]
+  118 |  int ResolutionId;
+      |      ^~~~~~~~~~~~
+../src/video_generator.c:117:10: warning: unused variable 'Height' [-Wunused-variable]
+  117 |  Xuint32 Height;
+      |          ^~~~~~
+../src/video_generator.c:116:10: warning: unused variable 'Width' [-Wunused-variable]
+  116 |  Xuint32 Width;
+      |          ^~~~~
+../src/video_generator.c: In function 'vgen_config':
+../src/video_generator.c:169:6: warning: unused variable 'Status' [-Wunused-variable]
+  169 |  int Status;
+      |      ^~~~~~
+'Finished building: ../src/video_generator.c'
+' '
+'Building file: ../src/video_resolution.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -Os -g3 -c -fmessage-length=0 -MT"src/video_resolution.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/video_resolution.d" -MT"src/video_resolution.o" -o "src/video_resolution.o" "../src/video_resolution.c"
+In file included from ../src/camera_app.h:23,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:98:2: warning: #warning The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert. [-Wcpp]
+   98 | #warning  The xbasics_type.h file is deprecated and users should use xil_types.h and xil_assert.
+      |  ^~~~~~~
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/xbasic_types.h:99:2: warning: #warning Please refer the Standalone BSP UG647 for further details [-Wcpp]
+   99 | #warning  Please refer the Standalone BSP UG647 for further details
+      |  ^~~~~~~
+In file included from ../src/camera_app.h:27,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_imageon.h:78,
+                 from ../src/camera_app.h:29,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/fmc_iic.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+In file included from ../src/camera_app.h:30,
+                 from ../src/video_resolution.c:18:
+U:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bspinclude/include/onsemi_vita_sw.h:3:1: warning: multi-line comment [-Wcomment]
+    3 | //     /     \
+      | ^
+'Finished building: ../src/video_resolution.c'
 ' '
 'Building target: MP-3.elf'
 'Invoking: ARM v7 gcc linker'
-arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_frame_buffer.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LU:/cpre488/Labs/sw/MP-3/fsbl/design_1_wrapper/export/design_1_wrapper/sw/design_1_wrapper/domain_ps7_cortexa9_0/bsplib/lib -o "MP-3.elf"  ./src/camera_app.o ./src/fmc_imageon_utils.o ./src/fsbl_handoff.o ./src/fsbl_hooks.o ./src/image_mover.o ./src/main.o ./src/md5.o ./src/nand.o ./src/nor.o ./src/pcap.o ./src/ps7_init.o ./src/qspi.o ./src/rsa.o ./src/sd.o ./src/video_detector.o ./src/video_generator.o ./src/video_resolution.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group
 'Finished building target: MP-3.elf'
 ' '
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size MP-3.elf  |tee "MP-3.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 118976	  13280	  78856	 211112	  338a8	MP-3.elf
+ 109852	  13152	  76040	 199044	  30984	MP-3.elf
 'Finished building: MP-3.elf.size'
 ' '
 
-15:32:57 Build Finished (took 4s.351ms)
+12:42:04 Build Finished (took 11s.9ms)
 

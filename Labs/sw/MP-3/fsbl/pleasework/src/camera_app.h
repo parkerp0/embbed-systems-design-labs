@@ -29,9 +29,9 @@
 #include "fmc_imageon.h"
 #include "onsemi_vita_sw.h"
 //#include "xv_demosaic.h"   // Uncomment when using Demosaic IP core
-#include "xvprocss.h"      // Uncomment when using Video Processing Subsystem IP cores
+//#include "xvprocss.h"      // Uncomment when using Video Processing Subsystem IP cores
 #include "xvtc.h"
-#include "xaxivdma.h"
+//#include "xaxivdma.h"
 //#include "xtpg_app.h"
 //#include "xttcps_hw.h"
 
@@ -68,9 +68,9 @@ struct struct_camera_config_t {
 	Xuint32 uNumFrames_HdmiFrameBuffer;
 
 	// VDMA data structures
-	XAxiVdma vdma_hdmi;
-	XAxiVdma_DmaSetup vdmacfg_hdmi_read;
-	XAxiVdma_DmaSetup vdmacfg_hdmi_write;
+//	XAxiVdma vdma_hdmi;
+//	XAxiVdma_DmaSetup vdmacfg_hdmi_read;
+//	XAxiVdma_DmaSetup vdmacfg_hdmi_write;
 
 
 	fmc_iic_t fmc_ipmi_iic;
@@ -158,17 +158,17 @@ int vdet_detect(XVtc *pVtc, int bVerbose);
 int vdet_config(XVtc *pVtc, int ResolutionId, int bVerbose);
 
 // Function prototypes (video_frame_buffer.c)
-int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
-int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
-int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
-int vfb_rx_start( XAxiVdma *pAxiVdma );
-int vfb_rx_stop ( XAxiVdma *pAxiVdma );
-int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
-int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
-int vfb_tx_start( XAxiVdma *pAxiVdma );
-int vfb_tx_stop ( XAxiVdma *pAxiVdma );
-int vfb_dump_registers( XAxiVdma *pAxiVdma);
-int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
+//int vfb_common_init( u16 uDeviceId, XAxiVdma * InstancePtr );
+//int vfb_rx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+//int vfb_rx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pWriteCfg, Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+//int vfb_rx_start( XAxiVdma *pAxiVdma );
+//int vfb_rx_stop ( XAxiVdma *pAxiVdma );
+//int vfb_tx_init( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+//int vfb_tx_setup( XAxiVdma *pAxiVdma, XAxiVdma_DmaSetup *pReadCfg , Xuint32 uVideoResolution, Xuint32 uStorageResolution, Xuint32 uMemAddr, Xuint32 uNumFrames );
+//int vfb_tx_start( XAxiVdma *pAxiVdma );
+//int vfb_tx_stop ( XAxiVdma *pAxiVdma );
+//int vfb_dump_registers( XAxiVdma *pAxiVdma);
+//int vfb_check_errors( XAxiVdma *pAxiVdma, u8 bClearErrors );
 
 
 
