@@ -1,7 +1,7 @@
 #include "student_pid.h"
 #include "num.h"
-#include <math.h>
 #include <float.h>
+#include <math.h>
 
 /**
  * PID object initialization.
@@ -16,17 +16,31 @@
  * @param[in] cutoffFreq   Frequency to set the low pass filter cutoff at
  * @param[in] enableDFilter Enable setting for the D lowpass filter
  */
-void studentPidInit(PidObject* pid, const float desired, const float kp,
-             const float ki, const float kd, const float dt,
-             const float samplingRate, const float cutoffFreq,
-             bool enableDFilter)
-{
-  //488 TODO initialize all the values in the PidObject struct
- 
-  //additional initialization for optional low pass filter
+void studentPidInit(PidObject *pid, const float desired, const float kp,
+                    const float ki, const float kd, const float dt,
+                    const float samplingRate, const float cutoffFreq,
+                    bool enableDFilter) {
+  // 488 TODO initialize all the values in the PidObject struct
+  studentPidSetKp(pid, kp);
+  studentPidSetKi(pid, ki);
+  studentPidSetKd(pid, kd);
+  studentPidSetDt(pid, dt);
+
+  studentPidSetDesired(pid, desired);
+
+  // ensure zero
+  pid->error = 0;
+  pid->deriv = 0;
+  pid->integral_sum = 0;
+
+  // set default
+  pid->integral_limit = DEFAULT_PID_INTEGRATION_LIMIT;
+
+  pid->sampling_rate = samplingRate;
+
+  // additional initialization for optional low pass filter
   pid->enableDFilter = enableDFilter;
-  if (pid->enableDFilter)
-  {
+  if (pid->enableDFilter) {
     lpf2pInit(&pid->dFilter, samplingRate, cutoffFreq);
   }
 }
@@ -40,31 +54,52 @@ void studentPidInit(PidObject* pid, const float desired, const float kp,
  *                        Set to False if studentPidSetError() has been used.
  * @return PID algorithm output
  */
-float studentPidUpdate(PidObject* pid, const float measured, const bool updateError)
-{
+float studentPidUpdate(PidObject *pid, const float measured,
+                       const bool updateError) {
+  // update current and previous error if necessary
+  if (updateError) {
+    studentPidSetError(pid, pid->setpoint - measured);
+  }
 
   // 488 TODO write base PID algorithm
 
-    // 488 TODO optionally enable derivative low pass filtering
-    /*
-    if (pid->enableDFilter)
-    {
-      pid->deriv = lpf2pApply(&pid->dFilter, deriv);
-      if (isnan(pid->deriv)) {
-        pid->deriv = 0;
-      }
-    } else {
-      pid->deriv = deriv;
+  // acummulate integral sum
+  pid->integral_sum += pid->error;
+
+  float p_component = pid->kp * pid->error;
+  float i_component = pid->ki * pid->integral_sum;
+  float d_component = pid->kd * (pid->deriv);
+
+  // 488 TODO optionally enable derivative low pass filtering
+  /*
+  if (pid->enableDFilter)
+  {
+    pid->deriv = lpf2pApply(&pid->dFilter, deriv);
+    if (isnan(pid->deriv)) {
+      pid->deriv = 0;
     }
-    */
+  } else {
+    pid->deriv = deriv;
+  }
+  */
 
+  // 488 TODO Constrain the integral (unless the integral limit is zero), use
+  // the constrain function
+  if (pid->integral_limit > 0) {
+    if (i_component >= pid->integral_limit) {
+      i_component = pid->integral_limit;
+    } else if (i_component <= pid->integral_limit) {
+      i_component = -1 * pid->integral_limit;
+    }
+  }
 
-    // 488 TODO Constrain the integral (unless the integral limit is zero), use the constrain function
-    
+  pid->p_out = p_component;
+  pid->i_out = i_component;
+  pid->d_out = d_component;
 
-    // 488 TODO Constrain the total PID output (unless the output Limit is zero)
+  // 488 TODO Constrain the total PID output (unless the output Limit is zero)
 
-    return 0.0;
+  return p_component + i_component + d_component;
 }
 
 /**
@@ -73,8 +108,8 @@ float studentPidUpdate(PidObject* pid, const float measured, const bool updateEr
  * @param[in] pid   A pointer to the pid object.
  * @param[in] limit Pid integral swing limit.
  */
-void studentPidSetIntegralLimit(PidObject* pid, const float limit) {
-  // 488 TODO
+void studentPidSetIntegralLimit(PidObject *pid, const float limit) {
+  pid->integral_limit = limit;
 }
 
 /**
@@ -82,10 +117,7 @@ void studentPidSetIntegralLimit(PidObject* pid, const float limit) {
  *
  * @param[in] pid   A pointer to the pid object.
  */
-void studentPidReset(PidObject* pid)
-{
-  // 488 TODO
-}
+void studentPidReset(PidObject *pid) { pid->error = 0; }
 
 /**
  * Set a new error. Use if a special error calculation is needed.
@@ -93,9 +125,13 @@ void studentPidReset(PidObject* pid)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] error The new error
  */
-void studentPidSetError(PidObject* pid, const float error)
-{
-  // 488 TODO
+void studentPidSetError(PidObject *pid, const float error) {
+  pid->deriv = (error - pid->error) / pid->dt;
+  pid->error = error;
+}
+
+void studentPidSetDeriv(PidObject *pid, const float deriv) {
+  pid->deriv = deriv;
 }
 
 /**
@@ -104,30 +140,25 @@ void studentPidSetError(PidObject* pid, const float error)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] angle The new set point
  */
-void studentPidSetDesired(PidObject* pid, const float desired)
-{
-  // 488 TODO
+void studentPidSetDesired(PidObject *pid, const float desired) {
+  pid->setpoint = desired;
 }
 
 /**
  * Get the current desired setpoint
- * 
+ *
  * @param[in] pid  A pointer to the pid object.
  * @return The set point
  */
-float studentPidGetDesired(PidObject* pid)
-{
-  // 488 TODO
-}
-
+float studentPidGetDesired(PidObject *pid) { return pid->setpoint; }
 
 /**
  * Find out if PID is active
  * @return TRUE if active, FALSE otherwise
  */
-bool studentPidIsActive(PidObject* pid)
-{
-  //488 TODO is active if the constants kp ki kd are above some small threshold
+bool studentPidIsActive(PidObject *pid) {
+  // 488 TODO is active if the constants kp ki kd are above some small threshold
+
   return false;
 }
 
@@ -137,9 +168,9 @@ bool studentPidIsActive(PidObject* pid)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] kp    The new proportional gain
  */
-void studentPidSetKp(PidObject* pid, const float kp)
-{
+void studentPidSetKp(PidObject *pid, const float kp) {
   // 488 TODO
+  pid->kp = kp;
 }
 
 /**
@@ -148,9 +179,9 @@ void studentPidSetKp(PidObject* pid, const float kp)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] ki    The new integral gain
  */
-void studentPidSetKi(PidObject* pid, const float ki)
-{
+void studentPidSetKi(PidObject *pid, const float ki) {
   // 488 TODO
+  pid->ki = ki;
 }
 
 /**
@@ -159,9 +190,9 @@ void studentPidSetKi(PidObject* pid, const float ki)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] kd    The derivative gain
  */
-void studentPidSetKd(PidObject* pid, const float kd)
-{
+void studentPidSetKd(PidObject *pid, const float kd) {
   // 488 TODO
+  pid->kd = kd;
 }
 
 /**
@@ -170,6 +201,7 @@ void studentPidSetKd(PidObject* pid, const float kd)
  * @param[in] pid   A pointer to the pid object.
  * @param[in] dt    Delta time
  */
-void studentPidSetDt(PidObject* pid, const float dt) {
+void studentPidSetDt(PidObject *pid, const float dt) {
   // 488 TODO
+  pid->dt = dt;
 }
