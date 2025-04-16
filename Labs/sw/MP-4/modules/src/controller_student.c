@@ -75,8 +75,10 @@ void quaternion_to_euler(quaternion_t q, float *yaw, float *pitch,
  * @return float
  */
 static float capAngle(float angle) {
-  // 488 TODO
-  return 0;
+  //488 TODO
+  if(angle > 180)return 180.0;//might be how this is supposed to be maybe not
+  if(angle < -180)return -180.0;
+  return angle;
 }
 
 /**
@@ -116,10 +118,13 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
       return;
     }
 
-    float actualRoll = atan2f(sensors->acc.x, sensors->acc.z);
-    float actualPitch = atan2f(sensors->acc.y, sensors->acc.z);
+    // float actualRoll = atan2f(sensors->acc.x, sensors->acc.z);
+    // float actualPitch = atan2f(sensors->acc.y, sensors->acc.z);
 
     // 488 TODO if yaw is in rate mode, move the yaw angle setpoint accordingly
+    if(setpoint->mode.yaw == modeVelocity){
+      //????
+    }
 
     // 488 TODO set desired attitude, roll, pitch, and yaw angles
     float roll = setpoint->attitude.roll;
@@ -127,23 +132,45 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     float yaw = setpoint->attitude.yaw;
 
     // 488 TODO set desired thrust
+    control->thrust = setpoint->thrust;
 
+    float rollRate,pitchRate,yawRate;
     // 488 TODO Run the attitude controller update with the actual attitude and
     // desired attitude outputs the desired attitude rates
     studentAttitudeControllerCorrectAttitudePID(
+      state->attitude.roll, state->attitude.pitch, state->attitude.yaw,
+      roll, pitch, yaw,
+      &rollRate, &pitchRate, &yawRate);
+
 
     // 488 TODO if velocity mode, overwrite rateDesired output
     // from the attitude controller with the setpoint value
     // Also reset the PID to avoid error buildup, which can lead to unstable
     // behavior if level mode is engaged later
+    if(setpoint->mode.yaw != modeAbs){
+      yawRate = setpoint->attitudeRate.yaw;//maybe
+      studentAttitudeControllerResetYawAttitudePID();
+    }
 
     // 488 TODO update the attitude rate PID, given the current angular rate
     // read by the gyro and the desired rate
+    studentAttitudeControllerCorrectRatePID(
+      sensors->gyro.x, sensors->gyro.y, sensors->gyro.z,
+      rollRate, pitchRate, yawRate,
+      &(control->roll), &(control->pitch), &(control->yaw)
+    );
   }
 
   // 488 TODO set control->thrust
+  control->thrust = setpoint->thrust;
 
   // 488 TODO if no thrust active, set all outputs to 0 and reset PID variables
+  if(control->thrust == 0.0){
+    control->roll = 0;
+    control->pitch = 0;
+    control->yaw = 0;
+    studentAttitudeControllerResetAllPID();
+  }
 
   // copy values for logging
   cmd_thrust = control->thrust;
