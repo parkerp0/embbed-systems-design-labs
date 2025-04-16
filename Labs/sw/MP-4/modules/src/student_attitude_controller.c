@@ -299,27 +299,21 @@ void studentAttitudeControllerCorrectRatePID(
 // 488 TODO write helper functions to reset pid values
 
 void studentAttitudeControllerResetRollAttitudePID(void) {
-  studentPidInit(roll_r, 0, PID_ROLL_RATE_KP, PID_ROLL_RATE_KI,
-                 PID_ROLL_RATE_KD, updateDt, 0, 0, 0);
+  roll_r->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetYawAttitudePID(void) {
-  studentPidInit(yaw_r, 0, PID_YAW_RATE_KP, PID_YAW_RATE_KI, PID_YAW_RATE_KD,
-                 updateDt, 0, 0, 0);
+  yaw_r->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetPitchAttitudePID(void) {
-  studentPidInit(pitch_r, 0, PID_PITCH_RATE_KP, PID_PITCH_RATE_KI,
-                 PID_PITCH_RATE_KD, updateDt, 0, 0, 0);
+  pitch_r->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetAllPID(void) {
-  studentPidInit(pitch_r, 0, PID_PITCH_RATE_KP, PID_PITCH_RATE_KI,
-                 PID_PITCH_RATE_KD, updateDt, 0, 0, 0);
-  studentPidInit(roll_r, 0, PID_ROLL_RATE_KP, PID_ROLL_RATE_KI,
-                 PID_ROLL_RATE_KD, updateDt, 0, 0, 0);
-  studentPidInit(yaw_r, 0, PID_YAW_RATE_KP, PID_YAW_RATE_KI, PID_YAW_RATE_KD,
-                 updateDt, 0, 0, 0);
+  studentAttitudeControllerResetPitchAttitudePID();
+  studentAttitudeControllerResetRollAttitudePID();
+  studentAttitudeControllerResetYawAttitudePID();
 }
 
 // 488 TODO setup logging parameters, replace null with pointer to globabl
