@@ -88,7 +88,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
   if (pid->integral_limit > 0) {
     if (i_component >= pid->integral_limit) {
       i_component = pid->integral_limit;
-    } else if (i_component <= pid->integral_limit) {
+    } else if (i_component <= -1 * pid->integral_limit) {
       i_component = -1 * pid->integral_limit;
     }
   }

@@ -118,18 +118,16 @@ static inline int16_t saturateSignedInt16(float in) {
 }
 
 // 488 TODO PidObject structs to hold PID data between executions for each axis
+static PidObject pitch_r_obj, roll_r_obj, yaw_r_obj;
+static PidObject pitch_att_obj, roll_att_obj, yaw_att_obj;
 
-// thrust pid
+PidObject *pitch_r = &pitch_r_obj;
+PidObject *roll_r = &roll_r_obj;
+PidObject *yaw_r = &yaw_r_obj;
 
-// rate pids
-PidObject *pitch_r;
-PidObject *roll_r;
-PidObject *yaw_r;
-
-// attitude pids
-PidObject *pitch_att;
-PidObject *roll_att;
-PidObject *yaw_att;
+PidObject *pitch_att = &pitch_att_obj;
+PidObject *roll_att = &roll_att_obj;
+PidObject *yaw_att = &yaw_att_obj;
 
 static bool isInit;
 
@@ -191,9 +189,9 @@ void studentAttitudeControllerInit(const float updateDt) {
   yaw_kd = yaw_att->kd;
 
   // 488 TODO set integral limits for attitude PID loops, 0 for no limit
-  pitch_att->integral_limit = PID_PITCH_RATE_INTEGRATION_LIMIT;
-  roll_att->integral_limit = PID_ROLL_RATE_INTEGRATION_LIMIT;
-  yaw_att->integral_limit = PID_YAW_RATE_INTEGRATION_LIMIT;
+  pitch_att->integral_limit = PID_PITCH_INTEGRATION_LIMIT;
+  roll_att->integral_limit = PID_ROLL_INTEGRATION_LIMIT;
+  yaw_att->integral_limit = PID_YAW_INTEGRATION_LIMIT;
 
   isInit = true;
 }
@@ -233,7 +231,7 @@ void studentAttitudeControllerCorrectAttitudePID(
 
   // 488 TODO update all attitude PID's
   *pitchRateDesired = studentPidUpdate(pitch_att, eulerPitchActual, 1);
-  *rollRateDesired = studentPidUpdate(roll_att, eulerPitchActual, 1);
+  *rollRateDesired = studentPidUpdate(roll_att, eulerRollActual, 1);
 
   // 488 TODO Update PID for yaw axis, handle error update here instead of in
   // PID calculation to keep error between -180 and 180
@@ -296,20 +294,28 @@ void studentAttitudeControllerCorrectRatePID(
 }
 
 // 488 TODO write helper functions to reset pid values
+void studentPidReset(PidObject *pid) {
+  pid->error = 0;
+  pid->deriv = 0;
+  pid->integral_sum = 0;
+  pid->p_out = 0;
+  pid->i_out = 0;
+  pid->d_out = 0;
+}
 
 void studentAttitudeControllerResetRollAttitudePID(void) {
-  roll_r->integral_sum = 0;
-  roll_att->integral_sum = 0;
+  studentPidReset(roll_r);
+  studentPidReset(roll_att);
 }
 
 void studentAttitudeControllerResetYawAttitudePID(void) {
-  yaw_r->integral_sum = 0;
-  yaw_att->integral_sum = 0;
+  studentPidReset(yaw_r);
+  studentPidReset(yaw_att);
 }
 
 void studentAttitudeControllerResetPitchAttitudePID(void) {
-  pitch_r->integral_sum = 0;
-  pitch_att->integral_sum = 0;
+  studentPidReset(pitch_r);
+  studentPidReset(pitch_att);
 }
 
 void studentAttitudeControllerResetAllPID(void) {
