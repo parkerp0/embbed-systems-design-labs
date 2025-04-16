@@ -6,38 +6,40 @@
 
 // 488 TODO hard code default PID constants found from Lab_Part_1
 
-#define PID_ROLL_RATE_KP 0.0
-#define PID_ROLL_RATE_KI 0.0
-#define PID_ROLL_RATE_KD 0.0
-#define PID_ROLL_RATE_INTEGRATION_LIMIT 33.3
+#define PID_ROLL_RATE_KP  375
+#define PID_ROLL_RATE_KI  0.0
+#define PID_ROLL_RATE_KD  25
+#define PID_ROLL_RATE_INTEGRATION_LIMIT    33.3
 
-#define PID_PITCH_RATE_KP 0.0
-#define PID_PITCH_RATE_KI 0.0
-#define PID_PITCH_RATE_KD 0.0
-#define PID_PITCH_RATE_INTEGRATION_LIMIT 33.3
+#define PID_PITCH_RATE_KP  375
+#define PID_PITCH_RATE_KI  0.0
+#define PID_PITCH_RATE_KD  25
+#define PID_PITCH_RATE_INTEGRATION_LIMIT   33.3
 
-#define PID_YAW_RATE_KP 0.0
-#define PID_YAW_RATE_KI 0.0
-#define PID_YAW_RATE_KD 0.0
-#define PID_YAW_RATE_INTEGRATION_LIMIT 166.7
+#define PID_YAW_RATE_KP  500
+#define PID_YAW_RATE_KI  10
+#define PID_YAW_RATE_KD  0.0
+#define PID_YAW_RATE_INTEGRATION_LIMIT     166.7
 
-#define PID_ROLL_KP 0.0
-#define PID_ROLL_KI 0.0
-#define PID_ROLL_KD 0.0
-#define PID_ROLL_INTEGRATION_LIMIT 20.0
+#define PID_ROLL_KP  22
+#define PID_ROLL_KI  0.0
+#define PID_ROLL_KD  0.0
+#define PID_ROLL_INTEGRATION_LIMIT    20.0
 
-#define PID_PITCH_KP 0.0
-#define PID_PITCH_KI 0.0
-#define PID_PITCH_KD 0.0
-#define PID_PITCH_INTEGRATION_LIMIT 20.0
+#define PID_PITCH_KP  22
+#define PID_PITCH_KI  0.0
+#define PID_PITCH_KD  0.0
+#define PID_PITCH_INTEGRATION_LIMIT   20.0
 
-#define PID_YAW_KP 0.0
-#define PID_YAW_KI 0.0
-#define PID_YAW_KD 0.0
-#define PID_YAW_INTEGRATION_LIMIT 360.0
+#define PID_YAW_KP  25
+#define PID_YAW_KI  1
+#define PID_YAW_KD  2
+#define PID_YAW_INTEGRATION_LIMIT     360.0
+
 
 #define DEFAULT_PID_INTEGRATION_LIMIT 5000.0
-#define DEFAULT_PID_OUTPUT_LIMIT 0.0
+#define DEFAULT_PID_OUTPUT_LIMIT      0.0
+
 
 typedef struct {
   // 488 TODO write PidObject struct
