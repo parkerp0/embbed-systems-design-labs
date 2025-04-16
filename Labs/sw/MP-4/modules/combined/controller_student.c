@@ -75,9 +75,11 @@ void quaternion_to_euler(quaternion_t q, float *yaw, float *pitch,
  * @return float
  */
 static float capAngle(float angle) {
-  //488 TODO
-  if(angle > 180)return 180.0;//might be how this is supposed to be maybe not
-  if(angle < -180)return -180.0;
+  // 488 TODO
+  if (angle > 180)
+    return 180.0; // might be how this is supposed to be maybe not
+  if (angle < -180)
+    return -180.0;
   return angle;
 }
 
@@ -122,7 +124,7 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     // float actualPitch = atan2f(sensors->acc.y, sensors->acc.z);
 
     // 488 TODO if yaw is in rate mode, move the yaw angle setpoint accordingly
-    if(setpoint->mode.yaw == modeVelocity){
+    if (setpoint->mode.yaw == modeVelocity) {
       //????
     }
 
@@ -134,38 +136,34 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     // 488 TODO set desired thrust
     control->thrust = setpoint->thrust;
 
-    float rollRate,pitchRate,yawRate;
+    float rollRate, pitchRate, yawRate;
     // 488 TODO Run the attitude controller update with the actual attitude and
     // desired attitude outputs the desired attitude rates
     studentAttitudeControllerCorrectAttitudePID(
-      state->attitude.roll, state->attitude.pitch, state->attitude.yaw,
-      roll, pitch, yaw,
-      &rollRate, &pitchRate, &yawRate);
-
+        state->attitude.roll, state->attitude.pitch, state->attitude.yaw, roll,
+        pitch, yaw, &rollRate, &pitchRate, &yawRate);
 
     // 488 TODO if velocity mode, overwrite rateDesired output
     // from the attitude controller with the setpoint value
     // Also reset the PID to avoid error buildup, which can lead to unstable
     // behavior if level mode is engaged later
-    if(setpoint->mode.yaw != modeAbs){
-      yawRate = setpoint->attitudeRate.yaw;//maybe
+    if (setpoint->mode.yaw != modeAbs) {
+      yawRate = setpoint->attitudeRate.yaw; // maybe
       studentAttitudeControllerResetYawAttitudePID();
     }
 
     // 488 TODO update the attitude rate PID, given the current angular rate
     // read by the gyro and the desired rate
     studentAttitudeControllerCorrectRatePID(
-      sensors->gyro.x, sensors->gyro.y, sensors->gyro.z,
-      rollRate, pitchRate, yawRate,
-      &(control->roll), &(control->pitch), &(control->yaw)
-    );
+        sensors->gyro.x, sensors->gyro.y, sensors->gyro.z, rollRate, pitchRate,
+        yawRate, &(control->roll), &(control->pitch), &(control->yaw));
   }
 
   // 488 TODO set control->thrust
   control->thrust = setpoint->thrust;
 
   // 488 TODO if no thrust active, set all outputs to 0 and reset PID variables
-  if(control->thrust == 0.0){
+  if (control->thrust == 0.0) {
     control->roll = 0;
     control->pitch = 0;
     control->yaw = 0;
@@ -195,59 +193,59 @@ LOG_GROUP_START(ctrlStdnt)
 /**
  * @brief Thrust command output
  */
-LOG_ADD(LOG_FLOAT, cmd_thrust, NULL)
+LOG_ADD(LOG_FLOAT, cmd_thrust, &cmd_thrust)
 /**
  * @brief Roll command output
  */
-LOG_ADD(LOG_FLOAT, cmd_roll, NULL)
+LOG_ADD(LOG_FLOAT, cmd_roll, &cmd_roll)
 /**
  * @brief Pitch command output
  */
-LOG_ADD(LOG_FLOAT, cmd_pitch, NULL)
+LOG_ADD(LOG_FLOAT, cmd_pitch, &cmd_pitch)
 /**
  * @brief yaw command output
  */
-LOG_ADD(LOG_FLOAT, cmd_yaw, NULL)
+LOG_ADD(LOG_FLOAT, cmd_yaw, &cmd_yaw)
 /**
  * @brief Gyro roll measurement in degrees
  */
-LOG_ADD(LOG_FLOAT, r_roll, NULL)
+LOG_ADD(LOG_FLOAT, r_roll, &r_roll)
 /**
  * @brief Gyro pitch measurement in degrees
  */
-LOG_ADD(LOG_FLOAT, r_pitch, NULL)
+LOG_ADD(LOG_FLOAT, r_pitch, &r_pitch)
 /**
  * @brief Gyro yaw rate measurement in degrees
  */
-LOG_ADD(LOG_FLOAT, r_yaw, NULL)
+LOG_ADD(LOG_FLOAT, r_yaw, &r_yaw)
 /**
  * @brief Acceleration in the z axis in G-force
  */
-LOG_ADD(LOG_FLOAT, accelz, NULL)
+LOG_ADD(LOG_FLOAT, accelz, &accelz)
 /**
  * @brief Desired roll setpoint
  */
-LOG_ADD(LOG_FLOAT, roll, NULL)
+LOG_ADD(LOG_FLOAT, roll, &attitudeDesired.roll)
 /**
  * @brief Desired pitch setpoint
  */
-LOG_ADD(LOG_FLOAT, pitch, NULL)
+LOG_ADD(LOG_FLOAT, pitch, &attitudeDesired.roll)
 /**
  * @brief Desired yaw setpoint
  */
-LOG_ADD(LOG_FLOAT, yaw, NULL)
+LOG_ADD(LOG_FLOAT, yaw, &attitudeDesired.roll)
 /**
  * @brief Desired roll rate setpoint
  */
-LOG_ADD(LOG_FLOAT, rollRate, NULL)
+LOG_ADD(LOG_FLOAT, rollRate, &rateDesired.roll)
 /**
  * @brief Desired pitch rate setpoint
  */
-LOG_ADD(LOG_FLOAT, pitchRate, NULL)
+LOG_ADD(LOG_FLOAT, pitchRate, &rateDesired.pitch)
 /**
  * @brief Desired yaw rate setpoint
  */
-LOG_ADD(LOG_FLOAT, yawRate, NULL)
+LOG_ADD(LOG_FLOAT, yawRate, &rateDesired.yaw)
 
 LOG_GROUP_STOP(ctrlStdnt)
 
@@ -259,6 +257,6 @@ PARAM_GROUP_START(ctrlStdnt)
 // 488 TODO optionally add any parameters to modify the controller code while
 // running
 
-PARAM_ADD(PARAM_FLOAT, placeHolder, NULL)
+// PARAM_ADD(PARAM_FLOAT, placeHolder, NULL)
 
 PARAM_GROUP_STOP(ctrlStdnt)
