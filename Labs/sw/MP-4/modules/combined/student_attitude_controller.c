@@ -120,17 +120,16 @@ static inline int16_t saturateSignedInt16(float in) {
 // 488 TODO PidObject structs to hold PID data between executions for each axis
 
 // thrust pid
-// PidObject *thrust_att;
 
 // rate pids
-// PidObject *pitch_r;
-// PidObject *roll_r;
-// PidObject *yaw_r;
+PidObject *pitch_r;
+PidObject *roll_r;
+PidObject *yaw_r;
 
 // attitude pids
-// PidObject *pitch_att;
-// PidObject *roll_att;
-// PidObject *yaw_att;
+PidObject *pitch_att;
+PidObject *roll_att;
+PidObject *yaw_att;
 
 static bool isInit;
 
@@ -300,14 +299,17 @@ void studentAttitudeControllerCorrectRatePID(
 
 void studentAttitudeControllerResetRollAttitudePID(void) {
   roll_r->integral_sum = 0;
+  roll_att->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetYawAttitudePID(void) {
   yaw_r->integral_sum = 0;
+  yaw_att->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetPitchAttitudePID(void) {
   pitch_r->integral_sum = 0;
+  pitch_att->integral_sum = 0;
 }
 
 void studentAttitudeControllerResetAllPID(void) {
