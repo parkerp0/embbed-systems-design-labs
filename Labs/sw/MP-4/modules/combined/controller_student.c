@@ -133,6 +133,11 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     float pitch = setpoint->attitude.pitch;
     float yaw = setpoint->attitude.yaw;
 
+    // logging
+    attitudeDesired.roll = roll;
+    attitudeDesired.pitch = pitch;
+    attitudeDesired.yaw = yaw;
+
     // 488 TODO set desired thrust
     control->thrust = setpoint->thrust;
 
@@ -142,6 +147,11 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     studentAttitudeControllerCorrectAttitudePID(
         state->attitude.roll, state->attitude.pitch, state->attitude.yaw, roll,
         pitch, yaw, &rollRate, &pitchRate, &yawRate);
+
+    // logging
+    rateDesired.roll = rollRate;
+    rateDesired.pitch = pitchRate;
+    rateDesired.yaw = yawRate;
 
     // 488 TODO if velocity mode, overwrite rateDesired output
     // from the attitude controller with the setpoint value
@@ -229,11 +239,11 @@ LOG_ADD(LOG_FLOAT, roll, &attitudeDesired.roll)
 /**
  * @brief Desired pitch setpoint
  */
-LOG_ADD(LOG_FLOAT, pitch, &attitudeDesired.roll)
+LOG_ADD(LOG_FLOAT, pitch, &attitudeDesired.pitch)
 /**
  * @brief Desired yaw setpoint
  */
-LOG_ADD(LOG_FLOAT, yaw, &attitudeDesired.roll)
+LOG_ADD(LOG_FLOAT, yaw, &attitudeDesired.yaw)
 /**
  * @brief Desired roll rate setpoint
  */
