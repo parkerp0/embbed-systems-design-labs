@@ -293,16 +293,6 @@ void studentAttitudeControllerCorrectRatePID(
   *yawCmd = saturateSignedInt16(f_yawCmd);
 }
 
-// 488 TODO write helper functions to reset pid values
-void studentPidReset(PidObject *pid) {
-  pid->error = 0;
-  pid->deriv = 0;
-  pid->integral_sum = 0;
-  pid->p_out = 0;
-  pid->i_out = 0;
-  pid->d_out = 0;
-}
-
 void studentAttitudeControllerResetRollAttitudePID(void) {
   studentPidReset(roll_r);
   studentPidReset(roll_att);

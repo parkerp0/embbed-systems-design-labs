@@ -42,32 +42,6 @@ bool controllerStudentTest(void) {
   return pass;
 }
 
-// calculates yaw, pitch, and roll from quaternion
-void quaternion_to_euler(quaternion_t q, float *yaw, float *pitch,
-                         float *roll) {
-  float x = q.x;
-  float y = q.y;
-  float z = q.z;
-  float w = q.w;
-
-  // Roll (x-axis rotation)
-  float sinr_cosp = 2.0f * (w * x + y * z);
-  float cosr_cosp = 1.0f - 2.0f * (x * x + y * y);
-  *roll = atan2f(sinr_cosp, cosr_cosp);
-
-  // Pitch (y-axis rotation)
-  float sinp = 2.0f * (w * y - z * x);
-  if (fabsf(sinp) >= 1)
-    *pitch = copysignf(M_PI / 2.0f, sinp); // use 90 degrees if out of range
-  else
-    *pitch = asinf(sinp);
-
-  // Yaw (z-axis rotation)
-  float siny_cosp = 2.0f * (w * z + x * y);
-  float cosy_cosp = 1.0f - 2.0f * (y * y + z * z);
-  *yaw = atan2f(siny_cosp, cosy_cosp);
-}
-
 /**
  * Limit the input angle between -180 and 180
  *
@@ -159,7 +133,9 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     // behavior if level mode is engaged later
     if (setpoint->mode.yaw != modeAbs) {
       yawRate = setpoint->attitudeRate.yaw; // maybe
-      studentAttitudeControllerResetYawAttitudePID();
+
+      // I dont think this is necessary
+      // studentAttitudeControllerResetYawAttitudePID();
     }
 
     // 488 TODO update the attitude rate PID, given the current angular rate

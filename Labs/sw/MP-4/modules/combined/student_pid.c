@@ -117,7 +117,14 @@ void studentPidSetIntegralLimit(PidObject *pid, const float limit) {
  *
  * @param[in] pid   A pointer to the pid object.
  */
-void studentPidReset(PidObject *pid) { pid->error = 0; }
+void studentPidReset(PidObject *pid) {
+  pid->error = 0;
+  pid->deriv = 0;
+  pid->integral_sum = 0;
+  pid->p_out = 0;
+  pid->i_out = 0;
+  pid->d_out = 0;
+}
 
 /**
  * Set a new error. Use if a special error calculation is needed.
