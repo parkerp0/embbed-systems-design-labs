@@ -245,9 +245,9 @@ void studentAttitudeControllerCorrectAttitudePID(
   *yawRateDesired = studentPidUpdate(yaw_att, 0, 0);
 
   // set logs
-  pitch_p_out = pitch_att->kp;
-  pitch_i_out = pitch_att->ki;
-  pitch_d_out = pitch_att->kd;
+  pitch_p_out = pitch_att->p_out;
+  pitch_i_out = pitch_att->i_out;
+  pitch_d_out = pitch_att->d_out;
 
   roll_p_out = roll_att->p_out;
   roll_i_out = roll_att->i_out;
@@ -291,6 +291,19 @@ void studentAttitudeControllerCorrectRatePID(
   *pitchCmd = saturateSignedInt16(f_pitchCmd);
   *rollCmd = saturateSignedInt16(f_rollCmd);
   *yawCmd = saturateSignedInt16(f_yawCmd);
+
+  // set logs
+  r_pitch_p_out = pitch_r->p_out;
+  r_pitch_i_out = pitch_r->i_out;
+  r_pitch_d_out = pitch_r->d_out;
+
+  r_roll_p_out = roll_r->p_out;
+  r_roll_i_out = roll_r->i_out;
+  r_roll_d_out = roll_r->d_out;
+
+  r_yaw_p_out = yaw_r->p_out;
+  r_yaw_i_out = yaw_r->i_out;
+  r_yaw_d_out = yaw_r->d_out;
 }
 
 void studentAttitudeControllerResetRollAttitudePID(void) {
