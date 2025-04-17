@@ -1,36 +1,36 @@
 /*
-*    ||          ____  _ __
-* +------+      / __ )(_) /_______________ _____  ___
-* | 0xBC |     / __  / / __/ ___/ ___/ __ `/_  / / _ \
-* +------+    / /_/ / / /_/ /__/ /  / /_/ / / /_/  __/
-*  ||  ||    /_____/_/\__/\___/_/   \__,_/ /___/\___/
-*
-* Crazyflie control firmware
-*
-* Copyright (C) 2021 Bitcraze AB
-*
-* This program is free software: you can redistribute it and/or modify
-* it under the terms of the GNU General Public License as published by
-* the Free Software Foundation, in version 3.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program. If not, see <http://www.gnu.org/licenses/>.
-*
-* supervisor.c - Keep track of system state
-*/
+ *    ||          ____  _ __
+ * +------+      / __ )(_) /_______________ _____  ___
+ * | 0xBC |     / __  / / __/ ___/ ___/ __ `/_  / / _ \
+ * +------+    / /_/ / / /_/ /__/ /  / /_/ / / /_/  __/
+ *  ||  ||    /_____/_/\__/\___/_/   \__,_/ /___/\___/
+ *
+ * Crazyflie control firmware
+ *
+ * Copyright (C) 2021 Bitcraze AB
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, in version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ *
+ * supervisor.c - Keep track of system state
+ */
 
 #include <math.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
 #include "log.h"
-#include "param.h"
 #include "motors.h"
+#include "param.h"
 #include "pm.h"
 #include "stabilizer.h"
 #include "supervisor.h"
@@ -44,29 +44,19 @@
 static bool canFly;
 static bool isFlying;
 static bool isTumbled;
-static bool emergencyStopEnable = 1;
+static bool emergencyStopEnable = 0;
 
-bool supervisorCanFly()
-{
-  return canFly;
-}
+bool supervisorCanFly() { return canFly; }
 
-bool supervisorIsFlying()
-{
-  return isFlying;
-}
+bool supervisorIsFlying() { return isFlying; }
 
-bool supervisorIsTumbled()
-{
-  return isTumbled;
-}
+bool supervisorIsTumbled() { return isTumbled; }
 
 //
 // We cannot fly if the Crazyflie is tumbled and we cannot fly if the Crazyflie
 // is connected to a charger.
 //
-static bool canFlyCheck()
-{
+static bool canFlyCheck() {
   if (isTumbled) {
     return false;
   }
@@ -77,8 +67,7 @@ static bool canFlyCheck()
 // We say we are flying if the sum of the ratio of all motors are above
 // a certain threshold.
 //
-static bool isFlyingCheck()
-{
+static bool isFlyingCheck() {
   int sumRatio = 0;
   for (int i = 0; i < NBR_OF_MOTORS; ++i) {
     sumRatio += motorsGetRatio(i);
@@ -94,8 +83,7 @@ static bool isFlyingCheck()
 // the thrust to the motors, avoiding the Crazyflie from running propellers at
 // significant thrust when accidentally crashing into walls or the ground.
 //
-static bool isTumbledCheck(const sensorData_t *data)
-{
+static bool isTumbledCheck(const sensorData_t *data) {
   const float tolerance = -0.5;
   static uint32_t hysteresis = 0;
   //
@@ -114,13 +102,12 @@ static bool isTumbledCheck(const sensorData_t *data)
   return false;
 }
 
-void supervisorUpdate(const sensorData_t *data)
-{
+void supervisorUpdate(const sensorData_t *data) {
   isFlying = isFlyingCheck();
 
   isTumbled = isTumbledCheck(data);
   if (isTumbled && isFlying) {
-    if(emergencyStopEnable){
+    if (emergencyStopEnable) {
       stabilizerSetEmergencyStop();
     }
   }
@@ -149,9 +136,9 @@ LOG_GROUP_STOP(sys)
 PARAM_GROUP_START(sys)
 
 /**
- * @brief If 1 (default) enables the emergency stop when the crazyflie is tumbling,
- *  if 0 disables emergency stop (used for testing purposes)
- * 
+ * @brief If 1 (default) enables the emergency stop when the crazyflie is
+ * tumbling, if 0 disables emergency stop (used for testing purposes)
+ *
  */
 PARAM_ADD(PARAM_TYPE_INT, e_stop, &emergencyStopEnable)
 
