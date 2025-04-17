@@ -44,7 +44,7 @@
 static bool canFly;
 static bool isFlying;
 static bool isTumbled;
-static bool emergencyStopEnable = 0;
+static bool emergencyStopEnable = 1;
 
 bool supervisorCanFly() { return canFly; }
 
