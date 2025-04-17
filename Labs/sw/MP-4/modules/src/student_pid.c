@@ -81,7 +81,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
   }
 
   // float d_component = pid->kd * (pid->deriv);
-  float d_component = 0;
+  float d_component = pid->deriv;
 
   // 488 TODO Constrain the integral (unless the integral limit is zero), use
   // the constrain function
