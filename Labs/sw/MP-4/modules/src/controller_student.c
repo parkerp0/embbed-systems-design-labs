@@ -126,13 +126,13 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     // from the attitude controller with the setpoint value
     // Also reset the PID to avoid error buildup, which can lead to unstable
     // behavior if level mode is engaged later
-    if (setpoint->mode.yaw != modeAbs) {
+    if (setpoint->mode.yaw == modeVelocity) {
       yawRate = setpoint->attitudeRate.yaw; // maybe
     }
-    if (setpoint->mode.pitch != modeAbs) {
+    if (setpoint->mode.pitch == modeVelocity) {
       pitchRate = setpoint->attitudeRate.pitch;
     }
-    if (setpoint->mode.roll != modeAbs) {
+    if (setpoint->mode.roll == modeVelocity) {
       rollRate = setpoint->attitudeRate.roll;
     }
     // logging
