@@ -133,7 +133,7 @@ void studentPidReset(PidObject *pid) {
  * @param[in] error The new error
  */
 void studentPidSetError(PidObject *pid, const float error) {
-  pid->deriv = (error - pid->error) / pid->dt;
+  pid->deriv = (pid->error - error) / pid->dt;
   pid->error = error;
 }
 
