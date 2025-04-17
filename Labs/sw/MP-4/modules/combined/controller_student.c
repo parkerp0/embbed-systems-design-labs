@@ -122,21 +122,23 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
         state->attitude.roll, state->attitude.pitch, state->attitude.yaw, roll,
         pitch, yaw, &rollRate, &pitchRate, &yawRate);
 
-    // logging
-    rateDesired.roll = rollRate;
-    rateDesired.pitch = pitchRate;
-    rateDesired.yaw = yawRate;
-
     // 488 TODO if velocity mode, overwrite rateDesired output
     // from the attitude controller with the setpoint value
     // Also reset the PID to avoid error buildup, which can lead to unstable
     // behavior if level mode is engaged later
     if (setpoint->mode.yaw != modeAbs) {
       yawRate = setpoint->attitudeRate.yaw; // maybe
-
-      // I dont think this is necessary
-      // studentAttitudeControllerResetYawAttitudePID();
     }
+    if (setpoint->mode.pitch != modeAbs) {
+      pitchRate = setpoint->attitudeRate.pitch;
+    }
+    if (setpoint->mode.roll != modeAbs) {
+      rollRate = setpoint->attitudeRate.roll;
+    }
+    // logging
+    rateDesired.roll = rollRate;
+    rateDesired.pitch = pitchRate;
+    rateDesired.yaw = yawRate;
 
     // 488 TODO update the attitude rate PID, given the current angular rate
     // read by the gyro and the desired rate
