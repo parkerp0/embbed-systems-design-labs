@@ -58,7 +58,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
                        const bool updateError) {
   // update current and previous error if necessary
   if (updateError) {
-    studentPidSetError(pid, pid->setpoint - measured);
+    studentPidSetError(pid, measured - pid->setpoint);
   }
 
   // 488 TODO write base PID algorithm
