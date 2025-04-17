@@ -68,12 +68,10 @@ float studentPidUpdate(PidObject *pid, const float measured,
 
   float p_component = pid->kp * pid->error;
   float i_component = pid->ki * pid->integral_sum;
-  float d_component = pid->kd * (pid->deriv);
 
   // 488 TODO optionally enable derivative low pass filtering
-  /*
-  if (pid->enableDFilter)
-  {
+  float deriv = pid->deriv;
+  if (pid->enableDFilter) {
     pid->deriv = lpf2pApply(&pid->dFilter, deriv);
     if (isnan(pid->deriv)) {
       pid->deriv = 0;
@@ -81,7 +79,9 @@ float studentPidUpdate(PidObject *pid, const float measured,
   } else {
     pid->deriv = deriv;
   }
-  */
+
+  // float d_component = pid->kd * (pid->deriv);
+  float d_component = 0;
 
   // 488 TODO Constrain the integral (unless the integral limit is zero), use
   // the constrain function
