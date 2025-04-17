@@ -347,6 +347,7 @@ void studentAttitudeControllerResetAllPID(void) {
 
 // 488 TODO setup logging parameters, replace null with pointer to globabl
 // variable
+/*
 LOG_GROUP_START(s_pid_error)
 LOG_ADD(LOG_FLOAT, roll_r_error, &roll_r_error)
 LOG_ADD(LOG_FLOAT, pitch_r_error, &pitch_r_error)
@@ -356,6 +357,7 @@ LOG_ADD(LOG_FLOAT, roll_att_error, &roll_att_error)
 LOG_ADD(LOG_FLOAT, pitch_att_error, &pitch_att_error)
 LOG_ADD(LOG_FLOAT, yaw_att_error, &yaw_att_error)
 LOG_GROUP_STOP(s_pid_error)
+*/
 
 /**
  *  Log variables of attitude PID controller
