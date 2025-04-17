@@ -99,6 +99,16 @@ static float r_yaw_kp;
 static float r_yaw_ki;
 static float r_yaw_kd;
 
+// error logging
+static float roll_r_error;
+static float pitch_r_error;
+static float yaw_r_error;
+
+// yaw parameters
+static float roll_att_error;
+static float pitch_att_error;
+static float yaw_att_error;
+
 /**
  * @brief Convert float to 16 bit integer
  * Use this for converting final value to store in the control struct
@@ -244,6 +254,10 @@ void studentAttitudeControllerCorrectAttitudePID(
   studentPidSetError(yaw_att, yawError);
   *yawRateDesired = studentPidUpdate(yaw_att, 0, 0);
 
+  roll_att_error = roll_att->error;
+  pitch_att_error = pitch_att->error;
+  yaw_att_error = yaw_att->error;
+
   // set logs
   pitch_p_out = pitch_att->p_out;
   pitch_i_out = pitch_att->i_out;
@@ -292,6 +306,10 @@ void studentAttitudeControllerCorrectRatePID(
   *rollCmd = saturateSignedInt16(f_rollCmd);
   *yawCmd = saturateSignedInt16(f_yawCmd);
 
+  roll_r_error = roll_r->error;
+  pitch_r_error = pitch_r->error;
+  yaw_r_error = yaw_r->error;
+
   // set logs
   r_pitch_p_out = pitch_r->p_out;
   r_pitch_i_out = pitch_r->i_out;
@@ -329,6 +347,15 @@ void studentAttitudeControllerResetAllPID(void) {
 
 // 488 TODO setup logging parameters, replace null with pointer to globabl
 // variable
+LOG_GROUP_START(s_pid_error)
+LOG_ADD(LOG_FLOAT, roll_r_error, &roll_r_error)
+LOG_ADD(LOG_FLOAT, pitch_r_error, &pitch_r_error)
+LOG_ADD(LOG_FLOAT, yaw_r_error, &yaw_r_error)
+
+LOG_ADD(LOG_FLOAT, roll_att_error, &roll_att_error)
+LOG_ADD(LOG_FLOAT, pitch_att_error, &pitch_att_error)
+LOG_ADD(LOG_FLOAT, yaw_att_error, &yaw_att_error)
+LOG_GROUP_STOP(s_pid_error)
 
 /**
  *  Log variables of attitude PID controller
