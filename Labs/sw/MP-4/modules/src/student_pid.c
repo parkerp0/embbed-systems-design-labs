@@ -70,6 +70,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
   float i_component = pid->ki * pid->integral_sum;
 
   // 488 TODO optionally enable derivative low pass filtering
+  /*
   float deriv = pid->deriv;
   if (pid->enableDFilter) {
     pid->deriv = lpf2pApply(&pid->dFilter, deriv);
@@ -79,6 +80,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
   } else {
     pid->deriv = deriv;
   }
+  */
 
   float d_component;
   // float d_component = pid->kd * (pid->deriv);
