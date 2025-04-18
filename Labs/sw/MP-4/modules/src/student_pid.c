@@ -141,7 +141,7 @@ void studentPidReset(PidObject *pid) {
  */
 void studentPidSetError(PidObject *pid, const float error) {
   pid->dt = 1.0f / 500.0f;
-  pid->deriv = (error - pid->error) / pid->dt;
+  pid->deriv = (error - pid->error) / 1;
   pid->error = error;
 }
 
