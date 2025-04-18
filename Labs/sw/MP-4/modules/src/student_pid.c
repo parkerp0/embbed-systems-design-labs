@@ -80,8 +80,13 @@ float studentPidUpdate(PidObject *pid, const float measured,
     pid->deriv = deriv;
   }
 
+  float d_component;
   // float d_component = pid->kd * (pid->deriv);
-  float d_component = pid->kd * pid->deriv;
+  if (!isnan(pid->deriv)) {
+    d_component = pid->kd * pid->deriv;
+  } else {
+    d_component = 0;
+  }
 
   // 488 TODO Constrain the integral (unless the integral limit is zero), use
   // the constrain function
@@ -133,6 +138,7 @@ void studentPidReset(PidObject *pid) {
  * @param[in] error The new error
  */
 void studentPidSetError(PidObject *pid, const float error) {
+  pid->dt = 1.0f / 500.0f;
   pid->deriv = (error - pid->error) / pid->dt;
   pid->error = error;
 }
