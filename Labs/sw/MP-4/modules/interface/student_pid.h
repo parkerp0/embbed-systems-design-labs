@@ -6,9 +6,9 @@
 
 // 488 TODO hard code default PID constants found from Lab_Part_1
 
-#define PID_ROLL_RATE_KP 375
+#define PID_ROLL_RATE_KP -375
 #define PID_ROLL_RATE_KI 0.0
-#define PID_ROLL_RATE_KD 25
+#define PID_ROLL_RATE_KD -25
 #define PID_ROLL_RATE_INTEGRATION_LIMIT 33.3
 
 #define PID_PITCH_RATE_KP 375
