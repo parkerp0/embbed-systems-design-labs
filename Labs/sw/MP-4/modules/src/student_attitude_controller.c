@@ -34,9 +34,11 @@
 
 // low pass filter settings
 #define ATTITUDE_LPF_CUTOFF_FREQ 15.0f
-#define ATTITUDE_LPF_ENABLE false
+#define ATTITUDE_LPF_ENABLE true
 #define ATTITUDE_RATE_LPF_CUTOFF_FREQ 30.0f
-#define ATTITUDE_RATE_LPF_ENABLE false
+#define ATTITUDE_RATE_LPF_ENABLE true
+
+#define LPF_SAMPLING_RATE ATTITUDE_RATE
 
 // logging globals
 // roll outputs
@@ -153,11 +155,14 @@ void studentAttitudeControllerInit(const float updateDt) {
 
   // 488 TODO initialize all rate PID objects
   studentPidInit(pitch_r, 0, PID_PITCH_RATE_KP, PID_PITCH_RATE_KI,
-                 PID_PITCH_RATE_KD, updateDt, 0, 0, 0);
+                 PID_PITCH_RATE_KD, updateDt, LPF_SAMPLING_RATE,
+                 ATTITUDE_RATE_LPF_ENABLE, ATTITUDE_RATE_LPF_ENABLE);
   studentPidInit(roll_r, 0, PID_ROLL_RATE_KP, PID_ROLL_RATE_KI,
-                 PID_ROLL_RATE_KD, updateDt, 0, 0, 0);
+                 PID_ROLL_RATE_KD, updateDt, LPF_SAMPLING_RATE,
+                 ATTITUDE_RATE_LPF_ENABLE, ATTITUDE_RATE_LPF_ENABLE);
   studentPidInit(yaw_r, 0, PID_YAW_RATE_KP, PID_YAW_RATE_KI, PID_YAW_RATE_KD,
-                 updateDt, 0, 0, 0);
+                 updateDt, LPF_SAMPLING_RATE, ATTITUDE_RATE_LPF_ENABLE,
+                 ATTITUDE_RATE_LPF_ENABLE);
 
   // set log values
   r_pitch_kp = pitch_r->kp;
@@ -179,11 +184,14 @@ void studentAttitudeControllerInit(const float updateDt) {
 
   // 488 TODO initialize all attitude PID objects
   studentPidInit(pitch_att, 0, PID_PITCH_KP, PID_PITCH_KI, PID_PITCH_KD,
-                 updateDt, 0, 0, 0);
+                 updateDt, LPF_SAMPLING_RATE, ATTITUDE_LPF_CUTOFF_FREQ,
+                 ATTITUDE_LPF_ENABLE);
   studentPidInit(roll_att, 0, PID_ROLL_KP, PID_ROLL_KI, PID_ROLL_KD, updateDt,
-                 0, 0, 0);
-  studentPidInit(yaw_att, 0, PID_YAW_KP, PID_YAW_KI, PID_YAW_KD, updateDt, 0, 0,
-                 0);
+                 LPF_SAMPLING_RATE, ATTITUDE_LPF_CUTOFF_FREQ,
+                 ATTITUDE_LPF_ENABLE);
+  studentPidInit(yaw_att, 0, PID_YAW_KP, PID_YAW_KI, PID_YAW_KD, updateDt,
+                 LPF_SAMPLING_RATE, ATTITUDE_LPF_CUTOFF_FREQ,
+                 ATTITUDE_LPF_ENABLE);
 
   // set logs
   pitch_kp = pitch_att->kp;

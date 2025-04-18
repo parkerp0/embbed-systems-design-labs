@@ -27,26 +27,22 @@
 #ifndef STUDENT_ATTITUDE_CONTROLLER_H_
 #define STUDENT_ATTITUDE_CONTROLLER_H_
 
-#include <stdbool.h>
 #include "commander.h"
-
+#include <stdbool.h>
 
 void studentAttitudeControllerInit(const float updateDt);
 
-
 bool studentAttitudeControllerTest(void);
 
-
 void studentAttitudeControllerCorrectAttitudePID(
-       float eulerRollActual, float eulerPitchActual, float eulerYawActual,
-       float eulerRollDesired, float eulerPitchDesired, float eulerYawDesired,
-       float* rollRateDesired, float* pitchRateDesired, float* yawRateDesired);
-
+    float eulerRollActual, float eulerPitchActual, float eulerYawActual,
+    float eulerRollDesired, float eulerPitchDesired, float eulerYawDesired,
+    float *rollRateDesired, float *pitchRateDesired, float *yawRateDesired);
 
 void studentAttitudeControllerCorrectRatePID(
-       float rollRateActual, float pitchRateActual, float yawRateActual,
-       float rollRateDesired, float pitchRateDesired, float yawRateDesired,
-       int16_t* rollCmd, int16_t* pitchCmd, int16_t* yawCmd);
+    float rollRateActual, float pitchRateActual, float yawRateActual,
+    float rollRateDesired, float pitchRateDesired, float yawRateDesired,
+    int16_t *rollCmd, int16_t *pitchCmd, int16_t *yawCmd);
 
 /**
  * Reset controller roll attitude PID
@@ -59,7 +55,7 @@ void studentAttitudeControllerResetRollAttitudePID(void);
 void studentAttitudeControllerResetPitchAttitudePID(void);
 
 /**
- * Reset controller yaw attitude PID  
+ * Reset controller yaw attitude PID
  */
 void studentAttitudeControllerResetYawAttitudePID(void);
 
@@ -67,6 +63,5 @@ void studentAttitudeControllerResetYawAttitudePID(void);
  * Reset controller roll, pitch and yaw PID's.
  */
 void studentAttitudeControllerResetAllPID(void);
-
 
 #endif /* STUDENT_ATTITUDE_CONTROLLER_H_ */
