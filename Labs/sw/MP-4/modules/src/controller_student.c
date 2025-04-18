@@ -143,7 +143,7 @@ void controllerStudent(control_t *control, setpoint_t *setpoint,
     // 488 TODO update the attitude rate PID, given the current angular rate
     // read by the gyro and the desired rate
     studentAttitudeControllerCorrectRatePID(
-        sensors->gyro.x, sensors->gyro.y, sensors->gyro.z, rollRate, pitchRate,
+        sensors->gyro.x, -sensors->gyro.y, -sensors->gyro.z, rollRate, pitchRate,
         yawRate, &(control->roll), &(control->pitch), &(control->yaw));
   }
 

@@ -58,7 +58,7 @@ float studentPidUpdate(PidObject *pid, const float measured,
                        const bool updateError) {
   // update current and previous error if necessary
   if (updateError) {
-    studentPidSetError(pid, measured - pid->setpoint);
+    studentPidSetError(pid,pid->setpoint - measured);
   }
 
   // 488 TODO write base PID algorithm
@@ -105,8 +105,12 @@ float studentPidUpdate(PidObject *pid, const float measured,
   pid->d_out = d_component;
 
   // 488 TODO Constrain the total PID output (unless the output Limit is zero)
-
-  return p_component + i_component + d_component;
+  float out = p_component + i_component + d_component;
+  if(out > DEFAULT_PID_OUTPUT_LIMIT)
+    out = DEFAULT_PID_OUTPUT_LIMIT;
+  if(out < -1 * DEFAULT_PID_OUTPUT_LIMIT)
+    out = -1 * DEFAULT_PID_OUTPUT_LIMIT;
+  return out;
 }
 
 /**
@@ -141,7 +145,7 @@ void studentPidReset(PidObject *pid) {
  */
 void studentPidSetError(PidObject *pid, const float error) {
   pid->dt = 1.0f / 500.0f;
-  pid->deriv = (error - pid->error) / 1;
+  pid->deriv = (error - pid->error) / pid->dt;
   pid->error = error;
 }
 

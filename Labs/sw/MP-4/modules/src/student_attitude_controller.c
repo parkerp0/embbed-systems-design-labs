@@ -253,7 +253,7 @@ void studentAttitudeControllerCorrectAttitudePID(
 
   // 488 TODO Update PID for yaw axis, handle error update here instead of in
   // PID calculation to keep error between -180 and 180
-  float yawError = eulerYawActual - yaw_att->setpoint;
+  float yawError = yaw_att->setpoint - eulerYawActual;
   if (yawError > 180) {
     yawError = -360 + yawError;
   } else if (yawError < -180) {
